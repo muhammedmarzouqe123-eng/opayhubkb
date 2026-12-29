@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPay Hub</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --ink: #16182c;
+      --muted: #5d6478;
+      --brand: #1dcf9f;
+      --brand-dark: #14a67f;
+      --navy: #171936;
+      --border: #dfe4ee;
+      --danger: #d93848;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .login-wrap {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      max-width: 960px;
+      width: calc(100% - 32px);
+      margin: 40px auto;
+      background: var(--surface);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(22, 24, 44, 0.12);
+    }
+    .login-brand {
+      background: linear-gradient(155deg, var(--navy) 0%, #24295c 100%);
+      color: #fff;
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      direction: ltr;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 16px;
+      border-radius: 12px;
+      width: fit-content;
+    }
+    .logo-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: #e7fbf5;
+      color: #0e8a69;
+      border-right: 1px solid #d5e2dd;
+    }
+    .logo-word {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .login-brand h1 { margin: 28px 0 10px; font-size: 28px; }
+    .login-brand p { margin: 0; color: rgba(255,255,255,0.82); line-height: 1.7; font-size: 14px; }
+    .login-form {
+      padding: 44px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .login-form h2 { margin: 0 0 6px; font-size: 22px; }
+    .login-form .sub { margin: 0 0 24px; color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--brand); color: #0f1722; width: 100%; }
+    .btn-primary:hover { background: var(--brand-dark); color: #fff; }
+    .btn-ghost { background: #eef1f7; color: var(--ink); }
+    .btn-danger { background: #fdecef; color: var(--danger); }
+    .error-msg { color: var(--danger); font-size: 13px; min-height: 20px; margin-top: 6px; }
+
+    /* App Shell */
+    .app-shell { display: none; flex: 1; flex-direction: column; }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 14px; }
+    .search-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 12px;
+      width: 260px;
+      margin: 0;
+    }
+    .search-box::placeholder { color: rgba(255,255,255,0.7); }
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 20px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 20px auto;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .sidebar, .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .branch-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .branch-btn.active, .branch-btn:hover { background: #eefaf6; border-color: #bceee0; color: #0c7a5d; }
+    .sub1-item { margin: 6px 12px 6px 0; border-right: 2px solid var(--border); padding-right: 10px; }
+    .sub2-item { font-size: 13px; color: var(--muted); padding: 4px 8px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .sub2-item:hover, .sub2-item.active { background: #f3f5fa; color: var(--ink); font-weight: 600; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .tab-btn { background: #f1f4f9; color: var(--ink); padding: 8px 14px; border-radius: 8px; border: 0; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--navy); color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fcfdFF; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: right; }
+    th { background: #f5f7fb; font-weight: 700; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; background: #e8f8f3; color: #0c7a5d; }
+    .muted { color: var(--muted); font-size: 13px; }
+    footer { text-align: center; padding: 16px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 820px) {
+      .login-wrap, .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login View -->
+  <section class="login-wrap" id="loginView">
+    <div class="login-brand">
+      <div>
+        <div class="logo-lockup" aria-label="OPay Hub">
+          <span class="logo-badge">HUB</span>
+          <span class="logo-word">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#1dcf9f" stroke-width="3.2"/>
+              <path d="M8 12h8" stroke="#171936" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            Pay
+          </span>
+        </div>
+        <h1>OPay Hub</h1>
+        <p>بوابة المعرفة التشغيلية لفريق خدمة العملاء — مرجع موحد للفروع والسياسات والرسوم ومواعيد المعالجة.</p>
+      </div>
+      <div class="muted" style="color: rgba(255,255,255,0.65);">وصول آمن حسب الصلاحيات المعتمدة</div>
+    </div>
+
+    <form class="login-form" id="loginForm">
+      <h2>تسجيل الدخول</h2>
+      <p class="sub">أدخل البريد الإلكتروني وكلمة المرور للمتابعة.</p>
+      <label for="loginEmail">البريد الإلكتروني</label>
+      <input id="loginEmail" type="email" required autocomplete="username" placeholder="name@opay-inc.com" />
+      <label for="loginPassword">كلمة المرور</label>
+      <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
+      <button type="submit" class="btn btn-primary">دخول</button>
+      <div class="error-msg" id="loginError"></div>
+    </form>
+  </section>
+
+  <!-- Main App View -->
+  <div class="app-shell" id="appView">
+    <header class="topbar">
+      <div class="topbar-right">
+        <div class="logo-lockup" style="padding:6px 12px;">
+          <span class="logo-badge">HUB</span>
+          <span class="logo-word" style="font-size:18px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" stroke="#1dcf9f" stroke-width="3.2"/>
+              <path d="M8 12h8" stroke="#171936" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            Pay
+          </span>
+        </div>
+        <span id="userBadge" class="badge"></span>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <input id="searchInput" class="search-box" type="search" placeholder="بحث سريع... (Ctrl+K)" />
+        <button id="logoutBtn" class="btn btn-ghost" type="button">خروج</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>الفروع (3 مستويات)</strong>
+          <button id="addSub1Btn" class="btn btn-ghost" type="button" style="padding:5px 9px; font-size:12px; display:none;">+ Sub 1</button>
+        </div>
+        <div id="treeContainer"></div>
+      </aside>
+
+      <main class="panel">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="articles">المقالات</button>
+          <button class="tab-btn" data-tab="sla">حاسبة SLA</button>
+          <button class="tab-btn" data-tab="fees">جدول الرسوم</button>
+          <button class="tab-btn" data-tab="compliance">متابعة القراءة</button>
+        </div>
+
+        <!-- Articles Tab -->
+        <section id="tab-articles">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <div>
+              <h3 id="currentPathTitle" style="margin:0;">اختر فرعاً</h3>
+              <div class="muted" id="currentPathSub"></div>
+            </div>
+            <button id="newArticleBtn" class="btn btn-primary" type="button" style="width:auto; display:none;">+ مقال جديد</button>
+          </div>
+
+          <div id="articleEditor" class="card" style="display:none; margin-bottom:16px;">
+            <h4 style="margin-top:0;">تحرير مقال</h4>
+            <input id="artTitle" placeholder="عنوان المقال" />
+            <textarea id="artBody" rows="5" placeholder="خطوات الحل والرد الجاهز..."></textarea>
+            <div style="display:flex; gap:8px;">
+              <button id="saveArticleBtn" class="btn btn-primary" type="button" style="width:auto;">حفظ المقال</button>
+              <button id="cancelArticleBtn" class="btn btn-ghost" type="button">إلغاء</button>
+            </div>
+          </div>
+
+          <div id="articlesList" class="grid-2"></div>
+        </section>
+
+        <!-- SLA Tab -->
+        <section id="tab-sla" style="display:none;">
+          <h3>حاسبة SLA (تيكيت + استعجال مع تخطي الجمعة والسبت)</h3>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <label for="slaStart">تاريخ ووقت البداية</label>
+              <input id="slaStart" type="datetime-local" />
+              <label for="slaType">نوع المعالجة</label>
+              <select id="slaType">
+                <option value="ticket">تيكيت قياسي (3 أيام عمل)</option>
+                <option value="escalation">استعجال (1 يوم عمل)</option>
+              </select>
+              <button id="calcSlaBtn" class="btn btn-primary" type="button">احسب موعد الإغلاق</button>
+            </div>
+            <div class="card" id="slaResult">
+              <div class="muted">النتيجة ستظهر هنا بعد الحساب.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Fees Tab -->
+        <section id="tab-fees" style="display:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0;">جدول الرسوم</h3>
+            <button id="addFeeBtn" class="btn btn-primary" type="button" style="width:auto; display:none;">+ إضافة بند رسوم</button>
+          </div>
+          <div id="feeForm" class="card" style="display:none; margin-bottom:14px;">
+            <div class="grid-2">
+              <input id="feeService" placeholder="الخدمة / المنتج" />
+              <input id="feeAmount" placeholder="الرسوم أو النسبة" />
+            </div>
+            <button id="saveFeeBtn" class="btn btn-primary" type="button" style="width:auto;">حفظ البند</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>الخدمة</th><th>الرسوم</th><th id="feeActionCol" style="display:none;">إجراء</th></tr>
+            </thead>
+            <tbody id="feesBody"></tbody>
+          </table>
+        </section>
+
+        <!-- Compliance Tab -->
+        <section id="tab-compliance" style="display:none;">
+          <h3>متابعة القراءة</h3>
+          <div class="card" style="margin-bottom:14px;">
+            <div id="complianceStats"></div>
+            <button id="copyWhatsappBtn" class="btn btn-ghost" type="button" style="margin-top:10px;">نسخ رسالة تذكير واتساب</button>
+          </div>
+          <table>
+            <thead><tr><th>المقال</th><th>تأكيدات القراءة</th></tr></thead>
+            <tbody id="complianceBody"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+
+    <footer>© 2026 OPay — جميع الحقوق محفوظة.</footer>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, deleteDoc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // استبدل القيم التالية ببيانات مشروع Firebase الخاص بك
+    const firebaseConfig = {
+      apiKey: "PUT_YOUR_API_KEY",
+      authDomain: "PUT_YOUR_PROJECT.firebaseapp.com",
+      projectId: "PUT_YOUR_PROJECT_ID",
+      storageBucket: "PUT_YOUR_PROJECT.appspot.com",
+      messagingSenderId: "PUT_YOUR_SENDER_ID",
+      appId: "PUT_YOUR_APP_ID"
+    };
+
+    const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let isEditor = false;
+    let activeBranch = BRANCHES[0];
+    let activeSub1 = "";
+    let activeSub2 = "";
+    let treeData = {};
+    let articlesCache = [];
+    let feesCache = [];
+    let readsCache = [];
+    let editingArticleId = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    // Login / Logout
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
+      } catch (err) {
+        $("loginError").textContent = "تعذر تسجيل الدخول. تأكد من البيانات وصلاحية الحساب.";
+      }
+    });
+
+    $("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        $("loginView").style.display = "grid";
+        $("appView").style.display = "none";
+        return;
+      }
+
+      const emailKey = (user.email || "").toLowerCase();
+      const roleSnap = await getDoc(doc(db, "roles", emailKey));
+      isEditor = roleSnap.exists() && roleSnap.data().role === "editor";
+
+      $("loginView").style.display = "none";
+      $("appView").style.display = "flex";
+      $("userBadge").textContent = `${user.email} · ${isEditor ? "Editor" : "Viewer"}`;
+
+      $("addSub1Btn").style.display = isEditor ? "inline-block" : "none";
+      $("newArticleBtn").style.display = isEditor ? "inline-block" : "none";
+      $("addFeeBtn").style.display = isEditor ? "inline-block" : "none";
+      $("feeActionCol").style.display = isEditor ? "table-cell" : "none";
+
+      await loadAllData();
+    });
+
+    async function loadAllData() {
+      const treeSnap = await getDoc(doc(db, "config", "tree"));
+      treeData = treeSnap.exists() ? treeSnap.data() : {};
+      BRANCHES.forEach((b) => {
+        if (!treeData[b]) treeData[b] = {};
+      });
+
+      const [artSnap, feeSnap, readSnap] = await Promise.all([
+        getDocs(collection(db, "articles")),
+        getDocs(collection(db, "fees")),
+        getDocs(collection(db, "reads"))
+      ]);
+
+      articlesCache = artSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      feesCache = feeSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      readsCache = readSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+      renderTree();
+      renderArticles();
+      renderFees();
+      renderCompliance();
+    }
+
+    function renderTree() {
+      const container = $("treeContainer");
+      container.innerHTML = "";
+      BRANCHES.forEach((branch) => {
+        const bBtn = document.createElement("button");
+        bBtn.type = "button";
+        bBtn.className = `branch-btn ${branch === activeBranch ? "active" : ""}`;
+        bBtn.innerHTML = `<span>${branch}</span><span>▾</span>`;
+        bBtn.onclick = () => {
+          activeBranch = branch;
+          activeSub1 = "";
+          activeSub2 = "";
+          renderTree();
+          renderArticles();
+        };
+        container.appendChild(bBtn);
+
+        if (branch === activeBranch) {
+          const sub1Map = treeData[branch] || {};
+          Object.keys(sub1Map).forEach((s1) => {
+            const s1Wrap = document.createElement("div");
+            s1Wrap.className = "sub1-item";
+            const s1Head = document.createElement("div");
+            s1Head.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-weight:600; font-size:14px;";
+            s1Head.innerHTML = `<span style="cursor:pointer;" data-s1="${s1}">${s1}</span>`;
+            s1Head.querySelector("span").onclick = () => {
+              activeSub1 = s1;
+              activeSub2 = "";
+              renderArticles();
+            };
+            if (isEditor) {
+              const addS2 = document.createElement("button");
+              addS2.type = "button";
+              addS2.textContent = "+ Sub 2";
+              addS2.className = "btn btn-ghost";
+              addS2.style.cssText = "padding:2px 6px; font-size:11px;";
+              addS2.onclick = async () => {
+                const name = prompt("اسم Sub 2:");
+                if (!name) return;
+                const arr = Array.isArray(treeData[branch][s1]) ? treeData[branch][s1] : [];
+                if (!arr.includes(name.trim())) arr.push(name.trim());
+                treeData[branch][s1] = arr;
+                await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+                renderTree();
+              };
+              s1Head.appendChild(addS2);
+            }
+            s1Wrap.appendChild(s1Head);
+
+            const sub2List = Array.isArray(sub1Map[s1]) ? sub1Map[s1] : [];
+            sub2List.forEach((s2) => {
+              const s2El = document.createElement("div");
+              s2El.className = `sub2-item ${activeSub1 === s1 && activeSub2 === s2 ? "active" : ""}`;
+              s2El.textContent = s2;
+              s2El.onclick = () => {
+                activeSub1 = s1;
+                activeSub2 = s2;
+                renderTree();
+                renderArticles();
+              };
+              s1Wrap.appendChild(s2El);
+            });
+
+            container.appendChild(s1Wrap);
+          });
+        }
+      });
+    }
+
+    $("addSub1Btn").addEventListener("click", async () => {
+      if (!isEditor) return;
+      const name = prompt(`إضافة Sub 1 تحت ${activeBranch}:`);
+      if (!name) return;
+      treeData[activeBranch] = treeData[activeBranch] || {};
+      if (!treeData[activeBranch][name.trim()]) treeData[activeBranch][name.trim()] = [];
+      await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+      renderTree();
+    });
+
+    function renderArticles() {
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      $("currentPathTitle").textContent = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
+      $("currentPathSub").textContent = "هيكل 3 مستويات فقط";
+
+      const filtered = articlesCache.filter((a) => {
+        if (q) {
+          return (a.title || "").toLowerCase().includes(q) || (a.body || "").toLowerCase().includes(q);
+        }
+        if (a.branch !== activeBranch) return false;
+        if (activeSub1 && a.sub1 !== activeSub1) return false;
+        if (activeSub2 && a.sub2 !== activeSub2) return false;
+        return true;
+      });
+
+      const list = $("articlesList");
+      list.innerHTML = filtered.length ? "" : '<p class="muted">لا توجد مقالات في هذا المسار حالياً.</p>';
+
+      filtered.forEach((art) => {
+        const readCount = readsCache.filter((r) => r.articleId === art.id).length;
+        const alreadyRead = readsCache.some((r) => r.articleId === art.id && r.email === currentUser.email);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="muted" style="font-size:11px; margin-bottom:6px;">${[art.branch, art.sub1, art.sub2].filter(Boolean).join(" › ")}</div>
+          <h4 style="margin:0 0 8px;">${escapeHtml(art.title || "")}</h4>
+          <p style="white-space:pre-line; font-size:13px; line-height:1.6;">${escapeHtml(art.body || "")}</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+            <button class="btn btn-ghost" data-read="${art.id}" type="button">${alreadyRead ? "تمت القراءة ✓" : "تأكيد القراءة"}</button>
+            <span class="muted">(${readCount})</span>
+            ${isEditor ? `<button class="btn btn-ghost" data-edit="${art.id}" type="button">تعديل</button>
+                         <button class="btn btn-danger" data-del="${art.id}" type="button">حذف</button>` : ""}
+          </div>
+        `;
+        card.querySelector(`[data-read="${art.id}"]`).onclick = async () => {
+          const docId = `${art.id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
+          await setDoc(doc(db, "reads", docId), { articleId: art.id, email: currentUser.email, updatedAt: serverTimestamp() });
+          await loadAllData();
+        };
+        if (isEditor) {
+          card.querySelector(`[data-edit="${art.id}"]`).onclick = () => {
+            editingArticleId = art.id;
+            $("artTitle").value = art.title || "";
+            $("artBody").value = art.body || "";
+            $("articleEditor").style.display = "block";
+          };
+          card.querySelector(`[data-del="${art.id}"]`).onclick = async () => {
+            if (!confirm("حذف المقال؟")) return;
+            await deleteDoc(doc(db, "articles", art.id));
+            await loadAllData();
+          };
+        }
+        list.appendChild(card);
+      });
+    }
+
+    $("newArticleBtn").addEventListener("click", () => {
+      editingArticleId = null;
+      $("artTitle").value = "";
+      $("artBody").value = "";
+      $("articleEditor").style.display = "block";
+    });
+    $("cancelArticleBtn").addEventListener("click", () => { $("articleEditor").style.display = "none"; });
+
+    $("saveArticleBtn").addEventListener("click", async () => {
+      if (!isEditor) return;
+      const title = $("artTitle").value.trim();
+      const body = $("artBody").value.trim();
+      if (!title) return;
+      const payload = {
+        title,
+        body,
+        branch: activeBranch,
+        sub1: activeSub1 || "عام",
+        sub2: activeSub2 || "عام",
+        updatedAt: serverTimestamp()
+      };
+      if (editingArticleId) {
+        await setDoc(doc(db, "articles", editingArticleId), payload, { merge: true });
+      } else {
+        await addDoc(collection(db, "articles"), payload);
+      }
+      $("articleEditor").style.display = "none";
+      await loadAllData();
+    });
+
+    // SLA Calculator (skips Friday & Saturday)
+    $("calcSlaBtn").addEventListener("click", () => {
+      const val = $("slaStart").value;
+      if (!val) { $("slaResult").innerHTML = '<div class="error-msg">اختر تاريخ البداية أولاً.</div>'; return; }
+      let dt = new Date(val);
+      let daysToAdd = $("slaType").value === "escalation" ? 1 : 3;
+      while (daysToAdd > 0) {
+        dt.setDate(dt.getDate() + 1);
+        const day = dt.getDay(); // 5 = Fri, 6 = Sat
+        if (day !== 5 && day !== 6) daysToAdd--;
+      }
+      $("slaResult").innerHTML = `<strong>موعد الإغلاق المتوقع:</strong><div style="margin-top:8px; font-size:16px;">${dt.toLocaleString("ar-EG")}</div>`;
+    });
+
+    // Fees
+    $("addFeeBtn").addEventListener("click", () => { $("feeForm").style.display = "block"; });
+    $("saveFeeBtn").addEventListener("click", async () => {
+      if (!isEditor) return;
+      const service = $("feeService").value.trim();
+      const amount = $("feeAmount").value.trim();
+      if (!service || !amount) return;
+      await addDoc(collection(db, "fees"), { service, amount });
+      $("feeService").value = "";
+      $("feeAmount").value = "";
+      $("feeForm").style.display = "none";
+      await loadAllData();
+    });
+
+    function renderFees() {
+      const body = $("feesBody");
+      body.innerHTML = "";
+      feesCache.forEach((f) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${escapeHtml(f.service || "")}</td><td>${escapeHtml(f.amount || "")}</td>`;
+        if (isEditor) {
+          const td = document.createElement("td");
+          const btn = document.createElement("button");
+          btn.className = "btn btn-danger";
+          btn.textContent = "حذف";
+          btn.onclick = async () => { await deleteDoc(doc(db, "fees", f.id)); await loadAllData(); };
+          td.appendChild(btn);
+          tr.appendChild(td);
+        }
+        body.appendChild(tr);
+      });
+    }
+
+    function renderCompliance() {
+      const totalArticles = articlesCache.length;
+      const totalReads = readsCache.length;
+      $("complianceStats").innerHTML = `إجمالي المقالات: <strong>${totalArticles}</strong> · إجمالي تأكيدات القراءة: <strong>${totalReads}</strong>`;
+      const body = $("complianceBody");
+      body.innerHTML = articlesCache.map((a) => {
+        const cnt = readsCache.filter((r) => r.articleId === a.id).length;
+        return `<tr><td>${escapeHtml(a.title || "")}</td><td>${cnt}</td></tr>`;
+      }).join("");
+    }
+
+    $("copyWhatsappBtn").addEventListener("click", async () => {
+      const msg = `تذكير OPay Hub: يرجى مراجعة وتأكيد قراءة التحديثات الجديدة في بوابة المعرفة.`;
+      await navigator.clipboard?.writeText(msg);
+      alert("تم نسخ رسالة التذكير.");
+    });
+
+    // Tabs & Ctrl+K
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        ["articles", "sla", "fees", "compliance"].forEach((t) => {
+          $("tab-" + t).style.display = t === tab ? "block" : "none";
+        });
+      });
+    });
+
+    $("searchInput").addEventListener("input", renderArticles);
+    window.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        $("searchInput").focus();
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+  </script>
+</body>
+</html>
