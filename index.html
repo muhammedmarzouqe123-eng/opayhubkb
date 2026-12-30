@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPay Hub</title>
+  <title>OPay Hub · v7.2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -37,14 +37,20 @@
         <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
         <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#4F46E5]/20 blur-3xl"></div>
         <div class="relative z-10 space-y-6">
-          <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg" dir="ltr">
-            <svg viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true">
-              <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
-              <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="#210F60" />
-            </svg>
-            <span class="font-extrabold tracking-tight text-[#210F60] text-[21px] leading-none">Pay</span>
-            <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
-            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase">Hub</span>
+          <div class="flex items-center justify-between gap-3">
+            <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg" dir="ltr">
+              <svg viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true">
+                <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
+                <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="#210F60" />
+              </svg>
+              <span class="font-extrabold tracking-tight text-[#210F60] text-[21px] leading-none">Pay</span>
+              <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
+              <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase">Hub</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#1DCF9F]">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#1DCF9F]"></span>
+              v7.2
+            </span>
           </div>
           <div class="space-y-3 pt-2">
             <div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">Operations Workspace</div>
@@ -54,8 +60,9 @@
             </p>
           </div>
         </div>
-        <div class="relative z-10 pt-6 mt-8 border-t border-white/10 text-[11px] font-semibold tracking-wide text-white/65">
-          © 2026 OPay. All rights reserved.
+        <div class="relative z-10 pt-6 mt-8 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-wide text-white/65">
+          <span>© 2026 OPay. All rights reserved.</span>
+          <span>Build v7.2</span>
         </div>
       </div>
 
@@ -86,7 +93,7 @@
 
   <!-- MAIN APP SHELL -->
   <div id="appShell" class="hidden min-h-screen flex">
-    <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-r border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
+    <aside class="w-72 shrink-0 bg-white/95 dark:bg-[#11162E]/95 backdrop-blur border-r border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
       <div class="p-4 flex flex-col h-full overflow-hidden">
         <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
           <div dir="ltr" class="inline-flex items-center gap-2 select-none whitespace-nowrap">
@@ -98,9 +105,12 @@
             <span class="h-5 w-px bg-slate-200 dark:bg-white/20 mx-0.5"></span>
             <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold tracking-wider uppercase">Hub</span>
           </div>
-          <button id="themeToggle" type="button" title="Toggle theme" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition cursor-pointer">
-            🌓
-          </button>
+          <div class="flex items-center gap-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 text-[10px] font-extrabold text-[#210F60] dark:text-[#1DCF9F]">v7.2</span>
+            <button id="themeToggle" type="button" title="Toggle theme" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition cursor-pointer">
+              🌓
+            </button>
+          </div>
         </div>
 
         <div class="mb-4">
@@ -141,8 +151,11 @@
             <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100 cursor-pointer">Logout</button>
           </div>
           <div class="flex items-center justify-between pt-0.5 text-[10px] text-slate-400">
-            <span>OPay Hub</span>
-            <span>v7.2</span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00B875]"></span>
+              OPay Hub · Prod
+            </span>
+            <span class="font-bold text-slate-500 dark:text-slate-300">v7.2</span>
           </div>
         </div>
       </div>
@@ -152,7 +165,10 @@
       <div id="mainContent" class="max-w-5xl w-full mx-auto flex-1"></div>
       <footer class="max-w-5xl w-full mx-auto mt-10 pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
         <span>© 2026 OPay. All rights reserved.</span>
-        <span>OPay Hub</span>
+        <span class="inline-flex items-center gap-2">
+          <span>OPay Hub</span>
+          <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] dark:bg-[#1DCF9F]/15 text-[#009E63] font-bold">v7.2</span>
+        </span>
       </footer>
     </main>
   </div>
@@ -240,6 +256,7 @@
       measurementId: "G-WXPMY96K4F"
     };
 
+    const APP_VERSION = "v7.2";
     const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
 
     const BRANCH_LOGOS = {
@@ -485,7 +502,10 @@
               <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${esc(q ? `"${q}"` : path)}</h2>
             </div>
           </div>
-          ${isEditor ? `<button id="openNewArtBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition cursor-pointer">+ New Article</button>` : ""}
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-[11px] font-bold text-[#64748B] dark:text-slate-300">${APP_VERSION}</span>
+            ${isEditor ? `<button id="openNewArtBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition cursor-pointer">+ New Article</button>` : ""}
+          </div>
         </div>
 
         <div class="space-y-5">
