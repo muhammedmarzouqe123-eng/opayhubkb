@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPay Hub · v7.7</title>
+  <title>OPay Hub · v7.8</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -79,7 +79,7 @@
             </div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#1DCF9F]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#1DCF9F]"></span>
-              v7.7
+              v7.8
             </span>
           </div>
           <div class="space-y-3 pt-2">
@@ -92,7 +92,7 @@
         </div>
         <div class="relative z-10 pt-6 mt-8 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-wide text-white/65">
           <span>© 2026 OPay. All rights reserved.</span>
-          <span>Build v7.7</span>
+          <span>Build v7.8</span>
         </div>
       </div>
 
@@ -135,7 +135,7 @@
             <span class="opay-logo-hub">Hub</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 text-[10px] font-extrabold text-[#210F60] dark:text-[#1DCF9F]">v7.7</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 text-[10px] font-extrabold text-[#210F60] dark:text-[#1DCF9F]">v7.8</span>
             <button id="themeToggle" type="button" title="Toggle theme" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition cursor-pointer">
               🌓
             </button>
@@ -184,7 +184,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-[#00B875]"></span>
               OPay Hub · Prod
             </span>
-            <span class="font-bold text-slate-500 dark:text-slate-300">v7.7</span>
+            <span class="font-bold text-slate-500 dark:text-slate-300">v7.8</span>
           </div>
         </div>
       </div>
@@ -208,7 +208,7 @@
         <span>© 2026 OPay. All rights reserved.</span>
         <span class="inline-flex items-center gap-2">
           <span>OPay Hub</span>
-          <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] dark:bg-[#1DCF9F]/15 text-[#009E63] font-bold">v7.7</span>
+          <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] dark:bg-[#1DCF9F]/15 text-[#009E63] font-bold">v7.8</span>
         </span>
       </footer>
     </main>
@@ -260,7 +260,7 @@
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <label class="font-bold">Word-style Document Toolbar (placed at cursor)</label>
+            <label class="font-bold">Word-style Toolbar & PC Media Upload (placed at cursor)</label>
             <div class="flex flex-wrap items-center gap-1">
               <button type="button" data-fmt="h2" class="px-2 py-1 rounded-lg bg-[#210F60] text-white font-extrabold cursor-pointer">H2 Section</button>
               <button type="button" data-fmt="h3" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-extrabold cursor-pointer">H3 Sub</button>
@@ -270,13 +270,15 @@
               <button type="button" data-fmt="box" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">Box</button>
               <button type="button" data-fmt="quote" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">Note</button>
               <button type="button" data-fmt="hr" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">—</button>
-              <button type="button" data-media="img" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">🖼️ Image</button>
-              <button type="button" data-media="video" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">🎬 Video</button>
-              <button type="button" data-media="link" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">🔗 Link</button>
+              <button type="button" id="uploadImgBtn" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">⬆️ Image</button>
+              <button type="button" id="uploadVideoBtn" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">⬆️ Video</button>
+              <button type="button" id="uploadPdfBtn" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">⬆️ PDF</button>
             </div>
           </div>
-          <textarea id="artContent" rows="10" placeholder="Split sections with H2/H3 like Word, add steps, boxes, notes, or [[img:URL]] / [[video:URL]] / [[link:Label|URL]]..."
+          <input id="pcMediaInput" type="file" class="hidden" />
+          <textarea id="artContent" rows="10" placeholder="Place cursor where you want the image/video/PDF, then click Upload. Split sections with H2/H3 like Word..."
             class="w-full p-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed mixed-text"></textarea>
+          <p class="text-[11px] text-[#64748B] mt-1.5">PC upload embeds files inline inside the article (images are auto-compressed; keep PDF/video small or use URLs if large).</p>
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
@@ -304,7 +306,7 @@
       measurementId: "G-WXPMY96K4F"
     };
 
-    const APP_VERSION = "v7.7";
+    const APP_VERSION = "v7.8";
     const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
 
     const BRANCH_META = {
@@ -342,17 +344,23 @@
     let cardLimitsCache = [];
     let rolesCache = [];
     let editingId = null;
+    let pendingUploadKind = "img";
 
     const canEdit = () => isEditor && !editorViewMode;
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const safeUrl = (u) => /^https?:\/\//i.test(String(u || "").trim()) ? String(u || "").trim() : "";
+    const safeMediaUrl = (u) => {
+      const s = String(u || "").trim();
+      if (/^https?:\/\//i.test(s)) return s;
+      if (/^data:(image\/(png|jpeg|jpg|webp|gif)|video\/(mp4|webm)|application\/pdf);base64,[A-Za-z0-9+/=]+$/i.test(s)) return s;
+      return "";
+    };
     const toast = (msg) => {
       const t = $("toast");
       t.textContent = msg;
       t.classList.remove("hidden");
-      setTimeout(() => t.classList.add("hidden"), 2400);
+      setTimeout(() => t.classList.add("hidden"), 2600);
     };
 
     const STOP_WORDS = new Set([
@@ -371,7 +379,7 @@
 
     function extractSmartAutoTags(art) {
       const manual = new Set(parseManualTags(art));
-      const cleanBody = String(art.body || "").replace(/\[\[(img|video|link):[^\]]+\]\]/gi, " ");
+      const cleanBody = String(art.body || "").replace(/\[\[(img|video|pdf|link):[^\]]+\]\]/gi, " ");
       const raw = [art.title, art.branch, art.sub1, art.sub2, cleanBody].filter(Boolean).join(" ").toLowerCase();
       const tokens = raw.match(/[\u0600-\u06FFa-z0-9_-]{2,}/g) || [];
       const scores = new Map();
@@ -633,15 +641,15 @@
       const trimmed = rawLine.trim();
       const imgMatch = trimmed.match(/^\[\[img:(.+?)\]\]$/i);
       if (imgMatch) {
-        const url = safeUrl(imgMatch[1]);
+        const url = safeMediaUrl(imgMatch[1]);
         if (!url) return "";
         return `<figure class="my-4 rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] p-2">
-          <img src="${esc(url)}" alt="Guide image" class="w-full max-h-[420px] object-contain rounded-xl mx-auto" loading="lazy" />
+          <img src="${esc(url)}" alt="Guide image" class="w-full max-h-[440px] object-contain rounded-xl mx-auto" loading="lazy" />
         </figure>`;
       }
       const vidMatch = trimmed.match(/^\[\[video:(.+?)\]\]$/i);
       if (vidMatch) {
-        const url = safeUrl(vidMatch[1]);
+        const url = safeMediaUrl(vidMatch[1]);
         if (!url) return "";
         const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
         if (yt) {
@@ -650,13 +658,26 @@
           </div>`;
         }
         return `<div class="my-4 rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-white/10 bg-black">
-          <video src="${esc(url)}" controls class="w-full max-h-[420px] mx-auto"></video>
+          <video src="${esc(url)}" controls class="w-full max-h-[440px] mx-auto"></video>
+        </div>`;
+      }
+      const pdfMatch = trimmed.match(/^\[\[pdf:([^|\]]+)\|(.+?)\]\]$/i);
+      if (pdfMatch) {
+        const name = pdfMatch[1].trim() || "Document.pdf";
+        const url = safeMediaUrl(pdfMatch[2]);
+        if (!url) return "";
+        return `<div class="my-4 rounded-2xl overflow-hidden border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#0D1126]">
+          <div class="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#F4F6FA] dark:bg-white/5 border-b border-[#E2E8F0] dark:border-white/10">
+            <span class="text-xs font-extrabold text-[#210F60] dark:text-white truncate mixed-text">📄 ${esc(name)}</span>
+            <a href="${esc(url)}" target="_blank" rel="noopener noreferrer" download="${esc(name)}" class="text-[11px] font-extrabold text-[#009E63] hover:underline shrink-0">Open / Download ↗</a>
+          </div>
+          <iframe src="${esc(url)}" class="w-full h-[460px]" title="${esc(name)}"></iframe>
         </div>`;
       }
       const linkMatch = trimmed.match(/^\[\[link:(.+?)\|(.+?)\]\]$/i);
       if (linkMatch) {
         const label = linkMatch[1].trim() || "Open Link";
-        const url = safeUrl(linkMatch[2]);
+        const url = safeMediaUrl(linkMatch[2]);
         if (!url) return "";
         return `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="my-3 flex items-center justify-between gap-3 px-4 py-3 rounded-2xl border border-[#00B875]/35 bg-[#EAFBF5]/60 dark:bg-[#1DCF9F]/10 hover:border-[#00B875] transition">
           <span class="font-bold text-xs sm:text-sm text-[#210F60] dark:text-white mixed-text">🔗 ${esc(label)}</span>
@@ -1001,22 +1022,71 @@
       };
     });
 
-    document.querySelectorAll("[data-media]").forEach(btn => {
-      btn.onclick = () => {
-        const type = btn.dataset.media;
-        if (type === "img") {
-          const url = prompt("Paste guide image URL (https://...):");
-          if (safeUrl(url)) insertAtCursor(`\n[[img:${url.trim()}]]\n`);
-        } else if (type === "video") {
-          const url = prompt("Paste YouTube or MP4 video URL (https://...):");
-          if (safeUrl(url)) insertAtCursor(`\n[[video:${url.trim()}]]\n`);
-        } else if (type === "link") {
-          const label = prompt("Link title / اسم الرابط:") || "Reference";
-          const url = prompt("Paste URL (https://...):");
-          if (safeUrl(url)) insertAtCursor(`\n[[link:${label.trim()}|${url.trim()}]]\n`);
+    function compressImageFile(file, maxWidth = 1280, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Image load failed")); };
+        img.src = url;
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error("Read failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const triggerUpload = (kind, accept) => {
+      pendingUploadKind = kind;
+      const input = $("pcMediaInput");
+      input.value = "";
+      input.accept = accept;
+      input.click();
+    };
+
+    $("uploadImgBtn").onclick = () => triggerUpload("img", "image/*");
+    $("uploadVideoBtn").onclick = () => triggerUpload("video", "video/mp4,video/webm");
+    $("uploadPdfBtn").onclick = () => triggerUpload("pdf", "application/pdf");
+
+    $("pcMediaInput").onchange = async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        if (pendingUploadKind === "img") {
+          const dataUrl = await compressImageFile(file);
+          if (dataUrl.length > 750000) return toast("Image too large after compression");
+          insertAtCursor(`\n[[img:${dataUrl}]]\n`);
+          toast("Image inserted ✓");
+        } else if (pendingUploadKind === "video") {
+          if (file.size > 650 * 1024) return toast("Video > 650KB — use a URL or shorter clip");
+          const dataUrl = await readFileAsDataUrl(file);
+          insertAtCursor(`\n[[video:${dataUrl}]]\n`);
+          toast("Video inserted ✓");
+        } else if (pendingUploadKind === "pdf") {
+          if (file.size > 650 * 1024) return toast("PDF > 650KB — compress PDF or use a URL");
+          const dataUrl = await readFileAsDataUrl(file);
+          const safeName = file.name.replace(/[|\]]/g, "_");
+          insertAtCursor(`\n[[pdf:${safeName}|${dataUrl}]]\n`);
+          toast("PDF inserted ✓");
         }
-      };
-    });
+      } catch {
+        toast("Upload failed");
+      }
+    };
 
     function openModal(art) {
       editingId = art ? art.id : null;
@@ -1047,10 +1117,14 @@
         updatedAt: serverTimestamp()
       };
       let savedId = editingId;
-      if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
-      else {
-        const ref = await addDoc(collection(db, "articles"), payload);
-        savedId = ref.id;
+      try {
+        if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
+        else {
+          const ref = await addDoc(collection(db, "articles"), payload);
+          savedId = ref.id;
+        }
+      } catch {
+        return toast("Save failed — media may exceed Firestore 1MB limit");
       }
       activeBranch = payload.branch;
       activeSub1 = payload.sub1;
