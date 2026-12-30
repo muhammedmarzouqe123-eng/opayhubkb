@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OPay Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,8 +14,8 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Cairo', 'sans-serif'],
-            en: ['Inter', 'sans-serif']
+            sans: ['Inter', 'Cairo', 'sans-serif'],
+            ar: ['Cairo', 'Inter', 'sans-serif']
           }
         }
       }
@@ -24,57 +24,59 @@
   <style>
     :root { --logo-navy: #210F60; }
     html.dark { --logo-navy: #ffffff; }
-    body { font-family: 'Cairo', sans-serif; }
+    body { font-family: 'Inter', 'Cairo', sans-serif; }
+    .mixed-text { unicode-bidi: plaintext; }
   </style>
 </head>
-<body class="bg-[#F4F6FA] dark:bg-[#0B0F1F] text-[#18182E] dark:text-slate-100 min-h-screen transition-colors">
+<body class="bg-[#F4F6FA] dark:bg-[#0B0F1F] text-[#18182E] dark:text-slate-100 min-h-screen transition-colors selection:bg-[#1DCF9F]/25">
 
   <!-- LOGIN GATE -->
   <div id="loginGate" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#11162E]">
       <div class="relative p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-[#210F60] via-[#1A134B] to-[#0D1126] text-white overflow-hidden">
-        <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#4F46E5]/20 blur-3xl"></div>
         <div class="relative z-10 space-y-6">
           <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg" dir="ltr">
             <svg viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true">
               <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
               <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="#210F60" />
             </svg>
-            <span class="font-extrabold tracking-tight text-[#210F60] font-en text-[21px] leading-none">Pay</span>
+            <span class="font-extrabold tracking-tight text-[#210F60] text-[21px] leading-none">Pay</span>
             <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
-            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase font-en">Hub</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase">Hub</span>
           </div>
           <div class="space-y-3 pt-2">
-            <div class="text-[11px] font-en font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">OPay Hub</div>
+            <div class="text-[11px] font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">Operations Workspace</div>
             <h1 class="text-2xl sm:text-3xl font-black leading-tight text-white">OPay Hub</h1>
             <p class="text-sm text-white/75 leading-relaxed">
-              المرجع التشغيلي الموحد لفريق خدمة العملاء — الفروع، المقالات، SLA، الرسوم، ومتابعة القراءة.
+              Unified operational reference for support agents — branches, sub-units, SLA rules, fee calculator, card limits, and read acknowledgements.
             </p>
           </div>
         </div>
         <div class="relative z-10 pt-6 mt-8 border-t border-white/10 text-[11px] font-semibold tracking-wide text-white/65">
-          © 2026 OPay — جميع الحقوق محفوظة.
+          © 2026 OPay. All rights reserved.
         </div>
       </div>
 
       <div class="p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#11162E]">
         <div class="mb-6">
-          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">تسجيل الدخول</h2>
-          <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">أدخل البريد الإلكتروني وكلمة المرور المعتمدة.</p>
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">Sign in</h2>
+          <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">Use your authorized OPay credentials.</p>
         </div>
         <form id="loginForm" class="space-y-4">
           <div>
-            <label for="loginEmail" class="block text-xs font-bold mb-1.5">البريد الإلكتروني</label>
-            <input id="loginEmail" type="email" required dir="ltr" placeholder="name@opay-inc.com"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+            <label for="loginEmail" class="block text-xs font-bold mb-1.5">Email address</label>
+            <input id="loginEmail" type="email" required placeholder="name@opay-inc.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
           </div>
           <div>
-            <label for="loginPass" class="block text-xs font-bold mb-1.5">كلمة المرور</label>
-            <input id="loginPass" type="password" required dir="ltr" placeholder="••••••••"
+            <label for="loginPass" class="block text-xs font-bold mb-1.5">Password</label>
+            <input id="loginPass" type="password" required placeholder="••••••••"
               class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
           </div>
           <button type="submit" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm shadow-lg shadow-[#00B875]/25 transition cursor-pointer">
-            تسجيل الدخول
+            Sign in
           </button>
           <p id="loginError" class="text-xs text-red-600 font-bold min-h-[18px]"></p>
         </form>
@@ -84,7 +86,7 @@
 
   <!-- MAIN APP SHELL -->
   <div id="appShell" class="hidden min-h-screen flex">
-    <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-l border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
+    <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-r border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
       <div class="p-4 flex flex-col h-full overflow-hidden">
         <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
           <div dir="ltr" class="inline-flex items-center gap-2 select-none whitespace-nowrap">
@@ -92,51 +94,55 @@
               <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
               <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="var(--logo-navy)" />
             </svg>
-            <span class="font-extrabold tracking-tight font-en text-[20px] leading-none" style="color:var(--logo-navy);">Pay</span>
+            <span class="font-extrabold tracking-tight text-[20px] leading-none" style="color:var(--logo-navy);">Pay</span>
             <span class="h-5 w-px bg-slate-200 dark:bg-white/20 mx-0.5"></span>
-            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold tracking-wider uppercase font-en">Hub</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold tracking-wider uppercase">Hub</span>
           </div>
-          <button id="themeToggle" type="button" title="تبديل المظهر" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition">
+          <button id="themeToggle" type="button" title="Toggle theme" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition cursor-pointer">
             🌓
           </button>
         </div>
 
         <div class="mb-4">
-          <input id="searchInput" type="search" placeholder="بحث سريع... (Ctrl+K)"
+          <input id="searchInput" type="search" placeholder="Search... (Ctrl+K)"
             class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
         </div>
 
         <nav class="space-y-1 mb-4">
           <button data-view="articles" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-[#EAFBF5] text-[#009E63]">
-            📚 <span>المقالات</span>
+            <span>📚</span><span>Articles</span>
           </button>
           <button data-view="sla" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
-            ⏱️ <span class="font-en">SLA</span>
+            <span>⏱️</span><span>SLA</span>
           </button>
           <button data-view="fees" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
-            💳 <span>الرسوم</span>
+            <span>💳</span><span>Fees</span>
+          </button>
+          <button data-view="limits" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            <span>🛡️</span><span>OPay Card Limit</span>
           </button>
           <button data-view="ack" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
-            ✅ <span>متابعة القراءة</span>
+            <span>✅</span><span>Read Tracker</span>
           </button>
         </nav>
 
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-extrabold text-[#64748B] dark:text-slate-400">الفروع</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#64748B] dark:text-slate-400">Branches</span>
+          <button id="addSub1Btn" type="button" class="hidden px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold hover:bg-[#d1f7e8] cursor-pointer">+ Sub 1</button>
         </div>
-        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1.5 pl-1"></div>
+        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
 
         <div class="pt-3 mt-3 border-t border-[#E2E8F0] dark:border-white/10 space-y-2">
           <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F6FA] dark:bg-[#0D1126]">
             <div class="min-w-0">
-              <div id="userEmailLabel" class="text-[11px] font-bold truncate font-en" dir="ltr"></div>
+              <div id="userEmailLabel" class="text-[11px] font-bold truncate"></div>
               <span id="userRoleBadge" class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold"></span>
             </div>
-            <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100">خروج</button>
+            <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100 cursor-pointer">Logout</button>
           </div>
           <div class="flex items-center justify-between pt-0.5 text-[10px] text-slate-400">
-            <span class="font-en">OPay Hub</span>
-            <span class="font-en">v7.1</span>
+            <span>OPay Hub</span>
+            <span>v7.2</span>
           </div>
         </div>
       </div>
@@ -145,8 +151,8 @@
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col">
       <div id="mainContent" class="max-w-5xl w-full mx-auto flex-1"></div>
       <footer class="max-w-5xl w-full mx-auto mt-10 pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
-        <span>© 2026 OPay — جميع الحقوق محفوظة.</span>
-        <span class="font-en">OPay Hub</span>
+        <span>© 2026 OPay. All rights reserved.</span>
+        <span>OPay Hub</span>
       </footer>
     </main>
   </div>
@@ -155,57 +161,69 @@
   <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#11162E] w-full max-w-2xl rounded-3xl p-6 shadow-2xl border border-[#E2E8F0] dark:border-white/10 max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
-        <h3 id="modalTitle" class="text-lg font-black text-[#210F60] dark:text-white">مقال جديد</h3>
-        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+        <h3 id="modalTitle" class="text-lg font-black text-[#210F60] dark:text-white">New Article</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold cursor-pointer">✕</button>
       </div>
       <div class="space-y-3 text-xs">
-        <div>
-          <label class="block font-bold mb-1">الفرع</label>
-          <select id="artBranch" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]">
-            <option value="App">App</option>
-            <option value="POS">POS</option>
-            <option value="Card Acceptance">Card Acceptance</option>
-            <option value="Checkout">Checkout</option>
-            <option value="OPay Card">OPay Card</option>
-          </select>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Branch</label>
+            <select id="artBranch" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126]">
+              <option value="POS">POS</option>
+              <option value="App">App</option>
+              <option value="Checkout">Checkout</option>
+              <option value="Card Acceptance">Card Acceptance</option>
+              <option value="OPay Card">OPay Card</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Sub 1 (optional)</label>
+            <input id="artSub1" type="text" placeholder="e.g. Sales"
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Sub 2 (optional)</label>
+            <input id="artSub2" type="text" placeholder="e.g. Branches"
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
+          </div>
         </div>
         <div>
-          <label class="block font-bold mb-1">عنوان المقال</label>
-          <input id="artTitle" type="text" placeholder="مثال: خطوات استرداد عملية POS مرفوضة"
-            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          <label class="block font-bold mb-1">Title</label>
+          <input id="artTitle" type="text" placeholder="Article title / عنوان المقال"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
         </div>
         <div>
-          <label class="block font-bold mb-1">المحتوى والإجراءات</label>
-          <textarea id="artContent" rows="6" placeholder="اكتب الإجراءات التشغيلية والتفاصيل بوضوح... يدعم العناوين (##) والقوائم (- )."
-            class="w-full p-3.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+          <label class="block font-bold mb-1">Content & Procedures</label>
+          <textarea id="artContent" rows="6" placeholder="Write procedures (supports ## headings and - bullet points)..."
+            class="w-full p-3.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed mixed-text"></textarea>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-bold mb-1">خطوات تحقق تفاعلية (سطر لكل خطوة)</label>
-            <textarea id="artChecklist" rows="3" placeholder="التحقق من رقم العملية&#10;مراجعة حالة التسوية"
-              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+            <label class="block font-bold mb-1">Checklist (one item per line)</label>
+            <textarea id="artChecklist" rows="3" placeholder="Verify transaction ID&#10;Check settlement status"
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text"></textarea>
           </div>
           <div>
-            <label class="block font-bold mb-1">رد جاهز للعميل (AR / EN Macro)</label>
-            <textarea id="artMacro" rows="3" placeholder="نص رد سريع للوكيل أثناء التواصل مع العميل..."
-              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+            <label class="block font-bold mb-1">Macro (AR / EN)</label>
+            <textarea id="artMacro" rows="3" placeholder="Agent reply template..."
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text"></textarea>
           </div>
         </div>
         <div>
-          <label class="block font-bold mb-1">الوسوم / الكلمات المفتاحية (مفصولة بفاصلة)</label>
-          <input id="artKeywords" type="text" placeholder="تسوية, refund, pos"
-            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          <label class="block font-bold mb-1">Keywords (comma separated)</label>
+          <input id="artKeywords" type="text" placeholder="refund, settlement, تسوية"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-2">
-        <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-bold">إلغاء</button>
-        <button id="saveArticleBtn" type="button" class="px-5 py-2 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ المقال</button>
+        <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-bold cursor-pointer">Cancel</button>
+        <button id="saveArticleBtn" type="button" class="px-5 py-2 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Save Article</button>
       </div>
     </div>
   </div>
 
   <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-bold shadow-xl"></div>
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-bold shadow-xl"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -222,36 +240,36 @@
       measurementId: "G-WXPMY96K4F"
     };
 
-    const BRANCHES = ["App", "POS", "Card Acceptance", "Checkout", "OPay Card"];
+    const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
 
     const BRANCH_LOGOS = {
-      "App": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#1DCF9F]/15 text-[#009E63] shrink-0" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-          <path d="M10.5 18h3" stroke-linecap="round" />
-        </svg>
-      </span>`,
-      "POS": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#210F60]/10 dark:bg-white/10 text-[#210F60] dark:text-[#1DCF9F] shrink-0" aria-hidden="true">
+      "POS": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-[#210F60]/10 dark:bg-white/10 text-[#210F60] dark:text-[#1DCF9F] shrink-0 ring-1 ring-inset ring-[#210F60]/15 dark:ring-white/15" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
           <rect x="5" y="2.5" width="14" height="11" rx="2" />
           <path d="M7.5 13.5v7h9v-7M9 6.5h6M9 9.5h4" stroke-linecap="round" />
         </svg>
       </span>`,
-      "Card Acceptance": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true">
+      "App": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-[#1DCF9F]/15 text-[#009E63] shrink-0 ring-1 ring-inset ring-[#009E63]/20" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M4 9a8 8 0 0 1 16 0" stroke-linecap="round" />
-          <path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke-linecap="round" />
-          <circle cx="12" cy="17.5" r="1.5" fill="currentColor" />
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+          <path d="M10.5 18h3" stroke-linecap="round" />
         </svg>
       </span>`,
-      "Checkout": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true">
+      "Checkout": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 ring-1 ring-inset ring-amber-500/20" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
           <circle cx="9" cy="19" r="1.6" />
           <circle cx="17.5" cy="19" r="1.6" />
           <path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </span>`,
-      "OPay Card": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 shrink-0" aria-hidden="true">
+      "Card Acceptance": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0 ring-1 ring-inset ring-sky-500/20" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 9a8 8 0 0 1 16 0" stroke-linecap="round" />
+          <path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke-linecap="round" />
+          <circle cx="12" cy="17.5" r="1.5" fill="currentColor" />
+        </svg>
+      </span>`,
+      "OPay Card": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 shrink-0 ring-1 ring-inset ring-indigo-500/20" aria-hidden="true">
         <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
           <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
           <path d="M2.5 9.5h19M6.5 15h4" stroke-linecap="round" />
@@ -268,10 +286,14 @@
     let isEditor = false;
     let activeView = "articles";
     let activeBranch = BRANCHES[0];
+    let activeSub1 = "";
+    let activeSub2 = "";
+    let treeData = {};
     let articlesCache = [];
     let feesCache = [];
     let readsCache = [];
     let slaRulesCache = [];
+    let cardLimitsCache = [];
     let rolesCache = [];
     let editingId = null;
 
@@ -296,7 +318,7 @@
       try {
         await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
       } catch {
-        $("loginError").textContent = "تعذر تسجيل الدخول. تأكد من البيانات وصلاحية الحساب.";
+        $("loginError").textContent = "Sign in failed. Check email, password, and role.";
       }
     });
     $("logoutBtn").onclick = () => signOut(auth);
@@ -315,24 +337,31 @@
       $("appShell").classList.remove("hidden");
       $("userEmailLabel").textContent = user.email;
       const badge = $("userRoleBadge");
-      badge.textContent = isEditor ? "Editor · محرر" : "Agent · وكيل";
+      badge.textContent = isEditor ? "Editor" : "Agent";
       badge.className = `inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold ${isEditor ? "bg-[#210F60] text-white" : "bg-[#EAFBF5] text-[#009E63]"}`;
+      $("addSub1Btn").classList.toggle("hidden", !isEditor);
 
       await loadAllData();
     });
 
     async function loadAllData() {
-      const [artSnap, feeSnap, readSnap, slaSnap, roleSnap] = await Promise.all([
+      const [treeSnap, artSnap, feeSnap, readSnap, slaSnap, limSnap, roleSnap] = await Promise.all([
+        getDoc(doc(db, "config", "tree")),
         getDocs(collection(db, "articles")),
         getDocs(collection(db, "fees")),
         getDocs(collection(db, "reads")),
         getDocs(collection(db, "slaRules")),
+        getDocs(collection(db, "cardLimits")),
         getDocs(collection(db, "roles"))
       ]);
+      treeData = treeSnap.exists() ? treeSnap.data() : {};
+      BRANCHES.forEach(b => { if (!treeData[b]) treeData[b] = {}; });
+
       articlesCache = artSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       feesCache = feeSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       readsCache = readSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       slaRulesCache = slaSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      cardLimitsCache = limSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       rolesCache = roleSnap.docs.map(d => ({ id: d.id, email: (d.data().email || d.id || "").toLowerCase(), role: d.data().role || "viewer" }));
 
       renderTree();
@@ -344,24 +373,75 @@
       el.innerHTML = "";
       BRANCHES.forEach(branch => {
         const count = articlesCache.filter(a => a.branch === branch).length;
+        const isActiveBranch = branch === activeBranch && activeView === "articles";
         const bBtn = document.createElement("button");
-        bBtn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${branch === activeBranch && activeView === "articles" ? "bg-[#210F60] text-white shadow-sm" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
-        bBtn.innerHTML = `<span class="inline-flex items-center gap-2 min-w-0">${renderBranchLogo(branch)}<span class="truncate">${esc(branch)}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] font-en ${branch === activeBranch && activeView === "articles" ? "bg-white/15 text-white" : "bg-[#F4F6FA] dark:bg-white/10 text-[#64748B] dark:text-slate-300"}">${count}</span>`;
+        bBtn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${isActiveBranch ? "bg-[#210F60] text-white shadow-sm" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+        bBtn.innerHTML = `<span class="inline-flex items-center gap-2 min-w-0">${renderBranchLogo(branch)}<span class="truncate">${esc(branch)}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActiveBranch ? "bg-white/15 text-white" : "bg-[#F4F6FA] dark:bg-white/10 text-[#64748B] dark:text-slate-300"}">${count}</span>`;
         bBtn.onclick = () => {
           activeBranch = branch;
+          activeSub1 = "";
+          activeSub2 = "";
           activeView = "articles";
           updateNav();
           renderTree();
           renderView();
         };
         el.appendChild(bBtn);
+
+        if (branch === activeBranch) {
+          const s1Map = treeData[branch] || {};
+          Object.keys(s1Map).forEach(s1 => {
+            const wrap = document.createElement("div");
+            wrap.className = "ml-3 mt-1 pl-2.5 border-l-2 border-[#E2E8F0] dark:border-white/15 space-y-0.5";
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between gap-1 text-[11px] font-bold";
+            row.innerHTML = `<button class="text-left flex-1 py-1 hover:text-[#009E63] mixed-text ${activeSub1 === s1 && !activeSub2 ? "text-[#009E63]" : ""}">${esc(s1)}</button>`;
+            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+            if (isEditor) {
+              const addS2 = document.createElement("button");
+              addS2.textContent = "+";
+              addS2.title = `Add Sub 2 under ${s1}`;
+              addS2.className = "px-1.5 py-0.5 rounded bg-[#EAFBF5] text-[#009E63] text-[10px] cursor-pointer";
+              addS2.onclick = async (e) => {
+                e.stopPropagation();
+                const name = prompt(`Add Sub 2 under ${s1}:`);
+                if (!name) return;
+                const arr = Array.isArray(treeData[branch][s1]) ? treeData[branch][s1] : [];
+                if (!arr.includes(name.trim())) arr.push(name.trim());
+                treeData[branch][s1] = arr;
+                await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+                renderTree();
+              };
+              row.appendChild(addS2);
+            }
+            wrap.appendChild(row);
+
+            (Array.isArray(s1Map[s1]) ? s1Map[s1] : []).forEach(s2 => {
+              const s2Btn = document.createElement("button");
+              s2Btn.className = `block w-full text-left text-[11px] px-2 py-1 rounded-lg mixed-text cursor-pointer ${activeSub1 === s1 && activeSub2 === s2 ? "bg-[#EAFBF5] text-[#009E63] font-bold" : "text-[#64748B] dark:text-slate-400 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+              s2Btn.textContent = s2;
+              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+              wrap.appendChild(s2Btn);
+            });
+            el.appendChild(wrap);
+          });
+        }
       });
     }
+
+    $("addSub1Btn").onclick = async () => {
+      const name = prompt(`Add Sub 1 under ${activeBranch}:`);
+      if (!name) return;
+      treeData[activeBranch] = treeData[activeBranch] || {};
+      if (!treeData[activeBranch][name.trim()]) treeData[activeBranch][name.trim()] = [];
+      await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+      renderTree();
+    };
 
     function updateNav() {
       document.querySelectorAll(".nav-btn").forEach(b => {
         const active = b.dataset.view === activeView;
-        b.className = `nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition ${active ? "bg-[#EAFBF5] text-[#009E63]" : "text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+        b.className = `nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${active ? "bg-[#EAFBF5] text-[#009E63]" : "text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
       });
     }
     document.querySelectorAll(".nav-btn").forEach(b => {
@@ -373,34 +453,39 @@
       if (activeView === "articles") renderArticles(c);
       else if (activeView === "sla") renderSla(c);
       else if (activeView === "fees") renderFees(c);
+      else if (activeView === "limits") renderLimits(c);
       else if (activeView === "ack") renderAck(c);
     }
 
     function formatProse(text) {
       return esc(text || "").split("\n").map(line => {
-        if (line.startsWith("## ")) return `<h4 class="text-sm font-black text-[#210F60] dark:text-white mt-3 mb-1">${line.slice(3)}</h4>`;
-        if (line.startsWith("- ")) return `<div class="flex gap-2 items-start"><span class="text-[#00B875] font-bold">•</span><span>${line.slice(2)}</span></div>`;
-        return line ? `<p class="mb-1">${line}</p>` : `<div class="h-1.5"></div>`;
+        if (line.startsWith("## ")) return `<h4 class="text-sm font-black text-[#210F60] dark:text-white mt-3 mb-1 mixed-text">${line.slice(3)}</h4>`;
+        if (line.startsWith("- ")) return `<div class="flex gap-2 items-start mixed-text"><span class="text-[#00B875] font-bold">•</span><span>${line.slice(2)}</span></div>`;
+        return line ? `<p class="mb-1 mixed-text">${line}</p>` : `<div class="h-1.5"></div>`;
       }).join("");
     }
 
     function renderArticles(container) {
       const q = ($("searchInput").value || "").trim().toLowerCase();
+      const path = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
       const list = articlesCache.filter(a => {
         if (q) return (a.title||"").toLowerCase().includes(q) || (a.body||"").toLowerCase().includes(q) || (a.keywords||"").toLowerCase().includes(q);
-        return a.branch === activeBranch;
+        if (a.branch !== activeBranch) return false;
+        if (activeSub1 && a.sub1 !== activeSub1) return false;
+        if (activeSub2 && a.sub2 !== activeSub2) return false;
+        return true;
       });
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#11162E] border-2 border-[#1DCF9F]/30 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 shadow-sm">
           <div class="inline-flex items-center gap-3">
             ${!q ? renderBranchLogo(activeBranch) : ""}
             <div>
-              <div class="text-[11px] font-bold text-[#009E63]">${q ? "نتائج البحث" : "الفرع الحالي"}</div>
-              <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white">${esc(q ? `«${q}»` : activeBranch)}</h2>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#009E63]">${q ? "Search Results" : "Current Path"}</div>
+              <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${esc(q ? `"${q}"` : path)}</h2>
             </div>
           </div>
-          ${isEditor ? `<button id="openNewArtBtn" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition">+ مقال جديد</button>` : ""}
+          ${isEditor ? `<button id="openNewArtBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition cursor-pointer">+ New Article</button>` : ""}
         </div>
 
         <div class="space-y-5">
@@ -408,23 +493,24 @@
             const readCount = readsCache.filter(r => r.articleId === art.id).length;
             const isRead = readsCache.some(r => r.articleId === art.id && r.email === currentUser.email);
             const checklist = Array.isArray(art.checklist) ? art.checklist : [];
+            const crumbs = [art.branch, art.sub1, art.sub2].filter(Boolean).join(" › ");
             return `
-              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-6 border-r-4 border-r-[#00B875] border border-[#E2E8F0] dark:border-white/10 shadow-md space-y-4">
+              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-6 border-l-4 border-l-[#00B875] border border-[#E2E8F0] dark:border-white/10 shadow-md space-y-4">
                 <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E2E8F0] dark:border-white/10">
                   <div>
-                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#009E63] mb-1">
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#009E63] mb-1 mixed-text">
                       ${renderBranchLogo(art.branch)}
-                      <span>${esc(art.branch)}</span>
+                      <span>${esc(crumbs)}</span>
                     </div>
-                    <h3 class="text-xl font-black text-[#210F60] dark:text-white">${esc(art.title)}</h3>
+                    <h3 class="text-xl font-black text-[#210F60] dark:text-white mixed-text">${esc(art.title)}</h3>
                   </div>
                   <div class="flex items-center gap-2">
-                    <button data-read="${art.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
-                      ${isRead ? "✓ تمت القراءة" : "تأكيد القراءة"} (${readCount})
+                    <button data-read="${art.id}" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
+                      ${isRead ? "✓ Read" : "Mark Read"} (${readCount})
                     </button>
                     ${isEditor ? `
-                      <button data-edit="${art.id}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold">تعديل</button>
-                      <button data-del="${art.id}" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold">حذف</button>
+                      <button data-edit="${art.id}" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold cursor-pointer">Edit</button>
+                      <button data-del="${art.id}" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold cursor-pointer">Delete</button>
                     ` : ""}
                   </div>
                 </div>
@@ -433,9 +519,9 @@
 
                 ${checklist.length ? `
                   <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#0D1126] border border-[#E2E8F0] dark:border-white/10 space-y-2">
-                    <div class="text-xs font-extrabold text-[#210F60] dark:text-white">قائمة التحقق أثناء التنفيذ</div>
+                    <div class="text-xs font-extrabold text-[#210F60] dark:text-white">Verification Checklist</div>
                     <div class="space-y-1.5">
-                      ${checklist.map(item => `<label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" class="accent-[#00B875] w-4 h-4 rounded" /><span>${esc(item)}</span></label>`).join("")}
+                      ${checklist.map(item => `<label class="flex items-center gap-2 text-xs cursor-pointer mixed-text"><input type="checkbox" class="accent-[#00B875] w-4 h-4 rounded" /><span>${esc(item)}</span></label>`).join("")}
                     </div>
                   </div>
                 ` : ""}
@@ -443,17 +529,17 @@
                 ${art.macro ? `
                   <div class="p-4 rounded-2xl bg-[#EAFBF5]/60 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-xs font-extrabold text-[#009E63]">الرد الجاهز (Macro)</span>
-                      <button data-copy="${esc(art.macro)}" class="px-3 py-1 rounded-lg bg-[#00B875] text-white text-[11px] font-bold hover:bg-[#009E63]">نسخ الرد</button>
+                      <span class="text-xs font-extrabold text-[#009E63]">Macro</span>
+                      <button data-copy="${esc(art.macro)}" type="button" class="px-3 py-1 rounded-lg bg-[#00B875] text-white text-[11px] font-bold hover:bg-[#009E63] cursor-pointer">Copy</button>
                     </div>
-                    <pre class="text-xs whitespace-pre-wrap font-sans text-[#18182E] dark:text-slate-100">${esc(art.macro)}</pre>
+                    <pre class="text-xs whitespace-pre-wrap text-[#18182E] dark:text-slate-100 mixed-text">${esc(art.macro)}</pre>
                   </div>
                 ` : ""}
               </article>
             `;
           }).join("") : `
             <div class="bg-white dark:bg-[#11162E] rounded-3xl p-12 text-center border-2 border-dashed border-[#CBD5E1] dark:border-white/15">
-              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">لا توجد مقالات في هذا الفرع حالياً.</p>
+              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">No articles in this path yet.</p>
             </div>
           `}
         </div>
@@ -465,12 +551,12 @@
           const id = btn.dataset.read;
           const docId = `${id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
           await setDoc(doc(db, "reads", docId), { articleId: id, email: currentUser.email.toLowerCase(), updatedAt: serverTimestamp() });
-          toast("تم تسجيل تأكيد القراءة ✓");
+          toast("Read confirmed ✓");
           await loadAllData();
         };
       });
       container.querySelectorAll("[data-copy]").forEach(btn => {
-        btn.onclick = () => { navigator.clipboard?.writeText(btn.dataset.copy); toast("تم نسخ الرد الجاهز"); };
+        btn.onclick = () => { navigator.clipboard?.writeText(btn.dataset.copy); toast("Macro copied"); };
       });
       if (isEditor) {
         container.querySelectorAll("[data-edit]").forEach(btn => {
@@ -478,9 +564,9 @@
         });
         container.querySelectorAll("[data-del]").forEach(btn => {
           btn.onclick = async () => {
-            if (!confirm("هل تريد حذف هذا المقال؟")) return;
+            if (!confirm("Delete this article?")) return;
             await deleteDoc(doc(db, "articles", btn.dataset.del));
-            toast("تم حذف المقال");
+            toast("Article deleted");
             await loadAllData();
           };
         });
@@ -489,8 +575,10 @@
 
     function openModal(art) {
       editingId = art ? art.id : null;
-      $("modalTitle").textContent = art ? "تعديل المقال" : "مقال جديد";
+      $("modalTitle").textContent = art ? "Edit Article" : "New Article";
       $("artBranch").value = art?.branch || activeBranch;
+      $("artSub1").value = art?.sub1 || activeSub1 || "";
+      $("artSub2").value = art?.sub2 || activeSub2 || "";
       $("artTitle").value = art?.title || "";
       $("artContent").value = art?.body || "";
       $("artChecklist").value = (art?.checklist || []).join("\n");
@@ -507,6 +595,8 @@
       if (!title) return;
       const payload = {
         branch: $("artBranch").value,
+        sub1: $("artSub1").value.trim(),
+        sub2: $("artSub2").value.trim(),
         title,
         body: $("artContent").value.trim(),
         checklist: $("artChecklist").value.split("\n").map(s => s.trim()).filter(Boolean),
@@ -517,8 +607,10 @@
       if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
       else await addDoc(collection(db, "articles"), payload);
       activeBranch = payload.branch;
+      activeSub1 = payload.sub1;
+      activeSub2 = payload.sub2;
       closeModal();
-      toast("تم حفظ المقال بنجاح");
+      toast("Article saved");
       await loadAllData();
     };
 
@@ -534,60 +626,60 @@
 
     function renderSla(container) {
       container.innerHTML = `
-        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6 font-en">SLA</h2>
+        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">SLA</h2>
         <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4 mb-6">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold mb-1.5 font-en">Ticket type</label>
-              <input id="slaTicketType" type="text" placeholder="اسم التيكيت"
+              <label class="block text-xs font-bold mb-1.5">Ticket type</label>
+              <input id="slaTicketType" type="text" placeholder="e.g. Settlement / تسوية"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm mixed-text" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">SLA</label>
+              <input id="slaDays" type="number" min="0" step="1" placeholder="Business days"
                 class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1.5 font-en">SLA</label>
-              <input id="slaDays" type="number" min="0" step="1" placeholder="مدة عمل التيكيت (أيام)"
-                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold mb-1.5 font-en">Reminder</label>
-              <input id="slaReminder" type="number" min="0" step="1" placeholder="الاستعجال (أيام)"
+              <label class="block text-xs font-bold mb-1.5">Reminder</label>
+              <input id="slaReminder" type="number" min="0" step="1" placeholder="Escalation days"
                 class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="calcSlaBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-extrabold">حساب المواعيد</button>
-            ${isEditor ? `<button id="saveSlaRuleBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ القاعدة</button>` : ""}
+            <button id="calcSlaBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-extrabold cursor-pointer">Calculate</button>
+            ${isEditor ? `<button id="saveSlaRuleBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Save Rule</button>` : ""}
           </div>
 
           <div id="slaCalcBox" class="hidden p-4 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
         </div>
 
         <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-          <table class="w-full text-xs text-right">
+          <table class="w-full text-xs text-left">
             <thead class="bg-[#F4F6FA] dark:bg-white/5">
               <tr>
-                <th class="p-3.5 font-extrabold font-en">Ticket type</th>
-                <th class="p-3.5 font-extrabold font-en">SLA</th>
-                <th class="p-3.5 font-extrabold font-en">Reminder</th>
-                ${isEditor ? `<th class="p-3.5 font-extrabold">إجراء</th>` : ""}
+                <th class="p-3.5 font-extrabold">Ticket type</th>
+                <th class="p-3.5 font-extrabold">SLA</th>
+                <th class="p-3.5 font-extrabold">Reminder</th>
+                ${isEditor ? `<th class="p-3.5 font-extrabold">Action</th>` : ""}
               </tr>
             </thead>
             <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
               ${slaRulesCache.map(r => `
                 <tr class="cursor-pointer hover:bg-[#F4F6FA]/70 dark:hover:bg-white/5" data-fill-sla="${r.id}">
-                  <td class="p-3.5 font-bold">${esc(r.ticketType)}</td>
-                  <td class="p-3.5">${esc(r.slaDays)} يوم</td>
-                  <td class="p-3.5">${esc(r.reminderDays)} يوم</td>
-                  ${isEditor ? `<td class="p-3.5"><button data-delsla="${r.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
+                  <td class="p-3.5 font-bold mixed-text">${esc(r.ticketType)}</td>
+                  <td class="p-3.5">${esc(r.slaDays)}d</td>
+                  <td class="p-3.5">${esc(r.reminderDays)}d</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-delsla="${r.id}" type="button" class="text-red-600 font-bold cursor-pointer">Delete</button></td>` : ""}
                 </tr>
-              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">لا توجد قواعد محفوظة.</td></tr>`}
+              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">No SLA rules saved yet.</td></tr>`}
             </tbody>
           </table>
         </div>
       `;
 
       $("calcSlaBtn").onclick = () => {
-        const ticketType = $("slaTicketType").value.trim() || "تيكيت";
+        const ticketType = $("slaTicketType").value.trim() || "Ticket";
         const slaDays = Number($("slaDays").value || 0);
         const reminderDays = Number($("slaReminder").value || 0);
         const now = new Date();
@@ -596,8 +688,8 @@
         const box = $("slaCalcBox");
         box.classList.remove("hidden");
         box.innerHTML = `
-          <div><span class="text-[#64748B]">Reminder (${esc(ticketType)}):</span> <strong class="text-[#210F60] dark:text-white">${rem.toLocaleDateString("ar-EG")}</strong></div>
-          <div><span class="text-[#64748B]">SLA (${esc(ticketType)}):</span> <strong class="text-[#009E63]">${due.toLocaleDateString("ar-EG")}</strong></div>
+          <div class="mixed-text"><span class="text-[#64748B]">Reminder (${esc(ticketType)}):</span> <strong class="text-[#210F60] dark:text-white">${rem.toLocaleDateString()}</strong></div>
+          <div class="mixed-text"><span class="text-[#64748B]">SLA (${esc(ticketType)}):</span> <strong class="text-[#009E63]">${due.toLocaleDateString()}</strong></div>
         `;
       };
 
@@ -606,16 +698,16 @@
           const ticketType = $("slaTicketType").value.trim();
           const slaDays = Number($("slaDays").value);
           const reminderDays = Number($("slaReminder").value);
-          if (!ticketType) return toast("اكتب اسم التيكيت أولاً");
+          if (!ticketType) return toast("Enter Ticket type first");
           await addDoc(collection(db, "slaRules"), { ticketType, slaDays: isNaN(slaDays) ? 0 : slaDays, reminderDays: isNaN(reminderDays) ? 0 : reminderDays });
-          toast("تم حفظ القاعدة");
+          toast("Rule saved");
           await loadAllData();
         };
         container.querySelectorAll("[data-delsla]").forEach(btn => {
           btn.onclick = async (e) => {
             e.stopPropagation();
             await deleteDoc(doc(db, "slaRules", btn.dataset.delsla));
-            toast("تم الحذف");
+            toast("Rule deleted");
             await loadAllData();
           };
         });
@@ -636,59 +728,65 @@
     function renderFees(container) {
       container.innerHTML = `
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">الرسوم</h2>
-          ${isEditor ? `<button id="toggleFeeBtn" class="px-4 py-2 rounded-xl bg-[#00B875] text-white text-xs font-extrabold">+ إضافة بند</button>` : ""}
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">Fees</h2>
+          ${isEditor ? `<button id="toggleFeeBtn" type="button" class="px-4 py-2 rounded-xl bg-[#00B875] text-white text-xs font-extrabold cursor-pointer">+ Add Item</button>` : ""}
         </div>
 
-        <!-- Fee Percentage Calculator -->
         <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border-2 border-[#1DCF9F]/30 shadow-sm mb-6 space-y-4">
-          <div class="text-sm font-black text-[#210F60] dark:text-white">حاسبة نسبة الرسوم</div>
+          <div class="text-sm font-black text-[#210F60] dark:text-white">Fee Percentage Calculator</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold mb-1.5">المبلغ</label>
+              <label class="block text-xs font-bold mb-1.5">Amount</label>
               <input id="feeCalcAmount" type="number" step="any" placeholder="1000"
-                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en" />
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1.5">النسبة (%)</label>
+              <label class="block text-xs font-bold mb-1.5">Rate (%)</label>
               <input id="feeCalcRate" type="number" step="any" placeholder="1.5"
-                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en" />
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
             <div class="flex items-end">
-              <button id="runFeeCalcBtn" type="button" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">احسب الرسوم</button>
+              <button id="runFeeCalcBtn" type="button" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Calculate</button>
             </div>
           </div>
-          <div id="feeCalcOutput" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#0D1126]">
-              <div class="text-[#64748B]">قيمة الرسوم</div>
-              <div id="feeValueOut" class="text-lg font-black text-[#210F60] dark:text-white font-en mt-0.5">0.00</div>
+              <div class="text-[#64748B]">Fee Value</div>
+              <div id="feeValueOut" class="text-lg font-black text-[#210F60] dark:text-white mt-0.5">0.00</div>
             </div>
             <div class="p-3.5 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10">
-              <div class="text-[#009E63]">الإجمالي بعد الرسوم</div>
-              <div id="feeTotalOut" class="text-lg font-black text-[#009E63] font-en mt-0.5">0.00</div>
+              <div class="text-[#009E63]">Total After Fee</div>
+              <div id="feeTotalOut" class="text-lg font-black text-[#009E63] mt-0.5">0.00</div>
             </div>
           </div>
         </div>
 
-        <div id="feeForm" class="hidden mb-4 p-4 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <input id="feeSvc" placeholder="الخدمة / المنتج" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
-          <input id="feeAmt" placeholder="الرسوم أو النسبة" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
-          <button id="saveFeeBtn" class="rounded-xl bg-[#210F60] text-white text-xs font-bold">حفظ</button>
+        <div id="feeForm" class="hidden mb-4 p-4 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <input id="feeSvc" placeholder="Service / الخدمة" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+          <input id="feeAmt" placeholder="Fee / Rate (e.g. 1.5%)" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+          <input id="feeTurnaround" type="text" placeholder="Timeline (e.g. 48 business hours / 60 days)" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+          <button id="saveFeeBtn" type="button" class="rounded-xl bg-[#210F60] text-white text-xs font-bold cursor-pointer">Save</button>
         </div>
 
         <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-          <table class="w-full text-xs text-right">
+          <table class="w-full text-xs text-left">
             <thead class="bg-[#F4F6FA] dark:bg-white/5">
-              <tr><th class="p-3.5 font-extrabold">الخدمة</th><th class="p-3.5 font-extrabold">الرسوم</th>${isEditor ? `<th class="p-3.5 font-extrabold">إجراء</th>` : ""}</tr>
+              <tr>
+                <th class="p-3.5 font-extrabold">Service</th>
+                <th class="p-3.5 font-extrabold">Fee</th>
+                <th class="p-3.5 font-extrabold">Timeline</th>
+                ${isEditor ? `<th class="p-3.5 font-extrabold">Action</th>` : ""}
+              </tr>
             </thead>
             <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
               ${feesCache.map(f => `
                 <tr>
-                  <td class="p-3.5 font-bold">${esc(f.service)}</td>
-                  <td class="p-3.5">${esc(f.amount)}</td>
-                  ${isEditor ? `<td class="p-3.5"><button data-delfee="${f.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
+                  <td class="p-3.5 font-bold mixed-text">${esc(f.service)}</td>
+                  <td class="p-3.5 mixed-text">${esc(f.amount)}</td>
+                  <td class="p-3.5 mixed-text">${esc(f.timeline || f.turnaround || "-")}</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-delfee="${f.id}" type="button" class="text-red-600 font-bold cursor-pointer">Delete</button></td>` : ""}
                 </tr>
-              `).join("") || `<tr><td colspan="3" class="p-6 text-center text-[#64748B]">لا توجد بنود مسجلة.</td></tr>`}
+              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">No fee items yet.</td></tr>`}
             </tbody>
           </table>
         </div>
@@ -708,10 +806,10 @@
       if (isEditor) {
         $("toggleFeeBtn").onclick = () => $("feeForm").classList.toggle("hidden");
         $("saveFeeBtn").onclick = async () => {
-          const s = $("feeSvc").value.trim(), a = $("feeAmt").value.trim();
+          const s = $("feeSvc").value.trim(), a = $("feeAmt").value.trim(), t = $("feeTurnaround").value.trim();
           if (!s || !a) return;
-          await addDoc(collection(db, "fees"), { service: s, amount: a });
-          toast("تمت إضافة البند");
+          await addDoc(collection(db, "fees"), { service: s, amount: a, timeline: t });
+          toast("Fee item added");
           await loadAllData();
         };
         container.querySelectorAll("[data-delfee]").forEach(b => {
@@ -720,29 +818,143 @@
       }
     }
 
+    function renderLimits(container) {
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex items-center gap-2.5">
+            ${renderBranchLogo("OPay Card")}
+            <h2 class="text-2xl font-black text-[#210F60] dark:text-white">OPay Card Limit</h2>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border-2 border-[#1DCF9F]/30 shadow-sm mb-6 space-y-4">
+          <div class="text-sm font-black text-[#210F60] dark:text-white">Card Transaction Limit Calculator</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Max Limit (EGP)</label>
+              <input id="limMax" type="number" step="any" placeholder="50000"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Used Amount (EGP)</label>
+              <input id="limUsed" type="number" step="any" placeholder="12500"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+            </div>
+            <div class="flex items-end">
+              <button id="calcLimBtn" type="button" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Check Remaining</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="limRemainingOut" class="text-[#009E63]">Remaining: 0.00</span>
+              <span id="limPctOut" class="text-[#64748B]">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[#F4F6FA] dark:bg-[#0D1126] overflow-hidden">
+              <div id="limBar" class="h-full bg-[#00B875] transition-all" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        ${isEditor ? `
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10 mb-6 grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <input id="limTxnType" placeholder="Transaction (e.g. ATM Withdrawal)" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+            <input id="limPeriod" placeholder="Period (Daily / Monthly / Per Tx)" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+            <input id="limAmount" placeholder="Limit (e.g. 20,000 EGP)" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+            <button id="saveLimBtn" type="button" class="rounded-xl bg-[#210F60] text-white text-xs font-bold cursor-pointer">Add Limit</button>
+          </div>
+        ` : ""}
+
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5">
+              <tr>
+                <th class="p-3.5 font-extrabold">Transaction</th>
+                <th class="p-3.5 font-extrabold">Period</th>
+                <th class="p-3.5 font-extrabold">Limit</th>
+                ${isEditor ? `<th class="p-3.5 font-extrabold">Action</th>` : ""}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${cardLimitsCache.map(item => `
+                <tr class="cursor-pointer hover:bg-[#F4F6FA]/70 dark:hover:bg-white/5" data-fill-lim="${item.id}">
+                  <td class="p-3.5 font-bold mixed-text">${esc(item.transaction)}</td>
+                  <td class="p-3.5 mixed-text">${esc(item.period)}</td>
+                  <td class="p-3.5 mixed-text">${esc(item.limit)}</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-dellim="${item.id}" type="button" class="text-red-600 font-bold cursor-pointer">Delete</button></td>` : ""}
+                </tr>
+              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">No card limits configured yet.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      const calcLim = () => {
+        const max = parseFloat($("limMax").value) || 0;
+        const used = parseFloat($("limUsed").value) || 0;
+        const rem = Math.max(0, max - used);
+        const pct = max > 0 ? Math.min(100, (used / max) * 100) : 0;
+        $("limRemainingOut").textContent = `Remaining: ${rem.toFixed(2)}`;
+        $("limPctOut").textContent = `${pct.toFixed(1)}%`;
+        $("limBar").style.width = `${pct}%`;
+        $("limBar").className = `h-full transition-all ${pct >= 90 ? "bg-red-500" : pct >= 70 ? "bg-amber-500" : "bg-[#00B875]"}`;
+      };
+      $("calcLimBtn").onclick = calcLim;
+      $("limMax").addEventListener("input", calcLim);
+      $("limUsed").addEventListener("input", calcLim);
+
+      if (isEditor) {
+        $("saveLimBtn").onclick = async () => {
+          const transaction = $("limTxnType").value.trim();
+          const period = $("limPeriod").value.trim();
+          const limit = $("limAmount").value.trim();
+          if (!transaction || !limit) return;
+          await addDoc(collection(db, "cardLimits"), { transaction, period: period || "Daily", limit });
+          toast("Card limit added");
+          await loadAllData();
+        };
+        container.querySelectorAll("[data-dellim]").forEach(btn => {
+          btn.onclick = async (e) => {
+            e.stopPropagation();
+            await deleteDoc(doc(db, "cardLimits", btn.dataset.dellim));
+            toast("Limit deleted");
+            await loadAllData();
+          };
+        });
+      }
+
+      container.querySelectorAll("[data-fill-lim]").forEach(row => {
+        row.onclick = () => {
+          const item = cardLimitsCache.find(x => x.id === row.dataset.fillLim);
+          if (!item) return;
+          const numeric = parseFloat(String(item.limit || "").replace(/[^0-9.]/g, ""));
+          if (!isNaN(numeric)) { $("limMax").value = numeric; calcLim(); }
+        };
+      });
+    }
+
     function renderAck(container) {
       const agents = rolesCache.map(r => r.email).filter(Boolean);
 
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <div>
-            <h2 class="text-2xl font-black text-[#210F60] dark:text-white">متابعة القراءة</h2>
-            <p class="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">${isEditor ? "داشبورد المحررين: متابعة الأجينت الذين لم يقرأوا المقالات الجديدة" : "حالة تأكيد القراءة للمقالات"}</p>
+            <h2 class="text-2xl font-black text-[#210F60] dark:text-white">Read Tracker</h2>
+            <p class="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">${isEditor ? "Editor dashboard: agents who have not read new articles" : "Your article read status"}</p>
           </div>
-          <button id="cpRemBtn" class="px-4 py-2 rounded-xl bg-[#EAFBF5] text-[#009E63] text-xs font-extrabold">نسخ تذكير واتساب</button>
+          <button id="cpRemBtn" type="button" class="px-4 py-2 rounded-xl bg-[#EAFBF5] text-[#009E63] text-xs font-extrabold cursor-pointer">Copy Reminder</button>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
-            <div class="text-xs text-[#64748B]">إجمالي المقالات</div>
+            <div class="text-xs text-[#64748B]">Total Articles</div>
             <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${articlesCache.length}</div>
           </div>
           <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
-            <div class="text-xs text-[#64748B]">تأكيدات القراءة</div>
+            <div class="text-xs text-[#64748B]">Read Confirmations</div>
             <div class="text-3xl font-black text-[#009E63] mt-1">${readsCache.length}</div>
           </div>
           <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
-            <div class="text-xs text-[#64748B]">الأجينت المسجلون</div>
+            <div class="text-xs text-[#64748B]">Registered Agents</div>
             <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${agents.length}</div>
           </div>
         </div>
@@ -758,32 +970,32 @@
                     <div class="inline-flex items-center gap-2">
                       ${renderBranchLogo(art.branch)}
                       <div>
-                        <div class="text-sm font-black text-[#210F60] dark:text-white">${esc(art.title)}</div>
-                        <div class="text-[11px] text-[#64748B]">${esc(art.branch)} · قرأ: ${readers.size} · لم يقرأ: ${unreadAgents.length}</div>
+                        <div class="text-sm font-black text-[#210F60] dark:text-white mixed-text">${esc(art.title)}</div>
+                        <div class="text-[11px] text-[#64748B] mixed-text">${esc(art.branch)} · Read: ${readers.size} · Unread: ${unreadAgents.length}</div>
                       </div>
                     </div>
                     <span class="px-3 py-1 rounded-full text-[11px] font-bold ${unreadAgents.length ? "bg-amber-100 text-amber-800" : "bg-[#EAFBF5] text-[#009E63]"}">
-                      ${unreadAgents.length ? `${unreadAgents.length} بانتظار القراءة` : "مكتمل ✓"}
+                      ${unreadAgents.length ? `${unreadAgents.length} pending` : "Completed ✓"}
                     </span>
                   </div>
                   <div class="flex flex-wrap gap-1.5">
                     ${unreadAgents.length
-                      ? unreadAgents.map(em => `<span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[11px] font-en" dir="ltr">${esc(em)}</span>`).join("")
-                      : `<span class="text-xs text-[#009E63] font-bold">جميع الأجينت المسجلين قرأوا هذا المقال.</span>`
+                      ? unreadAgents.map(em => `<span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[11px]">${esc(em)}</span>`).join("")
+                      : `<span class="text-xs text-[#009E63] font-bold">All registered agents have read this article.</span>`
                     }
                   </div>
                 </div>
               `;
-            }).join("") || `<div class="bg-white dark:bg-[#11162E] rounded-3xl p-8 text-center text-xs text-[#64748B]">لا توجد مقالات بعد.</div>`}
+            }).join("") || `<div class="bg-white dark:bg-[#11162E] rounded-3xl p-8 text-center text-xs text-[#64748B]">No articles yet.</div>`}
           </div>
         ` : `
           <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-            <table class="w-full text-xs text-right">
-              <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">المقال</th><th class="p-3.5 font-extrabold">الحالة</th></tr></thead>
+            <table class="w-full text-xs text-left">
+              <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">Article</th><th class="p-3.5 font-extrabold">Status</th></tr></thead>
               <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
                 ${articlesCache.map(a => {
                   const done = readsCache.some(r => r.articleId === a.id && r.email === currentUser.email);
-                  return `<tr><td class="p-3.5 font-bold">${esc(a.title)}</td><td class="p-3.5">${done ? "✓ تمت القراءة" : "بانتظار القراءة"}</td></tr>`;
+                  return `<tr><td class="p-3.5 font-bold mixed-text">${esc(a.title)}</td><td class="p-3.5">${done ? "✓ Read" : "Pending"}</td></tr>`;
                 }).join("")}
               </tbody>
             </table>
@@ -799,10 +1011,10 @@
           return `• ${art.title} (${art.branch}):\n` + unread.map(u => `  - ${u}`).join("\n");
         }).filter(Boolean);
         const text = lines.length
-          ? "تذكير — الأجينت الذين لم يقرأوا المقالات الجديدة على OPay Hub:\n\n" + lines.join("\n\n")
-          : "تمت قراءة جميع المقالات الجديدة بالكامل.";
+          ? "Reminder — Agents who haven't read new articles on OPay Hub:\n\n" + lines.join("\n\n")
+          : "All new articles have been read.";
         navigator.clipboard?.writeText(text);
-        toast("تم نسخ التذكير");
+        toast("Reminder copied");
       };
     }
 
