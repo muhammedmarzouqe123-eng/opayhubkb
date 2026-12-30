@@ -3,468 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPay Hub</title>
+  <title>OPay Hub | بوابة المعرفة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root {
-      --bg: #eef2f7;
-      --surface: #ffffff;
-      --surface-soft: #f8fafc;
-      --ink: #111528;
-      --muted: #5b647a;
-      --brand: #1dcf9f;
-      --brand-dark: #119e78;
-      --brand-soft: rgba(29, 207, 159, 0.14);
-      --navy: #12162e;
-      --navy-2: #1f2752;
-      --border: #e2e8f0;
-      --danger: #dc2626;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-lg: 0 24px 60px rgba(17, 21, 40, 0.14);
-      --shadow-sm: 0 6px 20px rgba(17, 21, 40, 0.05);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Cairo", "Segoe UI", Tahoma, Arial, sans-serif;
-      background:
-        radial-gradient(circle at 10% 0%, rgba(29, 207, 159, 0.14), transparent 36%),
-        radial-gradient(circle at 95% 12%, rgba(31, 39, 82, 0.12), transparent 40%),
-        var(--bg);
-      color: var(--ink);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Login View */
-    .login-wrap {
-      flex: 1;
-      display: grid;
-      grid-template-columns: 1.12fr 1fr;
-      max-width: 1000px;
-      width: calc(100% - 32px);
-      margin: 36px auto;
-      background: var(--surface);
-      border-radius: 24px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.7);
-      box-shadow: var(--shadow-lg);
-    }
-    .login-brand {
-      background:
-        radial-gradient(circle at 85% 15%, rgba(29, 207, 159, 0.28), transparent 45%),
-        linear-gradient(155deg, var(--navy) 0%, var(--navy-2) 100%);
-      color: #fff;
-      padding: 46px 38px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .logo-lockup {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      direction: ltr;
-      background: #fff;
-      color: var(--navy);
-      padding: 9px 15px;
-      border-radius: 13px;
-      width: fit-content;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-    }
-    .logo-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 7px;
-      background: #e6fbf5;
-      color: #0b7d5f;
-      border-right: 1px solid #d5e2dd;
-    }
-    .logo-word {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .login-brand h1 { margin: 28px 0 12px; font-size: 32px; font-weight: 800; letter-spacing: -0.4px; }
-    .login-brand p { margin: 0; color: rgba(255,255,255,0.84); line-height: 1.8; font-size: 14.5px; }
-    .login-highlights {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 24px;
-    }
-    .chip {
-      font-size: 12px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
-    }
-    .login-form {
-      padding: 46px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
-    }
-    .login-form h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; }
-    .login-form .sub { margin: 0 0 24px; color: var(--muted); font-size: 13.5px; }
-    label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
-    input, select, textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
-      color: var(--ink);
-      margin-bottom: 14px;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--brand-dark);
-      box-shadow: 0 0 0 3px var(--brand-soft);
-    }
-    .btn {
-      border: 0;
-      border-radius: var(--radius-sm);
-      padding: 10px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.12s ease, background 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--brand) 0%, #16b88d 100%);
-      color: #0b1920;
-      width: 100%;
-      box-shadow: 0 8px 20px rgba(20, 166, 127, 0.24);
-    }
-    .btn-primary:hover { background: linear-gradient(135deg, #17c093 0%, var(--brand-dark) 100%); color: #fff; }
-    .btn-ghost { background: #eef2f7; color: var(--ink); }
-    .btn-ghost:hover { background: #e2e8f0; }
-    .btn-danger { background: #fee2e2; color: var(--danger); }
-    .btn-danger:hover { background: #fecaca; }
-    .error-msg { color: var(--danger); font-size: 13px; min-height: 20px; margin-top: 6px; font-weight: 600; }
-
-    /* App Shell */
-    .app-shell { display: none; flex: 1; flex-direction: column; }
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(18, 22, 46, 0.94);
-      backdrop-filter: blur(12px);
-      color: #fff;
-      padding: 12px 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .topbar-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .search-box {
-      background: rgba(255,255,255,0.11);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff;
-      border-radius: 11px;
-      padding: 9px 14px;
-      width: 280px;
-      margin: 0;
-    }
-    .search-box::placeholder { color: rgba(255,255,255,0.68); }
-    .workspace {
-      display: grid;
-      grid-template-columns: 295px 1fr;
-      gap: 20px;
-      max-width: 1380px;
-      width: 100%;
-      margin: 22px auto;
-      padding: 0 20px;
-      flex: 1;
-      align-items: start;
-    }
-    .sidebar, .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-    .sidebar { position: sticky; top: 82px; }
-    .branch-btn {
-      width: 100%;
-      text-align: right;
-      background: var(--surface-soft);
-      border: 1px solid transparent;
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-family: inherit;
-      color: var(--ink);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      transition: all 0.16s ease;
-    }
-    .branch-btn.active, .branch-btn:hover {
-      background: #e8fbf5;
-      border-color: #9be8d2;
-      color: #096b52;
-    }
-    .sub1-item { margin: 6px 10px 10px 0; border-right: 2px solid #cbd5e1; padding-right: 12px; }
-    .sub2-item {
-      font-size: 13px;
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 2px;
-    }
-    .sub2-item:hover, .sub2-item.active { background: #f1f5f9; color: var(--ink); font-weight: 700; }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      background: var(--surface-soft);
-      padding: 6px;
-      border-radius: 13px;
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 16px;
-      border-radius: 9px;
-      border: 0;
-      cursor: pointer;
-      font-weight: 700;
-      font-family: inherit;
-      transition: all 0.16s ease;
-    }
-    .tab-btn.active { background: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(18, 22, 46, 0.18); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      background: linear-gradient(180deg, #ffffff 0%, #fafbfd 100%);
-      box-shadow: 0 4px 14px rgba(17, 21, 40, 0.03);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; border-radius: 12px; overflow: hidden; }
-    th, td { border-bottom: 1px solid var(--border); padding: 12px 10px; text-align: right; }
-    th { background: #f1f5f9; font-weight: 800; color: var(--navy); }
-    tr:hover td { background: #f8fafc; }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      background: #dcfce7;
-      color: #096b52;
-      border: 1px solid rgba(29, 207, 159, 0.35);
-    }
-    .muted { color: var(--muted); font-size: 13px; }
-    footer { text-align: center; padding: 18px; color: var(--muted); font-size: 12.5px; }
-    @media (max-width: 900px) {
-      .login-wrap, .workspace { grid-template-columns: 1fr; }
-      .sidebar { position: static; }
-      .search-box { width: 100%; }
-    }
+    :root { --logo-navy: #210F60; }
+    html.dark { --logo-navy: #ffffff; }
+    body { font-family: 'Cairo', sans-serif; }
   </style>
 </head>
-<body>
+<body class="bg-[#F4F6FA] dark:bg-[#0B0F1F] text-[#18182E] dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Login View -->
-  <section class="login-wrap" id="loginView">
-    <div class="login-brand">
-      <div>
-        <div class="logo-lockup" aria-label="OPay Hub">
-          <span class="logo-badge">HUB</span>
-          <span class="logo-word">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="#1dcf9f" stroke-width="3.2"/>
-              <path d="M8 12h8" stroke="#171936" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- =================================================================
+       LOGIN GATE (v7.1 Split Design)
+       ================================================================= -->
+  <div id="loginGate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#11162E]">
+      
+      <!-- Right Brand Panel -->
+      <div class="relative p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-[#210F60] via-[#1A134B] to-[#0D1126] text-white overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
+        <div class="relative z-10 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg" dir="ltr">
+            <svg viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true">
+              <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
+              <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="#210F60" />
             </svg>
-            Pay
-          </span>
+            <span class="font-extrabold tracking-tight text-[#210F60] font-en text-[21px] leading-none">Pay</span>
+            <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase font-en">Hub</span>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div class="text-[11px] font-en font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">OPay Hub</div>
+            <h1 class="text-2xl sm:text-3xl font-black leading-tight text-white">بوابة OPay Hub</h1>
+            <p class="text-sm text-white/75 leading-relaxed">
+              المرجع التشغيلي الموحد لفريق خدمة العملاء — الفروع، الإجراءات، خطوات التحقق، الردود الجاهزة، وحاسبة SLA.
+            </p>
+          </div>
         </div>
-        <h1>OPay Hub</h1>
-        <p>بوابة المعرفة التشغيلية لفريق خدمة العملاء — مرجع موحد للفروع والسياسات والرسوم ومواعيد المعالجة.</p>
-        <div class="login-highlights">
-          <span class="chip">5 فروع رئيسية</span>
-          <span class="chip">حاسبة SLA</span>
-          <span class="chip">متابعة القراءة</span>
+
+        <div class="relative z-10 pt-6 mt-8 border-t border-white/10 text-[11px] font-semibold tracking-wide text-white/65">
+          © 2026 OPay — جميع الحقوق محفوظة.
         </div>
       </div>
-      <div class="muted" style="color: rgba(255,255,255,0.68);">وصول آمن حسب الصلاحيات المعتمدة</div>
+
+      <!-- Left Clean White Sign-In Form -->
+      <div class="p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#11162E]">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">تسجيل الدخول</h2>
+          <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">أدخل البريد الإلكتروني وكلمة المرور المعتمدة.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-bold mb-1.5">البريد الإلكتروني</label>
+            <input id="loginEmail" type="email" required dir="ltr" placeholder="name@opay-inc.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          </div>
+          <div>
+            <label for="loginPass" class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+            <input id="loginPass" type="password" required dir="ltr" placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm shadow-lg shadow-[#00B875]/25 transition cursor-pointer">
+            تسجيل الدخول
+          </button>
+          <p id="loginError" class="text-xs text-red-600 font-bold min-h-[18px]"></p>
+        </form>
+      </div>
     </div>
-
-    <form class="login-form" id="loginForm">
-      <h2>تسجيل الدخول</h2>
-      <p class="sub">أدخل البريد الإلكتروني وكلمة المرور للمتابعة.</p>
-      <label for="loginEmail">البريد الإلكتروني</label>
-      <input id="loginEmail" type="email" required autocomplete="username" placeholder="name@opay-inc.com" />
-      <label for="loginPassword">كلمة المرور</label>
-      <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" />
-      <button type="submit" class="btn btn-primary">دخول</button>
-      <div class="error-msg" id="loginError"></div>
-    </form>
-  </section>
-
-  <!-- Main App View -->
-  <div class="app-shell" id="appView">
-    <header class="topbar">
-      <div class="topbar-right">
-        <div class="logo-lockup" style="padding:6px 12px;">
-          <span class="logo-badge">HUB</span>
-          <span class="logo-word" style="font-size:18px;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="#1dcf9f" stroke-width="3.2"/>
-              <path d="M8 12h8" stroke="#171936" stroke-width="2.6" stroke-linecap="round"/>
-            </svg>
-            Pay
-          </span>
-        </div>
-        <span id="userBadge" class="badge"></span>
-      </div>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <input id="searchInput" class="search-box" type="search" placeholder="بحث سريع... (Ctrl+K)" />
-        <button id="logoutBtn" class="btn btn-ghost" type="button">خروج</button>
-      </div>
-    </header>
-
-    <div class="workspace">
-      <aside class="sidebar">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <strong>الفروع (3 مستويات)</strong>
-          <button id="addSub1Btn" class="btn btn-ghost" type="button" style="padding:5px 10px; font-size:12px; display:none;">+ Sub 1</button>
-        </div>
-        <div id="treeContainer"></div>
-      </aside>
-
-      <main class="panel">
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="articles">المقالات</button>
-          <button class="tab-btn" data-tab="sla">حاسبة SLA</button>
-          <button class="tab-btn" data-tab="fees">جدول الرسوم</button>
-          <button class="tab-btn" data-tab="compliance">متابعة القراءة</button>
-        </div>
-
-        <!-- Articles Tab -->
-        <section id="tab-articles">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-            <div>
-              <h3 id="currentPathTitle" style="margin:0; font-size:20px; font-weight:800;">اختر فرعاً</h3>
-              <div class="muted" id="currentPathSub"></div>
-            </div>
-            <button id="newArticleBtn" class="btn btn-primary" type="button" style="width:auto; display:none;">+ مقال جديد</button>
-          </div>
-
-          <div id="articleEditor" class="card" style="display:none; margin-bottom:16px;">
-            <h4 style="margin-top:0;">تحرير مقال</h4>
-            <input id="artTitle" placeholder="عنوان المقال" />
-            <textarea id="artBody" rows="5" placeholder="خطوات الحل والرد الجاهز..."></textarea>
-            <div style="display:flex; gap:8px;">
-              <button id="saveArticleBtn" class="btn btn-primary" type="button" style="width:auto;">حفظ المقال</button>
-              <button id="cancelArticleBtn" class="btn btn-ghost" type="button">إلغاء</button>
-            </div>
-          </div>
-
-          <div id="articlesList" class="grid-2"></div>
-        </section>
-
-        <!-- SLA Tab -->
-        <section id="tab-sla" style="display:none;">
-          <h3 style="margin-top:0; font-weight:800;">حاسبة SLA (تيكيت + استعجال مع تخطي الجمعة والسبت)</h3>
-          <div class="grid-2" style="margin-bottom:14px;">
-            <div class="card">
-              <label for="slaStart">تاريخ ووقت البداية</label>
-              <input id="slaStart" type="datetime-local" />
-              <label for="slaType">نوع المعالجة</label>
-              <select id="slaType">
-                <option value="ticket">تيكيت قياسي (3 أيام عمل)</option>
-                <option value="escalation">استعجال (1 يوم عمل)</option>
-              </select>
-              <button id="calcSlaBtn" class="btn btn-primary" type="button">احسب موعد الإغلاق</button>
-            </div>
-            <div class="card" id="slaResult">
-              <div class="muted">النتيجة ستظهر هنا بعد الحساب.</div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Fees Tab -->
-        <section id="tab-fees" style="display:none;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-            <h3 style="margin:0; font-weight:800;">جدول الرسوم</h3>
-            <button id="addFeeBtn" class="btn btn-primary" type="button" style="width:auto; display:none;">+ إضافة بند رسوم</button>
-          </div>
-          <div id="feeForm" class="card" style="display:none; margin-bottom:14px;">
-            <div class="grid-2">
-              <input id="feeService" placeholder="الخدمة / المنتج" />
-              <input id="feeAmount" placeholder="الرسوم أو النسبة" />
-            </div>
-            <button id="saveFeeBtn" class="btn btn-primary" type="button" style="width:auto;">حفظ البند</button>
-          </div>
-          <table>
-            <thead>
-              <tr><th>الخدمة</th><th>الرسوم</th><th id="feeActionCol" style="display:none;">إجراء</th></tr>
-            </thead>
-            <tbody id="feesBody"></tbody>
-          </table>
-        </section>
-
-        <!-- Compliance Tab -->
-        <section id="tab-compliance" style="display:none;">
-          <h3 style="margin-top:0; font-weight:800;">متابعة القراءة</h3>
-          <div class="card" style="margin-bottom:14px;">
-            <div id="complianceStats"></div>
-            <button id="copyWhatsappBtn" class="btn btn-ghost" type="button" style="margin-top:10px;">نسخ رسالة تذكير واتساب</button>
-          </div>
-          <table>
-            <thead><tr><th>المقال</th><th>تأكيدات القراءة</th></tr></thead>
-            <tbody id="complianceBody"></tbody>
-          </table>
-        </section>
-      </main>
-    </div>
-
-    <footer>© 2026 OPay — جميع الحقوق محفوظة.</footer>
   </div>
 
+  <!-- =================================================================
+       MAIN APP SHELL (v7.1)
+       ================================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex">
+    
+    <!-- SIDEBAR -->
+    <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-l border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
+      <div class="p-4 flex flex-col h-full overflow-hidden">
+        <!-- Logo -->
+        <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
+          <div dir="ltr" class="inline-flex items-center gap-2 select-none whitespace-nowrap">
+            <svg viewBox="0 0 36 28" width="30" height="23" fill="none" aria-hidden="true">
+              <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
+              <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="var(--logo-navy)" />
+            </svg>
+            <span class="font-extrabold tracking-tight font-en text-[20px] leading-none" style="color:var(--logo-navy);">Pay</span>
+            <span class="h-5 w-px bg-slate-200 dark:bg-white/20 mx-0.5"></span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold tracking-wider uppercase font-en">Hub</span>
+          </div>
+          <button id="themeToggle" type="button" title="تبديل المظهر" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition">
+            🌓
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="mb-4">
+          <input id="searchInput" type="search" placeholder="بحث سريع... (Ctrl+K)"
+            class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+
+        <!-- Navigation -->
+        <nav class="space-y-1 mb-4">
+          <button data-view="articles" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-[#EAFBF5] text-[#009E63]">
+            📚 <span>قاعدة المعرفة</span>
+          </button>
+          <button data-view="sla" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            ⏱️ <span>حاسبة SLA</span>
+          </button>
+          <button data-view="fees" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            💳 <span>جدول الرسوم</span>
+          </button>
+          <button data-view="ack" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            ✅ <span>متابعة القراءة</span>
+          </button>
+        </nav>
+
+        <!-- Branches Tree -->
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-extrabold text-[#64748B] dark:text-slate-400">الفروع (3 مستويات)</span>
+          <button id="addSub1Btn" class="hidden px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold hover:bg-[#d1f7e8]">+ Sub 1</button>
+        </div>
+        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1 pl-1"></div>
+
+        <!-- Sidebar Footer -->
+        <div class="pt-3 mt-3 border-t border-[#E2E8F0] dark:border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F6FA] dark:bg-[#0D1126]">
+            <div class="min-w-0">
+              <div id="userEmailLabel" class="text-[11px] font-bold truncate font-en" dir="ltr"></div>
+              <span id="userRoleBadge" class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold"></span>
+            </div>
+            <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100">خروج</button>
+          </div>
+          <div class="flex items-center justify-between pt-0.5 text-[10px] text-slate-400">
+            <span class="font-bold">OPay Hub · بوابة المعرفة</span>
+            <span class="font-en">v7.1</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col">
+      <div id="mainContent" class="max-w-5xl w-full mx-auto flex-1"></div>
+      <footer class="max-w-5xl w-full mx-auto mt-10 pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
+        <span>© 2026 OPay — جميع الحقوق محفوظة.</span>
+        <span class="font-en">OPay Hub</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =================================================================
+       ARTICLE EDITOR MODAL (v7.1)
+       ================================================================= -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#11162E] w-full max-w-2xl rounded-3xl p-6 shadow-2xl border border-[#E2E8F0] dark:border-white/10 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-black text-[#210F60] dark:text-white">مقال جديد</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">عنوان المقال</label>
+          <input id="artTitle" type="text" placeholder="مثال: خطوات استرداد عملية POS مرفوضة"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">المحتوى والإجراءات</label>
+          <textarea id="artContent" rows="6" placeholder="اكتب الإجراءات التشغيلية والتفاصيل بوضوح... يدعم العناوين (##) والقوائم (- )."
+            class="w-full p-3.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">خطوات تحقق تفاعلية (سطر لكل خطوة)</label>
+            <textarea id="artChecklist" rows="3" placeholder="التحقق من رقم العملية&#10;مراجعة حالة التسوية"
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">رد جاهز للعميل (AR / EN Macro)</label>
+            <textarea id="artMacro" rows="3" placeholder="نص رد سريع للوكيل أثناء التواصل مع العميل..."
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">الوسوم / الكلمات المفتاحية (مفصولة بفاصلة)</label>
+          <input id="artKeywords" type="text" placeholder="تسوية, refund, pos"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-bold">إلغاء</button>
+        <button id="saveArticleBtn" type="button" class="px-5 py-2 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ المقال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-bold shadow-xl"></div>
+
+  <!-- =================================================================
+       FIREBASE + APP LOGIC
+       ================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, deleteDoc, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCtNs-R5uRYC0HIa0ruKwlS7xLhdVRPWwc",
@@ -477,13 +239,13 @@
     };
 
     const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
     let currentUser = null;
     let isEditor = false;
+    let activeView = "articles";
     let activeBranch = BRANCHES[0];
     let activeSub1 = "";
     let activeSub2 = "";
@@ -491,43 +253,53 @@
     let articlesCache = [];
     let feesCache = [];
     let readsCache = [];
-    let editingArticleId = null;
+    let editingId = null;
 
     const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const toast = (msg) => {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2400);
+    };
 
-    // Login / Logout
+    // Dark Mode
+    if (localStorage.getItem("opay_dark") === "1") document.documentElement.classList.add("dark");
+    $("themeToggle").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("opay_dark", document.documentElement.classList.contains("dark") ? "1" : "0");
+    };
+
+    // Auth
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("loginError").textContent = "";
       try {
-        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPassword").value);
-      } catch (err) {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
+      } catch {
         $("loginError").textContent = "تعذر تسجيل الدخول. تأكد من البيانات وصلاحية الحساب.";
       }
     });
-
-    $("logoutBtn").addEventListener("click", () => signOut(auth));
+    $("logoutBtn").onclick = () => signOut(auth);
 
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       if (!user) {
-        $("loginView").style.display = "grid";
-        $("appView").style.display = "none";
+        $("loginGate").classList.remove("hidden");
+        $("appShell").classList.add("hidden");
         return;
       }
-
-      const emailKey = (user.email || "").toLowerCase();
-      const roleSnap = await getDoc(doc(db, "roles", emailKey));
+      const roleSnap = await getDoc(doc(db, "roles", (user.email || "").toLowerCase()));
       isEditor = roleSnap.exists() && roleSnap.data().role === "editor";
 
-      $("loginView").style.display = "none";
-      $("appView").style.display = "flex";
-      $("userBadge").textContent = `${user.email} · ${isEditor ? "Editor" : "Viewer"}`;
-
-      $("addSub1Btn").style.display = isEditor ? "inline-block" : "none";
-      $("newArticleBtn").style.display = isEditor ? "inline-block" : "none";
-      $("addFeeBtn").style.display = isEditor ? "inline-block" : "none";
-      $("feeActionCol").style.display = isEditor ? "table-cell" : "none";
+      $("loginGate").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+      $("userEmailLabel").textContent = user.email;
+      const badge = $("userRoleBadge");
+      badge.textContent = isEditor ? "Editor · محرر" : "Viewer · وكيل";
+      badge.className = `inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold ${isEditor ? "bg-[#210F60] text-white" : "bg-[#EAFBF5] text-[#009E63]"}`;
+      $("addSub1Btn").classList.toggle("hidden", !isEditor);
 
       await loadAllData();
     });
@@ -535,64 +307,47 @@
     async function loadAllData() {
       const treeSnap = await getDoc(doc(db, "config", "tree"));
       treeData = treeSnap.exists() ? treeSnap.data() : {};
-      BRANCHES.forEach((b) => {
-        if (!treeData[b]) treeData[b] = {};
-      });
+      BRANCHES.forEach(b => { if (!treeData[b]) treeData[b] = {}; });
 
       const [artSnap, feeSnap, readSnap] = await Promise.all([
         getDocs(collection(db, "articles")),
         getDocs(collection(db, "fees")),
         getDocs(collection(db, "reads"))
       ]);
-
-      articlesCache = artSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      feesCache = feeSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      readsCache = readSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      articlesCache = artSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      feesCache = feeSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      readsCache = readSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
       renderTree();
-      renderArticles();
-      renderFees();
-      renderCompliance();
+      renderView();
     }
 
     function renderTree() {
-      const container = $("treeContainer");
-      container.innerHTML = "";
-      BRANCHES.forEach((branch) => {
+      const el = $("treeContainer");
+      el.innerHTML = "";
+      BRANCHES.forEach(branch => {
         const bBtn = document.createElement("button");
-        bBtn.type = "button";
-        bBtn.className = `branch-btn ${branch === activeBranch ? "active" : ""}`;
-        bBtn.innerHTML = `<span>${branch}</span><span>▾</span>`;
-        bBtn.onclick = () => {
-          activeBranch = branch;
-          activeSub1 = "";
-          activeSub2 = "";
-          renderTree();
-          renderArticles();
-        };
-        container.appendChild(bBtn);
+        bBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${branch === activeBranch ? "bg-[#210F60] text-white" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+        bBtn.innerHTML = `<span>${branch}</span><span class="opacity-70">▾</span>`;
+        bBtn.onclick = () => { activeBranch = branch; activeSub1 = ""; activeSub2 = ""; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+        el.appendChild(bBtn);
 
         if (branch === activeBranch) {
-          const sub1Map = treeData[branch] || {};
-          Object.keys(sub1Map).forEach((s1) => {
-            const s1Wrap = document.createElement("div");
-            s1Wrap.className = "sub1-item";
-            const s1Head = document.createElement("div");
-            s1Head.style.cssText = "display:flex; justify-content:space-between; align-items:center; font-weight:700; font-size:14px;";
-            s1Head.innerHTML = `<span style="cursor:pointer;" data-s1="${s1}">${s1}</span>`;
-            s1Head.querySelector("span").onclick = () => {
-              activeSub1 = s1;
-              activeSub2 = "";
-              renderArticles();
-            };
+          const s1Map = treeData[branch] || {};
+          Object.keys(s1Map).forEach(s1 => {
+            const wrap = document.createElement("div");
+            wrap.className = "mr-3 mt-1 pr-2.5 border-r-2 border-[#E2E8F0] dark:border-white/15 space-y-0.5";
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between gap-1 text-[11px] font-bold";
+            row.innerHTML = `<button class="text-right flex-1 py-1 hover:text-[#009E63]">${esc(s1)}</button>`;
+            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; renderView(); };
             if (isEditor) {
               const addS2 = document.createElement("button");
-              addS2.type = "button";
-              addS2.textContent = "+ Sub 2";
-              addS2.className = "btn btn-ghost";
-              addS2.style.cssText = "padding:2px 7px; font-size:11px;";
+              addS2.textContent = "+";
+              addS2.title = "إضافة Sub 2";
+              addS2.className = "px-1.5 py-0.5 rounded bg-[#EAFBF5] text-[#009E63] text-[10px]";
               addS2.onclick = async () => {
-                const name = prompt("اسم Sub 2:");
+                const name = prompt(`إضافة Sub 2 تحت ${s1}:`);
                 if (!name) return;
                 const arr = Array.isArray(treeData[branch][s1]) ? treeData[branch][s1] : [];
                 if (!arr.includes(name.trim())) arr.push(name.trim());
@@ -600,213 +355,309 @@
                 await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
                 renderTree();
               };
-              s1Head.appendChild(addS2);
+              row.appendChild(addS2);
             }
-            s1Wrap.appendChild(s1Head);
-
-            const sub2List = Array.isArray(sub1Map[s1]) ? sub1Map[s1] : [];
-            sub2List.forEach((s2) => {
-              const s2El = document.createElement("div");
-              s2El.className = `sub2-item ${activeSub1 === s1 && activeSub2 === s2 ? "active" : ""}`;
-              s2El.textContent = s2;
-              s2El.onclick = () => {
-                activeSub1 = s1;
-                activeSub2 = s2;
-                renderTree();
-                renderArticles();
-              };
-              s1Wrap.appendChild(s2El);
+            wrap.appendChild(row);
+            (Array.isArray(s1Map[s1]) ? s1Map[s1] : []).forEach(s2 => {
+              const s2Btn = document.createElement("button");
+              s2Btn.className = `block w-full text-right text-[11px] px-2 py-1 rounded-lg ${activeSub1 === s1 && activeSub2 === s2 ? "bg-[#EAFBF5] text-[#009E63] font-bold" : "text-[#64748B] dark:text-slate-400 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+              s2Btn.textContent = s2;
+              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; renderTree(); renderView(); };
+              wrap.appendChild(s2Btn);
             });
-
-            container.appendChild(s1Wrap);
+            el.appendChild(wrap);
           });
         }
       });
     }
 
-    $("addSub1Btn").addEventListener("click", async () => {
-      if (!isEditor) return;
+    $("addSub1Btn").onclick = async () => {
       const name = prompt(`إضافة Sub 1 تحت ${activeBranch}:`);
       if (!name) return;
       treeData[activeBranch] = treeData[activeBranch] || {};
       if (!treeData[activeBranch][name.trim()]) treeData[activeBranch][name.trim()] = [];
       await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
       renderTree();
+    };
+
+    function updateNav() {
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const active = b.dataset.view === activeView;
+        b.className = `nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition ${active ? "bg-[#EAFBF5] text-[#009E63]" : "text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+      });
+    }
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.onclick = () => { activeView = b.dataset.view; updateNav(); renderView(); };
     });
 
-    function renderArticles() {
-      const q = ($("searchInput").value || "").trim().toLowerCase();
-      $("currentPathTitle").textContent = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
-      $("currentPathSub").textContent = "هيكل 3 مستويات فقط";
+    function renderView() {
+      const c = $("mainContent");
+      if (activeView === "articles") renderArticles(c);
+      else if (activeView === "sla") renderSla(c);
+      else if (activeView === "fees") renderFees(c);
+      else if (activeView === "ack") renderAck(c);
+    }
 
-      const filtered = articlesCache.filter((a) => {
-        if (q) {
-          return (a.title || "").toLowerCase().includes(q) || (a.body || "").toLowerCase().includes(q);
-        }
+    function formatProse(text) {
+      return esc(text || "").split("\n").map(line => {
+        if (line.startsWith("## ")) return `<h4 class="text-sm font-black text-[#210F60] dark:text-white mt-3 mb-1">${line.slice(3)}</h4>`;
+        if (line.startsWith("- ")) return `<div class="flex gap-2 items-start"><span class="text-[#00B875] font-bold">•</span><span>${line.slice(2)}</span></div>`;
+        return line ? `<p class="mb-1">${line}</p>` : `<div class="h-1.5"></div>`;
+      }).join("");
+    }
+
+    function renderArticles(container) {
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const path = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
+      const list = articlesCache.filter(a => {
+        if (q) return (a.title||"").toLowerCase().includes(q) || (a.body||"").toLowerCase().includes(q) || (a.keywords||"").toLowerCase().includes(q);
         if (a.branch !== activeBranch) return false;
         if (activeSub1 && a.sub1 !== activeSub1) return false;
         if (activeSub2 && a.sub2 !== activeSub2) return false;
         return true;
       });
 
-      const list = $("articlesList");
-      list.innerHTML = filtered.length ? "" : '<p class="muted">لا توجد مقالات في هذا المسار حالياً.</p>';
-
-      filtered.forEach((art) => {
-        const readCount = readsCache.filter((r) => r.articleId === art.id).length;
-        const alreadyRead = readsCache.some((r) => r.articleId === art.id && r.email === currentUser.email);
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <div class="muted" style="font-size:11.5px; margin-bottom:6px; font-weight:700;">${[art.branch, art.sub1, art.sub2].filter(Boolean).join(" › ")}</div>
-          <h4 style="margin:0 0 8px; font-size:16px; font-weight:800;">${escapeHtml(art.title || "")}</h4>
-          <p style="white-space:pre-line; font-size:13.5px; line-height:1.7; color:#334155;">${escapeHtml(art.body || "")}</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; align-items:center;">
-            <button class="btn btn-ghost" data-read="${art.id}" type="button">${alreadyRead ? "تمت القراءة ✓" : "تأكيد القراءة"}</button>
-            <span class="muted">(${readCount})</span>
-            ${isEditor ? `<button class="btn btn-ghost" data-edit="${art.id}" type="button">تعديل</button>
-                         <button class="btn btn-danger" data-del="${art.id}" type="button">حذف</button>` : ""}
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="text-[11px] font-bold text-[#009E63] mb-0.5">${q ? "نتائج البحث" : "المسار الحالي"}</div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white">${esc(q ? `«${q}»` : path)}</h2>
           </div>
-        `;
-        card.querySelector(`[data-read="${art.id}"]`).onclick = async () => {
-          const docId = `${art.id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
-          await setDoc(doc(db, "reads", docId), { articleId: art.id, email: currentUser.email, updatedAt: serverTimestamp() });
+          ${isEditor ? `<button id="openNewArtBtn" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition">+ مقال جديد</button>` : ""}
+        </div>
+        <div class="space-y-4">
+          ${list.length ? list.map(art => {
+            const readCount = readsCache.filter(r => r.articleId === art.id).length;
+            const isRead = readsCache.some(r => r.articleId === art.id && r.email === currentUser.email);
+            const checklist = Array.isArray(art.checklist) ? art.checklist : [];
+            return `
+              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 mb-1">${esc([art.branch, art.sub1, art.sub2].filter(Boolean).join(" › "))}</div>
+                    <h3 class="text-lg font-black text-[#210F60] dark:text-white">${esc(art.title)}</h3>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button data-read="${art.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
+                      ${isRead ? "✓ تمت القراءة" : "تأكيد القراءة"} (${readCount})
+                    </button>
+                    ${isEditor ? `
+                      <button data-edit="${art.id}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold">تعديل</button>
+                      <button data-del="${art.id}" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold">حذف</button>
+                    ` : ""}
+                  </div>
+                </div>
+
+                <div class="text-sm leading-relaxed text-[#18182E] dark:text-slate-200">${formatProse(art.body)}</div>
+
+                ${checklist.length ? `
+                  <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#0D1126] border border-[#E2E8F0] dark:border-white/10 space-y-2">
+                    <div class="text-xs font-extrabold text-[#210F60] dark:text-white">قائمة التحقق أثناء التنفيذ</div>
+                    <div class="space-y-1.5">
+                      ${checklist.map(item => `<label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" class="accent-[#00B875] w-4 h-4 rounded" /><span>${esc(item)}</span></label>`).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+
+                ${art.macro ? `
+                  <div class="p-4 rounded-2xl bg-[#EAFBF5]/60 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold text-[#009E63]">الرد الجاهز (Macro)</span>
+                      <button data-copy="${esc(art.macro)}" class="px-3 py-1 rounded-lg bg-[#00B875] text-white text-[11px] font-bold hover:bg-[#009E63]">نسخ الرد</button>
+                    </div>
+                    <pre class="text-xs whitespace-pre-wrap font-sans text-[#18182E] dark:text-slate-100">${esc(art.macro)}</pre>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("") : `
+            <div class="bg-white dark:bg-[#11162E] rounded-3xl p-10 text-center border border-dashed border-[#CBD5E1] dark:border-white/15">
+              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">لا توجد مقالات في هذا المسار حالياً.</p>
+            </div>
+          `}
+        </div>
+      `;
+
+      $("openNewArtBtn")?.addEventListener("click", () => openModal(null));
+      container.querySelectorAll("[data-read]").forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.dataset.read;
+          const docId = `${id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
+          await setDoc(doc(db, "reads", docId), { articleId: id, email: currentUser.email, updatedAt: serverTimestamp() });
+          toast("تم تسجيل تأكيد القراءة ✓");
           await loadAllData();
         };
-        if (isEditor) {
-          card.querySelector(`[data-edit="${art.id}"]`).onclick = () => {
-            editingArticleId = art.id;
-            $("artTitle").value = art.title || "";
-            $("artBody").value = art.body || "";
-            $("articleEditor").style.display = "block";
-          };
-          card.querySelector(`[data-del="${art.id}"]`).onclick = async () => {
-            if (!confirm("حذف المقال؟")) return;
-            await deleteDoc(doc(db, "articles", art.id));
+      });
+      container.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.onclick = () => { navigator.clipboard?.writeText(btn.dataset.copy); toast("تم نسخ الرد الجاهز"); };
+      });
+      if (isEditor) {
+        container.querySelectorAll("[data-edit]").forEach(btn => {
+          btn.onclick = () => openModal(articlesCache.find(a => a.id === btn.dataset.edit));
+        });
+        container.querySelectorAll("[data-del]").forEach(btn => {
+          btn.onclick = async () => {
+            if (!confirm("هل تريد حذف هذا المقال؟")) return;
+            await deleteDoc(doc(db, "articles", btn.dataset.del));
+            toast("تم حذف المقال");
             await loadAllData();
           };
-        }
-        list.appendChild(card);
-      });
+        });
+      }
     }
 
-    $("newArticleBtn").addEventListener("click", () => {
-      editingArticleId = null;
-      $("artTitle").value = "";
-      $("artBody").value = "";
-      $("articleEditor").style.display = "block";
-    });
-    $("cancelArticleBtn").addEventListener("click", () => { $("articleEditor").style.display = "none"; });
+    function openModal(art) {
+      editingId = art ? art.id : null;
+      $("modalTitle").textContent = art ? "تعديل المقال" : "مقال جديد";
+      $("artTitle").value = art?.title || "";
+      $("artContent").value = art?.body || "";
+      $("artChecklist").value = (art?.checklist || []).join("\n");
+      $("artMacro").value = art?.macro || "";
+      $("artKeywords").value = art?.keywords || "";
+      $("articleModal").classList.remove("hidden");
+    }
+    const closeModal = () => $("articleModal").classList.add("hidden");
+    $("closeModalBtn").onclick = closeModal;
+    $("cancelModalBtn").onclick = closeModal;
 
-    $("saveArticleBtn").addEventListener("click", async () => {
-      if (!isEditor) return;
+    $("saveArticleBtn").onclick = async () => {
       const title = $("artTitle").value.trim();
-      const body = $("artBody").value.trim();
       if (!title) return;
       const payload = {
         title,
-        body,
+        body: $("artContent").value.trim(),
+        checklist: $("artChecklist").value.split("\n").map(s => s.trim()).filter(Boolean),
+        macro: $("artMacro").value.trim(),
+        keywords: $("artKeywords").value.trim(),
         branch: activeBranch,
         sub1: activeSub1 || "عام",
         sub2: activeSub2 || "عام",
         updatedAt: serverTimestamp()
       };
-      if (editingArticleId) {
-        await setDoc(doc(db, "articles", editingArticleId), payload, { merge: true });
-      } else {
-        await addDoc(collection(db, "articles"), payload);
-      }
-      $("articleEditor").style.display = "none";
+      if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
+      else await addDoc(collection(db, "articles"), payload);
+      closeModal();
+      toast("تم حفظ المقال بنجاح");
       await loadAllData();
-    });
+    };
 
-    // SLA Calculator (skips Friday & Saturday)
-    $("calcSlaBtn").addEventListener("click", () => {
-      const val = $("slaStart").value;
-      if (!val) { $("slaResult").innerHTML = '<div class="error-msg">اختر تاريخ البداية أولاً.</div>'; return; }
-      let dt = new Date(val);
-      let daysToAdd = $("slaType").value === "escalation" ? 1 : 3;
-      while (daysToAdd > 0) {
-        dt.setDate(dt.getDate() + 1);
-        const day = dt.getDay(); // 5 = Fri, 6 = Sat
-        if (day !== 5 && day !== 6) daysToAdd--;
-      }
-      $("slaResult").innerHTML = `<strong>موعد الإغلاق المتوقع:</strong><div style="margin-top:8px; font-size:16px; color:#096b52; font-weight:800;">${dt.toLocaleString("ar-EG")}</div>`;
-    });
-
-    // Fees
-    $("addFeeBtn").addEventListener("click", () => { $("feeForm").style.display = "block"; });
-    $("saveFeeBtn").addEventListener("click", async () => {
-      if (!isEditor) return;
-      const service = $("feeService").value.trim();
-      const amount = $("feeAmount").value.trim();
-      if (!service || !amount) return;
-      await addDoc(collection(db, "fees"), { service, amount });
-      $("feeService").value = "";
-      $("feeAmount").value = "";
-      $("feeForm").style.display = "none";
-      await loadAllData();
-    });
-
-    function renderFees() {
-      const body = $("feesBody");
-      body.innerHTML = "";
-      feesCache.forEach((f) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${escapeHtml(f.service || "")}</td><td>${escapeHtml(f.amount || "")}</td>`;
-        if (isEditor) {
-          const td = document.createElement("td");
-          const btn = document.createElement("button");
-          btn.className = "btn btn-danger";
-          btn.textContent = "حذف";
-          btn.onclick = async () => { await deleteDoc(doc(db, "fees", f.id)); await loadAllData(); };
-          td.appendChild(btn);
-          tr.appendChild(td);
+    function renderSla(container) {
+      container.innerHTML = `
+        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">حاسبة SLA (تخطي الجمعة والسبت)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">تاريخ ووقت البداية</label>
+              <input id="slaStart" type="datetime-local" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">نوع المعالجة</label>
+              <select id="slaType" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm">
+                <option value="ticket">تيكيت قياسي (3 أيام عمل)</option>
+                <option value="escalation">استعجال (1 يوم عمل)</option>
+              </select>
+            </div>
+            <button id="calcSlaBtn" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm">احسب موعد الإغلاق</button>
+          </div>
+          <div id="slaResult" class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-[#64748B]">اختر تاريخ البداية واضغط حساب.</span>
+          </div>
+        </div>
+      `;
+      $("calcSlaBtn").onclick = () => {
+        const val = $("slaStart").value;
+        if (!val) return toast("اختر تاريخ البداية أولاً");
+        let dt = new Date(val);
+        let days = $("slaType").value === "escalation" ? 1 : 3;
+        while (days > 0) {
+          dt.setDate(dt.getDate() + 1);
+          if (dt.getDay() !== 5 && dt.getDay() !== 6) days--;
         }
-        body.appendChild(tr);
-      });
+        $("slaResult").innerHTML = `
+          <div class="text-xs font-bold text-[#009E63] mb-2">موعد الإغلاق المتوقع</div>
+          <div class="text-xl font-black text-[#210F60] dark:text-white">${dt.toLocaleString("ar-EG")}</div>
+        `;
+      };
     }
 
-    function renderCompliance() {
-      const totalArticles = articlesCache.length;
-      const totalReads = readsCache.length;
-      $("complianceStats").innerHTML = `إجمالي المقالات: <strong>${totalArticles}</strong> · إجمالي تأكيدات القراءة: <strong>${totalReads}</strong>`;
-      const body = $("complianceBody");
-      body.innerHTML = articlesCache.map((a) => {
-        const cnt = readsCache.filter((r) => r.articleId === a.id).length;
-        return `<tr><td>${escapeHtml(a.title || "")}</td><td>${cnt}</td></tr>`;
-      }).join("");
-    }
-
-    $("copyWhatsappBtn").addEventListener("click", async () => {
-      const msg = `تذكير OPay Hub: يرجى مراجعة وتأكيد قراءة التحديثات الجديدة في بوابة المعرفة.`;
-      await navigator.clipboard?.writeText(msg);
-      alert("تم نسخ رسالة التذكير.");
-    });
-
-    // Tabs & Ctrl+K
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        ["articles", "sla", "fees", "compliance"].forEach((t) => {
-          $("tab-" + t).style.display = t === tab ? "block" : "none";
+    function renderFees(container) {
+      container.innerHTML = `
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">جدول الرسوم</h2>
+          ${isEditor ? `<button id="toggleFeeBtn" class="px-4 py-2 rounded-xl bg-[#00B875] text-white text-xs font-extrabold">+ إضافة بند</button>` : ""}
+        </div>
+        <div id="feeForm" class="hidden mb-4 p-4 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="feeSvc" placeholder="الخدمة / المنتج" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
+          <input id="feeAmt" placeholder="الرسوم أو النسبة" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
+          <button id="saveFeeBtn" class="rounded-xl bg-[#210F60] text-white text-xs font-bold">حفظ</button>
+        </div>
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-right">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5">
+              <tr><th class="p-3.5 font-extrabold">الخدمة</th><th class="p-3.5 font-extrabold">الرسوم</th>${isEditor ? `<th class="p-3.5 font-extrabold">إجراء</th>` : ""}</tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${feesCache.map(f => `
+                <tr>
+                  <td class="p-3.5 font-bold">${esc(f.service)}</td>
+                  <td class="p-3.5">${esc(f.amount)}</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-delfee="${f.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
+                </tr>
+              `).join("") || `<tr><td colspan="3" class="p-6 text-center text-[#64748B]">لا توجد بنود رسوم مسجلة.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+      if (isEditor) {
+        $("toggleFeeBtn").onclick = () => $("feeForm").classList.toggle("hidden");
+        $("saveFeeBtn").onclick = async () => {
+          const s = $("feeSvc").value.trim(), a = $("feeAmt").value.trim();
+          if (!s || !a) return;
+          await addDoc(collection(db, "fees"), { service: s, amount: a });
+          toast("تمت إضافة البند");
+          await loadAllData();
+        };
+        container.querySelectorAll("[data-delfee]").forEach(b => {
+          b.onclick = async () => { await deleteDoc(doc(db, "fees", b.dataset.delfee)); await loadAllData(); };
         });
-      });
-    });
-
-    $("searchInput").addEventListener("input", renderArticles);
-    window.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        $("searchInput").focus();
       }
-    });
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
     }
+
+    function renderAck(container) {
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">متابعة القراءة</h2>
+          <button id="cpRemBtn" class="px-4 py-2 rounded-xl bg-[#EAFBF5] text-[#009E63] text-xs font-extrabold">نسخ تذكير واتساب</button>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
+            <div class="text-xs text-[#64748B]">إجمالي المقالات</div>
+            <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${articlesCache.length}</div>
+          </div>
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
+            <div class="text-xs text-[#64748B]">إجمالي تأكيدات القراءة</div>
+            <div class="text-3xl font-black text-[#009E63] mt-1">${readsCache.length}</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-right">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">المقال</th><th class="p-3.5 font-extrabold">تأكيدات القراءة</th></tr></thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${articlesCache.map(a => `<tr><td class="p-3.5 font-bold">${esc(a.title)}</td><td class="p-3.5">${readsCache.filter(r => r.articleId === a.id).length}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      $("cpRemBtn").onclick = () => {
+        navigator.clipboard?.writeText("تذكير إداري — يُرجى الاطلاع وتأكيد قراءة التحديثات الجديدة على OPay Hub.");
+        toast("تم نسخ التذكير");
+      };
+    }
+
+    $("searchInput").addEventListener("input", () => { if (activeView !== "articles") { activeView = "articles"; updateNav(); } renderView(); });
+    window.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("searchInput").focus(); }
+    });
   </script>
 </body>
 </html>
