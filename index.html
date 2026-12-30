@@ -1,1 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPay Hub | بوابة المعرفة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+            en: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root { --logo-navy: #210F60; }
+    html.dark { --logo-navy: #ffffff; }
+    body { font-family: 'Cairo', sans-serif; }
+  </style>
+</head>
+<body class="bg-[#F4F6FA] dark:bg-[#0B0F1F] text-[#18182E] dark:text-slate-100 min-h-screen transition-colors">
 
+  <!-- =================================================================
+       LOGIN GATE (v7.1 Split Design)
+       ================================================================= -->
+  <div id="loginGate" class="min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#11162E]">
+      
+      <!-- Right Brand Panel -->
+      <div class="relative p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-[#210F60] via-[#1A134B] to-[#0D1126] text-white overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
+        <div class="relative z-10 space-y-6">
+          <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-xl shadow-lg" dir="ltr">
+            <svg viewBox="0 0 36 28" width="32" height="24" fill="none" aria-hidden="true">
+              <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
+              <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="#210F60" />
+            </svg>
+            <span class="font-extrabold tracking-tight text-[#210F60] font-en text-[21px] leading-none">Pay</span>
+            <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase font-en">Hub</span>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <div class="text-[11px] font-en font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">OPay Hub</div>
+            <h1 class="text-2xl sm:text-3xl font-black leading-tight text-white">بوابة OPay Hub</h1>
+            <p class="text-sm text-white/75 leading-relaxed">
+              المرجع التشغيلي الموحد لفريق خدمة العملاء — الفروع، الإجراءات، خطوات التحقق، الردود الجاهزة، وحاسبة SLA.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative z-10 pt-6 mt-8 border-t border-white/10 text-[11px] font-semibold tracking-wide text-white/65">
+          © 2026 OPay — جميع الحقوق محفوظة.
+        </div>
+      </div>
+
+      <!-- Left Clean White Sign-In Form -->
+      <div class="p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#11162E]">
+        <div class="mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">تسجيل الدخول</h2>
+          <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">أدخل البريد الإلكتروني وكلمة المرور المعتمدة.</p>
+        </div>
+
+        <form id="loginForm" class="space-y-4">
+          <div>
+            <label for="loginEmail" class="block text-xs font-bold mb-1.5">البريد الإلكتروني</label>
+            <input id="loginEmail" type="email" required dir="ltr" placeholder="name@opay-inc.com"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          </div>
+          <div>
+            <label for="loginPass" class="block text-xs font-bold mb-1.5">كلمة المرور</label>
+            <input id="loginPass" type="password" required dir="ltr" placeholder="••••••••"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm shadow-lg shadow-[#00B875]/25 transition cursor-pointer">
+            تسجيل الدخول
+          </button>
+          <p id="loginError" class="text-xs text-red-600 font-bold min-h-[18px]"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================
+       MAIN APP SHELL (v7.1)
+       ================================================================= -->
+  <div id="appShell" class="hidden min-h-screen flex">
+    
+    <!-- SIDEBAR -->
+    <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-l border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
+      <div class="p-4 flex flex-col h-full overflow-hidden">
+        <!-- Logo -->
+        <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
+          <div dir="ltr" class="inline-flex items-center gap-2 select-none whitespace-nowrap">
+            <svg viewBox="0 0 36 28" width="30" height="23" fill="none" aria-hidden="true">
+              <circle cx="19" cy="14" r="10.2" stroke="#1DCF9F" stroke-width="5.2" fill="none" />
+              <rect x="2" y="11.2" width="12.5" height="5.6" rx="1" fill="var(--logo-navy)" />
+            </svg>
+            <span class="font-extrabold tracking-tight font-en text-[20px] leading-none" style="color:var(--logo-navy);">Pay</span>
+            <span class="h-5 w-px bg-slate-200 dark:bg-white/20 mx-0.5"></span>
+            <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold tracking-wider uppercase font-en">Hub</span>
+          </div>
+          <button id="themeToggle" type="button" title="تبديل المظهر" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition">
+            🌓
+          </button>
+        </div>
+
+        <!-- Search -->
+        <div class="mb-4">
+          <input id="searchInput" type="search" placeholder="بحث سريع... (Ctrl+K)"
+            class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+
+        <!-- Navigation -->
+        <nav class="space-y-1 mb-4">
+          <button data-view="articles" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-[#EAFBF5] text-[#009E63]">
+            📚 <span>قاعدة المعرفة</span>
+          </button>
+          <button data-view="sla" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            ⏱️ <span>حاسبة SLA</span>
+          </button>
+          <button data-view="fees" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            💳 <span>جدول الرسوم</span>
+          </button>
+          <button data-view="ack" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
+            ✅ <span>متابعة القراءة</span>
+          </button>
+        </nav>
+
+        <!-- Branches Tree -->
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] font-extrabold text-[#64748B] dark:text-slate-400">الفروع (3 مستويات)</span>
+          <button id="addSub1Btn" class="hidden px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold hover:bg-[#d1f7e8]">+ Sub 1</button>
+        </div>
+        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1 pl-1"></div>
+
+        <!-- Sidebar Footer -->
+        <div class="pt-3 mt-3 border-t border-[#E2E8F0] dark:border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F6FA] dark:bg-[#0D1126]">
+            <div class="min-w-0">
+              <div id="userEmailLabel" class="text-[11px] font-bold truncate font-en" dir="ltr"></div>
+              <span id="userRoleBadge" class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold"></span>
+            </div>
+            <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100">خروج</button>
+          </div>
+          <div class="flex items-center justify-between pt-0.5 text-[10px] text-slate-400">
+            <span class="font-bold">OPay Hub · بوابة المعرفة</span>
+            <span class="font-en">v7.1</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col">
+      <div id="mainContent" class="max-w-5xl w-full mx-auto flex-1"></div>
+      <footer class="max-w-5xl w-full mx-auto mt-10 pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
+        <span>© 2026 OPay — جميع الحقوق محفوظة.</span>
+        <span class="font-en">OPay Hub</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- =================================================================
+       ARTICLE EDITOR MODAL (v7.1)
+       ================================================================= -->
+  <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#11162E] w-full max-w-2xl rounded-3xl p-6 shadow-2xl border border-[#E2E8F0] dark:border-white/10 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitle" class="text-lg font-black text-[#210F60] dark:text-white">مقال جديد</h3>
+        <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">عنوان المقال</label>
+          <input id="artTitle" type="text" placeholder="مثال: خطوات استرداد عملية POS مرفوضة"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">المحتوى والإجراءات</label>
+          <textarea id="artContent" rows="6" placeholder="اكتب الإجراءات التشغيلية والتفاصيل بوضوح... يدعم العناوين (##) والقوائم (- )."
+            class="w-full p-3.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">خطوات تحقق تفاعلية (سطر لكل خطوة)</label>
+            <textarea id="artChecklist" rows="3" placeholder="التحقق من رقم العملية&#10;مراجعة حالة التسوية"
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">رد جاهز للعميل (AR / EN Macro)</label>
+            <textarea id="artMacro" rows="3" placeholder="نص رد سريع للوكيل أثناء التواصل مع العميل..."
+              class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]"></textarea>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">الوسوم / الكلمات المفتاحية (مفصولة بفاصلة)</label>
+          <input id="artKeywords" type="text" placeholder="تسوية, refund, pos"
+            class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-bold">إلغاء</button>
+        <button id="saveArticleBtn" type="button" class="px-5 py-2 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ المقال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-bold shadow-xl"></div>
+
+  <!-- =================================================================
+       FIREBASE + APP LOGIC
+       ================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, collection, getDocs, addDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCtNs-R5uRYC0HIa0ruKwlS7xLhdVRPWwc",
+      authDomain: "opayhub-6026d.firebaseapp.com",
+      projectId: "opayhub-6026d",
+      storageBucket: "opayhub-6026d.firebasestorage.app",
+      messagingSenderId: "942369405975",
+      appId: "1:942369405975:web:5a59b28f82cfc7c2e1f052",
+      measurementId: "G-WXPMY96K4F"
+    };
+
+    const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let isEditor = false;
+    let activeView = "articles";
+    let activeBranch = BRANCHES[0];
+    let activeSub1 = "";
+    let activeSub2 = "";
+    let treeData = {};
+    let articlesCache = [];
+    let feesCache = [];
+    let readsCache = [];
+    let editingId = null;
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const toast = (msg) => {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 2400);
+    };
+
+    // Dark Mode
+    if (localStorage.getItem("opay_dark") === "1") document.documentElement.classList.add("dark");
+    $("themeToggle").onclick = () => {
+      document.documentElement.classList.toggle("dark");
+      localStorage.setItem("opay_dark", document.documentElement.classList.contains("dark") ? "1" : "0");
+    };
+
+    // Auth
+    $("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("loginError").textContent = "";
+      try {
+        await signInWithEmailAndPassword(auth, $("loginEmail").value.trim(), $("loginPass").value);
+      } catch {
+        $("loginError").textContent = "تعذر تسجيل الدخول. تأكد من البيانات وصلاحية الحساب.";
+      }
+    });
+    $("logoutBtn").onclick = () => signOut(auth);
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (!user) {
+        $("loginGate").classList.remove("hidden");
+        $("appShell").classList.add("hidden");
+        return;
+      }
+      const roleSnap = await getDoc(doc(db, "roles", (user.email || "").toLowerCase()));
+      isEditor = roleSnap.exists() && roleSnap.data().role === "editor";
+
+      $("loginGate").classList.add("hidden");
+      $("appShell").classList.remove("hidden");
+      $("userEmailLabel").textContent = user.email;
+      const badge = $("userRoleBadge");
+      badge.textContent = isEditor ? "Editor · محرر" : "Viewer · وكيل";
+      badge.className = `inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold ${isEditor ? "bg-[#210F60] text-white" : "bg-[#EAFBF5] text-[#009E63]"}`;
+      $("addSub1Btn").classList.toggle("hidden", !isEditor);
+
+      await loadAllData();
+    });
+
+    async function loadAllData() {
+      const treeSnap = await getDoc(doc(db, "config", "tree"));
+      treeData = treeSnap.exists() ? treeSnap.data() : {};
+      BRANCHES.forEach(b => { if (!treeData[b]) treeData[b] = {}; });
+
+      const [artSnap, feeSnap, readSnap] = await Promise.all([
+        getDocs(collection(db, "articles")),
+        getDocs(collection(db, "fees")),
+        getDocs(collection(db, "reads"))
+      ]);
+      articlesCache = artSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      feesCache = feeSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      readsCache = readSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+      renderTree();
+      renderView();
+    }
+
+    function renderTree() {
+      const el = $("treeContainer");
+      el.innerHTML = "";
+      BRANCHES.forEach(branch => {
+        const bBtn = document.createElement("button");
+        bBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${branch === activeBranch ? "bg-[#210F60] text-white" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+        bBtn.innerHTML = `<span>${branch}</span><span class="opacity-70">▾</span>`;
+        bBtn.onclick = () => { activeBranch = branch; activeSub1 = ""; activeSub2 = ""; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+        el.appendChild(bBtn);
+
+        if (branch === activeBranch) {
+          const s1Map = treeData[branch] || {};
+          Object.keys(s1Map).forEach(s1 => {
+            const wrap = document.createElement("div");
+            wrap.className = "mr-3 mt-1 pr-2.5 border-r-2 border-[#E2E8F0] dark:border-white/15 space-y-0.5";
+            const row = document.createElement("div");
+            row.className = "flex items-center justify-between gap-1 text-[11px] font-bold";
+            row.innerHTML = `<button class="text-right flex-1 py-1 hover:text-[#009E63]">${esc(s1)}</button>`;
+            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; renderView(); };
+            if (isEditor) {
+              const addS2 = document.createElement("button");
+              addS2.textContent = "+";
+              addS2.title = "إضافة Sub 2";
+              addS2.className = "px-1.5 py-0.5 rounded bg-[#EAFBF5] text-[#009E63] text-[10px]";
+              addS2.onclick = async () => {
+                const name = prompt(`إضافة Sub 2 تحت ${s1}:`);
+                if (!name) return;
+                const arr = Array.isArray(treeData[branch][s1]) ? treeData[branch][s1] : [];
+                if (!arr.includes(name.trim())) arr.push(name.trim());
+                treeData[branch][s1] = arr;
+                await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+                renderTree();
+              };
+              row.appendChild(addS2);
+            }
+            wrap.appendChild(row);
+            (Array.isArray(s1Map[s1]) ? s1Map[s1] : []).forEach(s2 => {
+              const s2Btn = document.createElement("button");
+              s2Btn.className = `block w-full text-right text-[11px] px-2 py-1 rounded-lg ${activeSub1 === s1 && activeSub2 === s2 ? "bg-[#EAFBF5] text-[#009E63] font-bold" : "text-[#64748B] dark:text-slate-400 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+              s2Btn.textContent = s2;
+              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; renderTree(); renderView(); };
+              wrap.appendChild(s2Btn);
+            });
+            el.appendChild(wrap);
+          });
+        }
+      });
+    }
+
+    $("addSub1Btn").onclick = async () => {
+      const name = prompt(`إضافة Sub 1 تحت ${activeBranch}:`);
+      if (!name) return;
+      treeData[activeBranch] = treeData[activeBranch] || {};
+      if (!treeData[activeBranch][name.trim()]) treeData[activeBranch][name.trim()] = [];
+      await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
+      renderTree();
+    };
+
+    function updateNav() {
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const active = b.dataset.view === activeView;
+        b.className = `nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition ${active ? "bg-[#EAFBF5] text-[#009E63]" : "text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+      });
+    }
+    document.querySelectorAll(".nav-btn").forEach(b => {
+      b.onclick = () => { activeView = b.dataset.view; updateNav(); renderView(); };
+    });
+
+    function renderView() {
+      const c = $("mainContent");
+      if (activeView === "articles") renderArticles(c);
+      else if (activeView === "sla") renderSla(c);
+      else if (activeView === "fees") renderFees(c);
+      else if (activeView === "ack") renderAck(c);
+    }
+
+    function formatProse(text) {
+      return esc(text || "").split("\n").map(line => {
+        if (line.startsWith("## ")) return `<h4 class="text-sm font-black text-[#210F60] dark:text-white mt-3 mb-1">${line.slice(3)}</h4>`;
+        if (line.startsWith("- ")) return `<div class="flex gap-2 items-start"><span class="text-[#00B875] font-bold">•</span><span>${line.slice(2)}</span></div>`;
+        return line ? `<p class="mb-1">${line}</p>` : `<div class="h-1.5"></div>`;
+      }).join("");
+    }
+
+    function renderArticles(container) {
+      const q = ($("searchInput").value || "").trim().toLowerCase();
+      const path = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
+      const list = articlesCache.filter(a => {
+        if (q) return (a.title||"").toLowerCase().includes(q) || (a.body||"").toLowerCase().includes(q) || (a.keywords||"").toLowerCase().includes(q);
+        if (a.branch !== activeBranch) return false;
+        if (activeSub1 && a.sub1 !== activeSub1) return false;
+        if (activeSub2 && a.sub2 !== activeSub2) return false;
+        return true;
+      });
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <div class="text-[11px] font-bold text-[#009E63] mb-0.5">${q ? "نتائج البحث" : "المسار الحالي"}</div>
+            <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white">${esc(q ? `«${q}»` : path)}</h2>
+          </div>
+          ${isEditor ? `<button id="openNewArtBtn" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition">+ مقال جديد</button>` : ""}
+        </div>
+        <div class="space-y-4">
+          ${list.length ? list.map(art => {
+            const readCount = readsCache.filter(r => r.articleId === art.id).length;
+            const isRead = readsCache.some(r => r.articleId === art.id && r.email === currentUser.email);
+            const checklist = Array.isArray(art.checklist) ? art.checklist : [];
+            return `
+              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 mb-1">${esc([art.branch, art.sub1, art.sub2].filter(Boolean).join(" › "))}</div>
+                    <h3 class="text-lg font-black text-[#210F60] dark:text-white">${esc(art.title)}</h3>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button data-read="${art.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
+                      ${isRead ? "✓ تمت القراءة" : "تأكيد القراءة"} (${readCount})
+                    </button>
+                    ${isEditor ? `
+                      <button data-edit="${art.id}" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold">تعديل</button>
+                      <button data-del="${art.id}" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold">حذف</button>
+                    ` : ""}
+                  </div>
+                </div>
+
+                <div class="text-sm leading-relaxed text-[#18182E] dark:text-slate-200">${formatProse(art.body)}</div>
+
+                ${checklist.length ? `
+                  <div class="p-4 rounded-2xl bg-[#F4F6FA] dark:bg-[#0D1126] border border-[#E2E8F0] dark:border-white/10 space-y-2">
+                    <div class="text-xs font-extrabold text-[#210F60] dark:text-white">قائمة التحقق أثناء التنفيذ</div>
+                    <div class="space-y-1.5">
+                      ${checklist.map(item => `<label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" class="accent-[#00B875] w-4 h-4 rounded" /><span>${esc(item)}</span></label>`).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+
+                ${art.macro ? `
+                  <div class="p-4 rounded-2xl bg-[#EAFBF5]/60 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold text-[#009E63]">الرد الجاهز (Macro)</span>
+                      <button data-copy="${esc(art.macro)}" class="px-3 py-1 rounded-lg bg-[#00B875] text-white text-[11px] font-bold hover:bg-[#009E63]">نسخ الرد</button>
+                    </div>
+                    <pre class="text-xs whitespace-pre-wrap font-sans text-[#18182E] dark:text-slate-100">${esc(art.macro)}</pre>
+                  </div>
+                ` : ""}
+              </article>
+            `;
+          }).join("") : `
+            <div class="bg-white dark:bg-[#11162E] rounded-3xl p-10 text-center border border-dashed border-[#CBD5E1] dark:border-white/15">
+              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">لا توجد مقالات في هذا المسار حالياً.</p>
+            </div>
+          `}
+        </div>
+      `;
+
+      $("openNewArtBtn")?.addEventListener("click", () => openModal(null));
+      container.querySelectorAll("[data-read]").forEach(btn => {
+        btn.onclick = async () => {
+          const id = btn.dataset.read;
+          const docId = `${id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
+          await setDoc(doc(db, "reads", docId), { articleId: id, email: currentUser.email, updatedAt: serverTimestamp() });
+          toast("تم تسجيل تأكيد القراءة ✓");
+          await loadAllData();
+        };
+      });
+      container.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.onclick = () => { navigator.clipboard?.writeText(btn.dataset.copy); toast("تم نسخ الرد الجاهز"); };
+      });
+      if (isEditor) {
+        container.querySelectorAll("[data-edit]").forEach(btn => {
+          btn.onclick = () => openModal(articlesCache.find(a => a.id === btn.dataset.edit));
+        });
+        container.querySelectorAll("[data-del]").forEach(btn => {
+          btn.onclick = async () => {
+            if (!confirm("هل تريد حذف هذا المقال؟")) return;
+            await deleteDoc(doc(db, "articles", btn.dataset.del));
+            toast("تم حذف المقال");
+            await loadAllData();
+          };
+        });
+      }
+    }
+
+    function openModal(art) {
+      editingId = art ? art.id : null;
+      $("modalTitle").textContent = art ? "تعديل المقال" : "مقال جديد";
+      $("artTitle").value = art?.title || "";
+      $("artContent").value = art?.body || "";
+      $("artChecklist").value = (art?.checklist || []).join("\n");
+      $("artMacro").value = art?.macro || "";
+      $("artKeywords").value = art?.keywords || "";
+      $("articleModal").classList.remove("hidden");
+    }
+    const closeModal = () => $("articleModal").classList.add("hidden");
+    $("closeModalBtn").onclick = closeModal;
+    $("cancelModalBtn").onclick = closeModal;
+
+    $("saveArticleBtn").onclick = async () => {
+      const title = $("artTitle").value.trim();
+      if (!title) return;
+      const payload = {
+        title,
+        body: $("artContent").value.trim(),
+        checklist: $("artChecklist").value.split("\n").map(s => s.trim()).filter(Boolean),
+        macro: $("artMacro").value.trim(),
+        keywords: $("artKeywords").value.trim(),
+        branch: activeBranch,
+        sub1: activeSub1 || "عام",
+        sub2: activeSub2 || "عام",
+        updatedAt: serverTimestamp()
+      };
+      if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
+      else await addDoc(collection(db, "articles"), payload);
+      closeModal();
+      toast("تم حفظ المقال بنجاح");
+      await loadAllData();
+    };
+
+    function renderSla(container) {
+      container.innerHTML = `
+        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">حاسبة SLA (تخطي الجمعة والسبت)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">تاريخ ووقت البداية</label>
+              <input id="slaStart" type="datetime-local" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">نوع المعالجة</label>
+              <select id="slaType" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm">
+                <option value="ticket">تيكيت قياسي (3 أيام عمل)</option>
+                <option value="escalation">استعجال (1 يوم عمل)</option>
+              </select>
+            </div>
+            <button id="calcSlaBtn" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm">احسب موعد الإغلاق</button>
+          </div>
+          <div id="slaResult" class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-center items-center text-center">
+            <span class="text-xs text-[#64748B]">اختر تاريخ البداية واضغط حساب.</span>
+          </div>
+        </div>
+      `;
+      $("calcSlaBtn").onclick = () => {
+        const val = $("slaStart").value;
+        if (!val) return toast("اختر تاريخ البداية أولاً");
+        let dt = new Date(val);
+        let days = $("slaType").value === "escalation" ? 1 : 3;
+        while (days > 0) {
+          dt.setDate(dt.getDate() + 1);
+          if (dt.getDay() !== 5 && dt.getDay() !== 6) days--;
+        }
+        $("slaResult").innerHTML = `
+          <div class="text-xs font-bold text-[#009E63] mb-2">موعد الإغلاق المتوقع</div>
+          <div class="text-xl font-black text-[#210F60] dark:text-white">${dt.toLocaleString("ar-EG")}</div>
+        `;
+      };
+    }
+
+    function renderFees(container) {
+      container.innerHTML = `
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">جدول الرسوم</h2>
+          ${isEditor ? `<button id="toggleFeeBtn" class="px-4 py-2 rounded-xl bg-[#00B875] text-white text-xs font-extrabold">+ إضافة بند</button>` : ""}
+        </div>
+        <div id="feeForm" class="hidden mb-4 p-4 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input id="feeSvc" placeholder="الخدمة / المنتج" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
+          <input id="feeAmt" placeholder="الرسوم أو النسبة" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
+          <button id="saveFeeBtn" class="rounded-xl bg-[#210F60] text-white text-xs font-bold">حفظ</button>
+        </div>
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-right">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5">
+              <tr><th class="p-3.5 font-extrabold">الخدمة</th><th class="p-3.5 font-extrabold">الرسوم</th>${isEditor ? `<th class="p-3.5 font-extrabold">إجراء</th>` : ""}</tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${feesCache.map(f => `
+                <tr>
+                  <td class="p-3.5 font-bold">${esc(f.service)}</td>
+                  <td class="p-3.5">${esc(f.amount)}</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-delfee="${f.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
+                </tr>
+              `).join("") || `<tr><td colspan="3" class="p-6 text-center text-[#64748B]">لا توجد بنود رسوم مسجلة.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+      if (isEditor) {
+        $("toggleFeeBtn").onclick = () => $("feeForm").classList.toggle("hidden");
+        $("saveFeeBtn").onclick = async () => {
+          const s = $("feeSvc").value.trim(), a = $("feeAmt").value.trim();
+          if (!s || !a) return;
+          await addDoc(collection(db, "fees"), { service: s, amount: a });
+          toast("تمت إضافة البند");
+          await loadAllData();
+        };
+        container.querySelectorAll("[data-delfee]").forEach(b => {
+          b.onclick = async () => { await deleteDoc(doc(db, "fees", b.dataset.delfee)); await loadAllData(); };
+        });
+      }
+    }
+
+    function renderAck(container) {
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">متابعة القراءة</h2>
+          <button id="cpRemBtn" class="px-4 py-2 rounded-xl bg-[#EAFBF5] text-[#009E63] text-xs font-extrabold">نسخ تذكير واتساب</button>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
+            <div class="text-xs text-[#64748B]">إجمالي المقالات</div>
+            <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${articlesCache.length}</div>
+          </div>
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
+            <div class="text-xs text-[#64748B]">إجمالي تأكيدات القراءة</div>
+            <div class="text-3xl font-black text-[#009E63] mt-1">${readsCache.length}</div>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-right">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">المقال</th><th class="p-3.5 font-extrabold">تأكيدات القراءة</th></tr></thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${articlesCache.map(a => `<tr><td class="p-3.5 font-bold">${esc(a.title)}</td><td class="p-3.5">${readsCache.filter(r => r.articleId === a.id).length}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      $("cpRemBtn").onclick = () => {
+        navigator.clipboard?.writeText("تذكير إداري — يُرجى الاطلاع وتأكيد قراءة التحديثات الجديدة على OPay Hub.");
+        toast("تم نسخ التذكير");
+      };
+    }
+
+    $("searchInput").addEventListener("input", () => { if (activeView !== "articles") { activeView = "articles"; updateNav(); } renderView(); });
+    window.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("searchInput").focus(); }
+    });
+  </script>
+</body>
+</html>
