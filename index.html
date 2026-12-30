@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPay Hub · v7.5</title>
+  <title>OPay Hub · v7.7</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -14,7 +14,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'Cairo', 'sans-serif'],
+            sans: ['Cairo', 'Inter', 'sans-serif'],
             ar: ['Cairo', 'Inter', 'sans-serif']
           }
         }
@@ -24,7 +24,11 @@
   <style>
     :root { --logo-navy: #210F60; }
     html.dark { --logo-navy: #ffffff; }
-    body { font-family: 'Inter', 'Cairo', sans-serif; }
+    body {
+      font-family: 'Cairo', 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
     .mixed-text { unicode-bidi: plaintext; }
     .opay-logo {
       display: inline-flex;
@@ -43,6 +47,13 @@
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+    }
+    .reader-prose mark {
+      background: rgba(29, 207, 159, 0.28);
+      color: inherit;
+      padding: 1px 4px;
+      border-radius: 5px;
+      font-weight: 700;
     }
   </style>
 </head>
@@ -68,7 +79,7 @@
             </div>
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#1DCF9F]">
               <span class="w-1.5 h-1.5 rounded-full bg-[#1DCF9F]"></span>
-              v7.5
+              v7.7
             </span>
           </div>
           <div class="space-y-3 pt-2">
@@ -81,7 +92,7 @@
         </div>
         <div class="relative z-10 pt-6 mt-8 border-t border-white/10 flex items-center justify-between text-[11px] font-semibold tracking-wide text-white/65">
           <span>© 2026 OPay. All rights reserved.</span>
-          <span>Build v7.5</span>
+          <span>Build v7.7</span>
         </div>
       </div>
 
@@ -124,7 +135,7 @@
             <span class="opay-logo-hub">Hub</span>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 text-[10px] font-extrabold text-[#210F60] dark:text-[#1DCF9F]">v7.5</span>
+            <span class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 text-[10px] font-extrabold text-[#210F60] dark:text-[#1DCF9F]">v7.7</span>
             <button id="themeToggle" type="button" title="Toggle theme" class="p-2 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-xs hover:bg-slate-200 dark:hover:bg-white/20 transition cursor-pointer">
               🌓
             </button>
@@ -132,7 +143,7 @@
         </div>
 
         <div class="mb-4 relative">
-          <input id="searchInput" type="search" placeholder="Advance search / tag:... (Ctrl+K)"
+          <input id="searchInput" type="search" placeholder="Advance smart search... (Ctrl+K)"
             class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
         </div>
 
@@ -173,7 +184,7 @@
               <span class="w-1.5 h-1.5 rounded-full bg-[#00B875]"></span>
               OPay Hub · Prod
             </span>
-            <span class="font-bold text-slate-500 dark:text-slate-300">v7.5</span>
+            <span class="font-bold text-slate-500 dark:text-slate-300">v7.7</span>
           </div>
         </div>
       </div>
@@ -197,7 +208,7 @@
         <span>© 2026 OPay. All rights reserved.</span>
         <span class="inline-flex items-center gap-2">
           <span>OPay Hub</span>
-          <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] dark:bg-[#1DCF9F]/15 text-[#009E63] font-bold">v7.5</span>
+          <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] dark:bg-[#1DCF9F]/15 text-[#009E63] font-bold">v7.7</span>
         </span>
       </footer>
     </main>
@@ -241,7 +252,7 @@
               class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
           </div>
           <div>
-            <label class="block font-bold mb-1">Tags (comma separated)</label>
+            <label class="block font-bold mb-1">Tags (for smart search)</label>
             <input id="artTags" type="text" placeholder="refund, تسوية, pos"
               class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] mixed-text" />
           </div>
@@ -249,11 +260,14 @@
 
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-            <label class="font-bold">Content, Sections & Media (placed at cursor)</label>
+            <label class="font-bold">Word-style Document Toolbar (placed at cursor)</label>
             <div class="flex flex-wrap items-center gap-1">
-              <button type="button" data-fmt="h2" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-extrabold cursor-pointer">H2</button>
+              <button type="button" data-fmt="h2" class="px-2 py-1 rounded-lg bg-[#210F60] text-white font-extrabold cursor-pointer">H2 Section</button>
+              <button type="button" data-fmt="h3" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-extrabold cursor-pointer">H3 Sub</button>
               <button type="button" data-fmt="bullet" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">• List</button>
+              <button type="button" data-fmt="num" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">1. Steps</button>
               <button type="button" data-fmt="bold" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">Bold</button>
+              <button type="button" data-fmt="box" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">Box</button>
               <button type="button" data-fmt="quote" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">Note</button>
               <button type="button" data-fmt="hr" class="px-2 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] font-bold cursor-pointer">—</button>
               <button type="button" data-media="img" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">🖼️ Image</button>
@@ -261,7 +275,7 @@
               <button type="button" data-media="link" class="px-2 py-1 rounded-lg bg-[#EAFBF5] text-[#009E63] font-extrabold cursor-pointer">🔗 Link</button>
             </div>
           </div>
-          <textarea id="artContent" rows="10" placeholder="Write procedures, place [[img:URL]], [[video:URL]], or [[link:Label|URL]] wherever you want inside the article..."
+          <textarea id="artContent" rows="10" placeholder="Split sections with H2/H3 like Word, add steps, boxes, notes, or [[img:URL]] / [[video:URL]] / [[link:Label|URL]]..."
             class="w-full p-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm leading-relaxed mixed-text"></textarea>
         </div>
       </div>
@@ -290,44 +304,21 @@
       measurementId: "G-WXPMY96K4F"
     };
 
-    const APP_VERSION = "v7.5";
+    const APP_VERSION = "v7.7";
     const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
 
-    const BRANCH_LOGOS = {
-      "POS": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-[#210F60]/10 dark:bg-white/10 text-[#210F60] dark:text-[#1DCF9F] shrink-0 ring-1 ring-inset ring-[#210F60]/15 dark:ring-white/15" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="5" y="2.5" width="14" height="11" rx="2" />
-          <path d="M7.5 13.5v7h9v-7M9 6.5h6M9 9.5h4" stroke-linecap="round" />
-        </svg>
-      </span>`,
-      "App": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-[#1DCF9F]/15 text-[#009E63] shrink-0 ring-1 ring-inset ring-[#009E63]/20" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
-          <path d="M10.5 18h3" stroke-linecap="round" />
-        </svg>
-      </span>`,
-      "Checkout": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0 ring-1 ring-inset ring-amber-500/20" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <circle cx="9" cy="19" r="1.6" />
-          <circle cx="17.5" cy="19" r="1.6" />
-          <path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </span>`,
-      "Card Acceptance": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0 ring-1 ring-inset ring-sky-500/20" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <path d="M4 9a8 8 0 0 1 16 0" stroke-linecap="round" />
-          <path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke-linecap="round" />
-          <circle cx="12" cy="17.5" r="1.5" fill="currentColor" />
-        </svg>
-      </span>`,
-      "OPay Card": `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 shrink-0 ring-1 ring-inset ring-indigo-500/20" aria-hidden="true">
-        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
-          <path d="M2.5 9.5h19M6.5 15h4" stroke-linecap="round" />
-        </svg>
-      </span>`
+    const BRANCH_META = {
+      "POS": { color: "text-[#210F60]", bg: "bg-[#EEF2FF]", svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2.5" width="14" height="11" rx="2" /><path d="M7.5 13.5v7h9v-7M9 6.5h6M9 9.5h4" stroke-linecap="round" /></svg>` },
+      "App": { color: "text-[#009E63]", bg: "bg-[#EAFBF5]", svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18h3" stroke-linecap="round" /></svg>` },
+      "Checkout": { color: "text-amber-700", bg: "bg-amber-50", svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="19" r="1.6" /><circle cx="17.5" cy="19" r="1.6" /><path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" stroke-linecap="round" stroke-linejoin="round" /></svg>` },
+      "Card Acceptance": { color: "text-sky-700", bg: "bg-sky-50", svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9a8 8 0 0 1 16 0" stroke-linecap="round" /><path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke-linecap="round" /><circle cx="12" cy="17.5" r="1.5" fill="currentColor" /></svg>` },
+      "OPay Card": { color: "text-indigo-700", bg: "bg-indigo-50", svg: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="M2.5 9.5h19M6.5 15h4" stroke-linecap="round" /></svg>` }
     };
-    const renderBranchLogo = (branch) => BRANCH_LOGOS[branch] || BRANCH_LOGOS["POS"];
+
+    const renderBranchLogo = (branch) => {
+      const m = BRANCH_META[branch] || BRANCH_META["POS"];
+      return `<span class="inline-flex items-center justify-center w-7 h-7 rounded-xl ${m.bg} ${m.color} shrink-0 ring-1 ring-black/10 shadow-sm" aria-hidden="true">${m.svg}</span>`;
+    };
 
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
@@ -341,8 +332,7 @@
     let activeSub1 = "";
     let activeSub2 = "";
     let selectedArticleId = null;
-    let activeTagFilter = "";
-    let expandedBranches = new Set([BRANCHES[0]]);
+    let hideArticlesPanel = false;
     let expandedSub1 = new Set();
     let treeData = {};
     let articlesCache = [];
@@ -357,11 +347,7 @@
 
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-    const safeUrl = (u) => {
-      const s = String(u || "").trim();
-      if (/^https?:\/\//i.test(s)) return s;
-      return "";
-    };
+    const safeUrl = (u) => /^https?:\/\//i.test(String(u || "").trim()) ? String(u || "").trim() : "";
     const toast = (msg) => {
       const t = $("toast");
       t.textContent = msg;
@@ -393,64 +379,57 @@
       for (const tok of tokens) {
         if (STOP_WORDS.has(tok) || /^\d+$/.test(tok) || manual.has(tok)) continue;
         let weight = 1;
-        if (DOMAIN_TERMS.some(d => tok.includes(d) || d.includes(tok))) weight += 3.5;
-        if ((art.title || "").toLowerCase().includes(tok)) weight += 2;
-        if (tok.length >= 5) weight += 0.8;
+        if (DOMAIN_TERMS.some(d => tok.includes(d) || d.includes(tok))) weight += 4;
+        if ((art.title || "").toLowerCase().includes(tok)) weight += 2.5;
+        if (tok.length >= 5) weight += 1;
         scores.set(tok, (scores.get(tok) || 0) + weight);
       }
 
-      // Bigrams for compound phrases
       for (let i = 0; i < tokens.length - 1; i++) {
         const a = tokens[i], b = tokens[i + 1];
         if (STOP_WORDS.has(a) || STOP_WORDS.has(b)) continue;
         const phrase = `${a} ${b}`;
         if (DOMAIN_TERMS.some(d => phrase.includes(d)) && !manual.has(phrase)) {
-          scores.set(phrase, (scores.get(phrase) || 0) + 4);
+          scores.set(phrase, (scores.get(phrase) || 0) + 4.5);
         }
       }
 
-      return [...scores.entries()]
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 7)
-        .map(([k]) => k);
+      return [...scores.entries()].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([k]) => k);
     }
 
-    function scoreArticle(art, query, tagFilter = "") {
+    function scoreArticle(art, query) {
+      const q = (query || "").trim().toLowerCase();
+      if (!q) return 0;
       const tags = parseManualTags(art);
       const autoTags = extractSmartAutoTags(art);
-      const allTags = new Set([...tags, ...autoTags]);
-
-      if (tagFilter && !allTags.has(tagFilter.toLowerCase())) return 0;
-
-      const q = (query || "").trim().toLowerCase();
-      if (!q) return tagFilter ? 10 : 0;
-
-      // Support tag:keyword syntax
-      const tagMatches = [...q.matchAll(/tag:([^\s]+)/g)].map(m => m[1]);
-      for (const tm of tagMatches) {
-        if (!allTags.has(tm)) return 0;
-      }
-      const textQuery = q.replace(/tag:[^\s]+/g, "").trim();
-      if (!textQuery) return 20;
-
-      const terms = textQuery.split(/\s+/).filter(Boolean);
+      const terms = q.split(/\s+/).filter(Boolean);
       const title = (art.title || "").toLowerCase();
       const body = (art.body || "").toLowerCase();
       const meta = [art.branch, art.sub1, art.sub2].filter(Boolean).join(" ").toLowerCase();
 
       let score = 0;
-      if (title.includes(textQuery)) score += 30;
-      if (body.includes(textQuery)) score += 14;
+      if (title.includes(q)) score += 35;
+      if (body.includes(q)) score += 18;
+      if (tags.some(t => t.includes(q))) score += 25;
+      if (autoTags.some(t => t.includes(q))) score += 15;
 
       for (const t of terms) {
-        if (tags.includes(t)) score += 18;
-        if (autoTags.includes(t)) score += 10;
-        if (title.includes(t)) score += 12;
-        if (meta.includes(t)) score += 7;
+        if (tags.some(tag => tag.includes(t))) score += 18;
+        if (autoTags.some(tag => tag.includes(t))) score += 11;
+        if (title.includes(t)) score += 14;
+        if (meta.includes(t)) score += 8;
         const matches = body.split(t).length - 1;
         if (matches > 0) score += Math.min(matches * 3, 15);
       }
       return score;
+    }
+
+    function highlightTerms(safeText, query) {
+      const terms = [...new Set((query || "").trim().toLowerCase().split(/\s+/).filter(t => t.length >= 2))];
+      if (!terms.length) return safeText;
+      const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const re = new RegExp(`(${escaped.join("|")})`, "gi");
+      return safeText.replace(re, "<mark>$1</mark>");
     }
 
     if (localStorage.getItem("opay_dark") === "1") document.documentElement.classList.add("dark");
@@ -547,7 +526,6 @@
         const firstInBranch = articlesCache.find(a => a.branch === activeBranch) || articlesCache[0];
         selectedArticleId = firstInBranch.id;
         activeBranch = firstInBranch.branch || BRANCHES[0];
-        expandedBranches.add(activeBranch);
       }
 
       renderTree();
@@ -562,12 +540,12 @@
         const isActiveBranch = branch === activeBranch && activeView === "articles";
         const bBtn = document.createElement("button");
         bBtn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer ${isActiveBranch ? "bg-[#210F60] text-white shadow-sm" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
-        bBtn.innerHTML = `<span class="inline-flex items-center gap-2 min-w-0">${renderBranchLogo(branch)}<span class="truncate">${esc(branch)}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActiveBranch ? "bg-white/15 text-white" : "bg-[#F4F6FA] dark:bg-white/10 text-[#64748B] dark:text-slate-300"}">${count}</span>`;
+        bBtn.innerHTML = `<span class="inline-flex items-center gap-2 min-w-0">${renderBranchLogo(branch)}<span class="truncate">${esc(branch)}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] ${isActiveBranch ? "bg-white/20 text-white" : "bg-[#F4F6FA] dark:bg-white/10 text-[#64748B] dark:text-slate-300"}">${count}</span>`;
         bBtn.onclick = () => {
           activeBranch = branch;
           activeSub1 = "";
           activeSub2 = "";
-          expandedBranches.add(branch);
+          hideArticlesPanel = false;
           const first = articlesCache.find(a => a.branch === branch);
           selectedArticleId = first ? first.id : null;
           activeView = "articles";
@@ -585,7 +563,7 @@
             const row = document.createElement("div");
             row.className = "flex items-center justify-between gap-1 text-[11px] font-bold";
             row.innerHTML = `<button class="text-left flex-1 py-1 hover:text-[#009E63] mixed-text ${activeSub1 === s1 && !activeSub2 ? "text-[#009E63]" : ""}">${esc(s1)}</button>`;
-            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; hideArticlesPanel = false; activeView = "articles"; updateNav(); renderTree(); renderView(); };
             if (canEdit()) {
               const addS2 = document.createElement("button");
               addS2.textContent = "+";
@@ -609,7 +587,7 @@
               const s2Btn = document.createElement("button");
               s2Btn.className = `block w-full text-left text-[11px] px-2 py-1 rounded-lg mixed-text cursor-pointer ${activeSub1 === s1 && activeSub2 === s2 ? "bg-[#EAFBF5] text-[#009E63] font-bold" : "text-[#64748B] dark:text-slate-400 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
               s2Btn.textContent = s2;
-              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; hideArticlesPanel = false; activeView = "articles"; updateNav(); renderTree(); renderView(); };
               wrap.appendChild(s2Btn);
             });
             el.appendChild(wrap);
@@ -646,8 +624,9 @@
       else if (activeView === "ack") renderAck(c);
     }
 
-    function formatInline(safeLine) {
-      return safeLine.replace(/\*\*(.+?)\*\*/g, '<strong class="font-extrabold text-[#210F60] dark:text-white">$1</strong>');
+    function formatInline(safeLine, query = "") {
+      const withBold = safeLine.replace(/\*\*(.+?)\*\*/g, '<strong class="font-extrabold text-[#210F60] dark:text-white">$1</strong>');
+      return highlightTerms(withBold, query);
     }
 
     function renderMediaEmbed(rawLine) {
@@ -687,13 +666,13 @@
       return null;
     }
 
-    function formatProse(text) {
+    function formatProse(text, query = "") {
       const lines = String(text || "").split("\n");
       const out = [];
-      let inList = false;
+      let listType = null;
 
       const closeList = () => {
-        if (inList) { out.push("</ul>"); inList = false; }
+        if (listType) { out.push(`</${listType}>`); listType = null; }
       };
 
       for (const raw of lines) {
@@ -710,26 +689,43 @@
         const safeLine = esc(line);
         if (/^-{3,}$/.test(safeLine.trim())) {
           closeList();
-          out.push('<hr class="my-4 border-t border-[#E2E8F0] dark:border-white/10" />');
+          out.push('<hr class="my-5 border-t border-[#E2E8F0] dark:border-white/10" />');
           continue;
         }
         if (safeLine.startsWith("## ")) {
           closeList();
-          out.push(`<h4 class="mt-5 mb-2 pb-1.5 border-b border-[#E2E8F0] dark:border-white/10 text-base font-black text-[#210F60] dark:text-white mixed-text">${formatInline(safeLine.slice(3))}</h4>`);
+          out.push(`<h4 class="mt-6 mb-2.5 pb-1.5 border-b-2 border-[#1DCF9F]/40 text-lg font-black text-[#210F60] dark:text-white mixed-text">${formatInline(safeLine.slice(3), query)}</h4>`);
+          continue;
+        }
+        if (safeLine.startsWith("### ")) {
+          closeList();
+          out.push(`<h5 class="mt-4 mb-1.5 text-[15px] font-extrabold text-[#009E63] mixed-text">${formatInline(safeLine.slice(4), query)}</h5>`);
+          continue;
+        }
+        if (safeLine.startsWith("[[box:")) {
+          closeList();
+          const boxText = safeLine.replace(/^\[\[box:\s*/, "").replace(/\s*\]\]$/, "");
+          out.push(`<div class="my-4 p-4 rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#CBD5E1] dark:border-white/15 text-xs sm:text-sm mixed-text">${formatInline(boxText, query)}</div>`);
           continue;
         }
         if (safeLine.startsWith("> ")) {
           closeList();
-          out.push(`<blockquote class="my-3 px-4 py-3 rounded-r-2xl border-l-4 border-l-[#1DCF9F] bg-[#EAFBF5]/60 dark:bg-[#1DCF9F]/10 text-xs sm:text-sm text-[#18182E] dark:text-slate-100 mixed-text">${formatInline(safeLine.slice(2))}</blockquote>`);
+          out.push(`<blockquote class="my-3.5 px-4 py-3 rounded-r-2xl border-l-4 border-l-[#1DCF9F] bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 text-xs sm:text-sm text-[#18182E] dark:text-slate-100 mixed-text">${formatInline(safeLine.slice(2), query)}</blockquote>`);
           continue;
         }
         if (safeLine.startsWith("- ")) {
-          if (!inList) { out.push('<ul class="my-2 space-y-1.5 pl-5 list-disc marker:text-[#00B875]">'); inList = true; }
-          out.push(`<li class="mixed-text">${formatInline(safeLine.slice(2))}</li>`);
+          if (listType !== "ul") { closeList(); out.push('<ul class="my-2.5 space-y-1.5 pl-5 list-disc marker:text-[#00B875]">'); listType = "ul"; }
+          out.push(`<li class="mixed-text">${formatInline(safeLine.slice(2), query)}</li>`);
+          continue;
+        }
+        const numMatch = safeLine.match(/^(\d+)\.\s+(.*)$/);
+        if (numMatch) {
+          if (listType !== "ol") { closeList(); out.push('<ol class="my-2.5 space-y-1.5 pl-5 list-decimal marker:font-extrabold marker:text-[#210F60] dark:marker:text-[#1DCF9F]">'); listType = "ol"; }
+          out.push(`<li class="mixed-text">${formatInline(numMatch[2], query)}</li>`);
           continue;
         }
         closeList();
-        out.push(`<p class="my-2 mixed-text">${formatInline(safeLine)}</p>`);
+        out.push(`<p class="my-2.5 mixed-text">${formatInline(safeLine, query)}</p>`);
       }
       closeList();
       return out.join("");
@@ -783,19 +779,9 @@
       const q = ($("searchInput").value || "").trim().toLowerCase();
       const path = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
 
-      // Collect top tags for advance tag filter bar
-      const tagFreq = new Map();
-      for (const a of articlesCache) {
-        for (const t of [...parseManualTags(a), ...extractSmartAutoTags(a).slice(0, 3)]) {
-          tagFreq.set(t, (tagFreq.get(t) || 0) + 1);
-        }
-      }
-      const topTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([t]) => t);
-
-      const isSearching = Boolean(q || activeTagFilter);
-      const ranked = isSearching
+      const ranked = q
         ? articlesCache
-            .map(art => ({ art, score: scoreArticle(art, q, activeTagFilter) }))
+            .map(art => ({ art, score: scoreArticle(art, q) }))
             .filter(x => x.score > 0)
             .sort((a, b) => b.score - a.score)
         : [];
@@ -807,7 +793,7 @@
         return true;
       });
 
-      const currentArt = isSearching
+      const currentArt = q
         ? (ranked.find(r => r.art.id === selectedArticleId)?.art || ranked[0]?.art || null)
         : (branchArticles.find(a => a.id === selectedArticleId) || branchArticles[0] || null);
 
@@ -818,33 +804,27 @@
       const nextArt = curIdx >= 0 && curIdx < branchArticles.length - 1 ? branchArticles[curIdx + 1] : null;
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 p-4 sm:p-5 rounded-3xl bg-white/95 dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 shadow-sm">
           <div class="inline-flex items-center gap-3">
             ${renderBranchLogo(activeBranch)}
             <div>
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#009E63]">${isSearching ? "Advance Search" : "Current Path"}</div>
-              <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${esc(isSearching ? (q || `tag:${activeTagFilter}`) : path)}</h2>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#009E63]">${q ? "Smart Advance Search" : "Current Path"}</div>
+              <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${esc(q ? `"${q}"` : path)}</h2>
             </div>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            ${!q ? `<button id="toggleHideArticlesBtn" type="button" class="px-3 py-2 rounded-xl bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] text-xs font-extrabold cursor-pointer">${hideArticlesPanel ? "👁️ Show Articles" : "🙈 Hide Articles"}</button>` : ""}
             <span class="hidden sm:inline-flex px-2.5 py-1 rounded-lg bg-[#F4F6FA] dark:bg-white/10 text-[11px] font-bold text-[#64748B] dark:text-slate-300">${APP_VERSION}</span>
             ${canEdit() ? `<button id="openNewArtBtn" type="button" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition cursor-pointer">+ New Article</button>` : ""}
           </div>
         </div>
 
-        <!-- Tag Advance Search Strip -->
-        <div class="mb-5 px-4 py-3 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B] mr-1">Tags Search:</span>
-          ${topTags.map(t => {
-            const active = activeTagFilter === t;
-            return `<button data-filter-tag="${esc(t)}" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition cursor-pointer mixed-text ${active ? "bg-[#00B875] text-white" : "bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63]"}">#${esc(t)}</button>`;
-          }).join("")}
-          ${isSearching ? `<button id="resetSearchAllBtn" type="button" class="ml-auto text-[11px] font-extrabold text-red-600 hover:underline cursor-pointer">Reset</button>` : ""}
-        </div>
-
-        ${isSearching && ranked.length ? `
-          <div class="mb-5 p-4 rounded-3xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 border border-[#00B875]/35 space-y-2.5">
-            <div class="text-xs font-black text-[#009E63] uppercase tracking-wider">Suggested Articles (${ranked.length})</div>
+        ${q && ranked.length ? `
+          <div class="mb-5 p-4 rounded-3xl bg-[#EAFBF5]/75 dark:bg-[#1DCF9F]/10 border border-[#00B875]/35 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-[#009E63] uppercase tracking-wider">Suggested Articles (${ranked.length})</span>
+              <button id="clearSearchBtn" type="button" class="text-[11px] font-extrabold text-[#210F60] dark:text-white hover:underline cursor-pointer">Clear</button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
               ${ranked.slice(0, 6).map(({ art, score }) => `
                 <button data-jump-art="${art.id}" type="button" class="text-left p-3 rounded-2xl bg-white dark:bg-[#11162E] border ${art.id === currentArt?.id ? "border-[#00B875] ring-2 ring-[#00B875]/25" : "border-[#E2E8F0] dark:border-white/10"} transition cursor-pointer flex items-start justify-between gap-2">
@@ -859,92 +839,93 @@
           </div>
         ` : ""}
 
-        <!-- Split Tree + Single Article Reader (no stacking) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-          <div class="lg:col-span-4 bg-white dark:bg-[#11162E] rounded-3xl p-4 border border-[#E2E8F0] dark:border-white/10 shadow-sm">
-            <div class="flex items-center justify-between mb-3 px-1">
-              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#210F60] dark:text-white">Articles Tree</span>
-              <span class="text-[10px] font-bold text-[#64748B]">${(isSearching ? ranked.map(r => r.art) : branchArticles).length}</span>
-            </div>
-            ${buildArticleTreeHtml(isSearching ? ranked.map(r => r.art) : branchArticles)}
+        ${!q && hideArticlesPanel ? `
+          <div class="bg-white dark:bg-[#11162E] rounded-3xl p-10 text-center border border-dashed border-[#CBD5E1] dark:border-white/15 space-y-3">
+            <div class="inline-flex items-center gap-2 text-sm font-black text-[#210F60] dark:text-white">${renderBranchLogo(activeBranch)}<span>${esc(path)} articles are hidden</span></div>
+            <p class="text-xs text-[#64748B]">Click "Show Articles" or pick any item from the tree to open it.</p>
           </div>
+        ` : `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-4 bg-white dark:bg-[#11162E] rounded-3xl p-4 border border-[#E2E8F0] dark:border-white/10 shadow-sm">
+              <div class="flex items-center justify-between mb-3 px-1">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#210F60] dark:text-white">Articles Tree</span>
+                <span class="text-[10px] font-bold text-[#64748B]">${(q ? ranked.map(r => r.art) : branchArticles).length}</span>
+              </div>
+              ${buildArticleTreeHtml(q ? ranked.map(r => r.art) : branchArticles)}
+            </div>
 
-          <div class="lg:col-span-8">
-            ${currentArt ? (() => {
-              const readCount = readsCache.filter(r => r.articleId === currentArt.id).length;
-              const isRead = readsCache.some(r => r.articleId === currentArt.id && r.email === currentUser.email);
-              const crumbs = [currentArt.branch, currentArt.sub1, currentArt.sub2].filter(Boolean).join(" › ");
-              const manualTags = parseManualTags(currentArt);
-              const autoTags = extractSmartAutoTags(currentArt);
-              return `
-                <article class="bg-white dark:bg-[#11162E] rounded-3xl p-6 sm:p-8 border-l-4 border-l-[#00B875] border border-[#E2E8F0] dark:border-white/10 shadow-md space-y-5">
-                  <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0] dark:border-white/10">
-                    <div>
-                      <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#009E63] mb-1.5 mixed-text">
-                        ${renderBranchLogo(currentArt.branch)}
-                        <span>${esc(crumbs)}</span>
+            <div class="lg:col-span-8">
+              ${currentArt ? (() => {
+                const readCount = readsCache.filter(r => r.articleId === currentArt.id).length;
+                const isRead = readsCache.some(r => r.articleId === currentArt.id && r.email === currentUser.email);
+                const crumbs = [currentArt.branch, currentArt.sub1, currentArt.sub2].filter(Boolean).join(" › ");
+                const manualTags = parseManualTags(currentArt);
+                const autoTags = extractSmartAutoTags(currentArt);
+                return `
+                  <article class="bg-white dark:bg-[#11162E] rounded-3xl p-6 sm:p-8 border-l-4 border-l-[#00B875] border border-[#E2E8F0] dark:border-white/10 shadow-md space-y-5">
+                    <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#E2E8F0] dark:border-white/10">
+                      <div>
+                        <div class="inline-flex items-center gap-2 text-[11px] font-bold text-[#009E63] mb-1.5 mixed-text">
+                          ${renderBranchLogo(currentArt.branch)}
+                          <span>${esc(crumbs)}</span>
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${highlightTerms(esc(currentArt.title), q)}</h3>
                       </div>
-                      <h3 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white mixed-text">${esc(currentArt.title)}</h3>
+                      <div class="flex items-center gap-2">
+                        <button data-read="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
+                          ${isRead ? "✓ Read" : "Mark Read"} (${readCount})
+                        </button>
+                        ${canEdit() ? `
+                          <button data-edit="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold cursor-pointer">Edit</button>
+                          <button data-del="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold cursor-pointer">Delete</button>
+                        ` : ""}
+                      </div>
                     </div>
-                    <div class="flex items-center gap-2">
-                      <button data-read="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
-                        ${isRead ? "✓ Read" : "Mark Read"} (${readCount})
-                      </button>
-                      ${canEdit() ? `
-                        <button data-edit="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/10 text-[11px] font-bold cursor-pointer">Edit</button>
-                        <button data-del="${currentArt.id}" type="button" class="px-3 py-1.5 rounded-xl bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[11px] font-bold cursor-pointer">Delete</button>
+
+                    <div class="reader-prose text-[15px] leading-[1.9] text-[#18182E] dark:text-slate-200 max-w-none">${formatProse(currentArt.body, q)}</div>
+
+                    <div class="pt-3 border-t border-[#E2E8F0]/70 dark:border-white/10 space-y-2">
+                      ${manualTags.length ? `
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#009E63] mr-1">Tags:</span>
+                          ${manualTags.map(t => `<button data-search-term="${esc(t)}" type="button" class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold cursor-pointer mixed-text">#${esc(t)}</button>`).join("")}
+                        </div>
+                      ` : ""}
+                      ${autoTags.length ? `
+                        <div class="flex flex-wrap items-center gap-1.5">
+                          <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B] mr-1">Smart Auto Tags:</span>
+                          ${autoTags.map(t => `<button data-search-term="${esc(t)}" type="button" class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] text-[10px] font-bold cursor-pointer mixed-text">#${esc(t)}</button>`).join("")}
+                        </div>
                       ` : ""}
                     </div>
-                  </div>
 
-                  <div class="text-sm sm:text-[15px] leading-[1.85] text-[#18182E] dark:text-slate-200 max-w-none">${formatProse(currentArt.body)}</div>
-
-                  <div class="pt-3 border-t border-[#E2E8F0]/70 dark:border-white/10 space-y-2">
-                    ${manualTags.length ? `
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#009E63] mr-1">Tags:</span>
-                        ${manualTags.map(t => `<button data-filter-tag="${esc(t)}" type="button" class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold cursor-pointer mixed-text">#${esc(t)}</button>`).join("")}
+                    ${!q && (prevArt || nextArt) ? `
+                      <div class="pt-3 flex items-center justify-between gap-2 text-xs font-bold">
+                        ${prevArt ? `<button data-select-art="${prevArt.id}" type="button" class="px-3 py-2 rounded-xl bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] cursor-pointer truncate max-w-[48%] mixed-text">← ${esc(prevArt.title)}</button>` : `<span></span>`}
+                        ${nextArt ? `<button data-select-art="${nextArt.id}" type="button" class="px-3 py-2 rounded-xl bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] cursor-pointer truncate max-w-[48%] mixed-text">${esc(nextArt.title)} →</button>` : `<span></span>`}
                       </div>
                     ` : ""}
-                    ${autoTags.length ? `
-                      <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#64748B] mr-1">Smart Auto Tags:</span>
-                        ${autoTags.map(t => `<button data-filter-tag="${esc(t)}" type="button" class="px-2 py-0.5 rounded-md bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] text-[10px] font-bold cursor-pointer mixed-text">#${esc(t)}</button>`).join("")}
-                      </div>
-                    ` : ""}
-                  </div>
-
-                  ${!isSearching && (prevArt || nextArt) ? `
-                    <div class="pt-3 flex items-center justify-between gap-2 text-xs font-bold">
-                      ${prevArt ? `<button data-select-art="${prevArt.id}" type="button" class="px-3 py-2 rounded-xl bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] cursor-pointer truncate max-w-[48%] mixed-text">← ${esc(prevArt.title)}</button>` : `<span></span>`}
-                      ${nextArt ? `<button data-select-art="${nextArt.id}" type="button" class="px-3 py-2 rounded-xl bg-[#F4F6FA] dark:bg-white/10 hover:bg-[#EAFBF5] hover:text-[#009E63] cursor-pointer truncate max-w-[48%] mixed-text">${esc(nextArt.title)} →</button>` : `<span></span>`}
-                    </div>
-                  ` : ""}
-                </article>
-              `;
-            })() : `
-              <div class="bg-white dark:bg-[#11162E] rounded-3xl p-12 text-center border-2 border-dashed border-[#CBD5E1] dark:border-white/15">
-                <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">${isSearching ? "No matching articles found." : "No articles in this path yet."}</p>
-              </div>
-            `}
+                  </article>
+                `;
+              })() : `
+                <div class="bg-white dark:bg-[#11162E] rounded-3xl p-12 text-center border-2 border-dashed border-[#CBD5E1] dark:border-white/15">
+                  <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">${q ? "No matching articles found." : "No articles in this path yet."}</p>
+                </div>
+              `}
+            </div>
           </div>
-        </div>
+        `}
       `;
 
-      $("resetSearchAllBtn")?.addEventListener("click", () => { $("searchInput").value = ""; activeTagFilter = ""; renderView(); });
-      container.querySelectorAll("[data-filter-tag]").forEach(btn => {
-        btn.onclick = () => {
-          const t = btn.dataset.filterTag;
-          activeTagFilter = activeTagFilter === t ? "" : t;
-          renderView();
-        };
+      $("toggleHideArticlesBtn")?.addEventListener("click", () => { hideArticlesPanel = !hideArticlesPanel; renderView(); });
+      $("clearSearchBtn")?.addEventListener("click", () => { $("searchInput").value = ""; renderView(); });
+      container.querySelectorAll("[data-search-term]").forEach(btn => {
+        btn.onclick = () => { $("searchInput").value = btn.dataset.searchTerm; hideArticlesPanel = false; renderView(); };
       });
       container.querySelectorAll("[data-toggle-s1]").forEach(btn => {
         btn.onclick = () => {
           const k = btn.dataset.toggleS1;
-          if (expandedSub1.size === 0) {
-            branchArticles.forEach(a => expandedSub1.add(`${activeBranch}::${a.sub1 || "General"}`));
-          }
+          if (expandedSub1.size === 0) branchArticles.forEach(a => expandedSub1.add(`${activeBranch}::${a.sub1 || "General"}`));
           if (expandedSub1.has(k)) expandedSub1.delete(k);
           else expandedSub1.add(k);
           renderView();
@@ -956,6 +937,7 @@
           const target = articlesCache.find(a => a.id === id);
           if (!target) return;
           activeBranch = target.branch || BRANCHES[0];
+          hideArticlesPanel = false;
           selectedArticleId = target.id;
           renderTree();
           renderView();
@@ -1006,8 +988,11 @@
 
         let insert = sel;
         if (type === "h2") insert = `\n## ${sel || "Section Title"}\n`;
+        else if (type === "h3") insert = `\n### ${sel || "Subheading"}\n`;
         else if (type === "bullet") insert = sel.split("\n").map(l => `- ${l || "Item"}`).join("\n");
+        else if (type === "num") insert = sel.split("\n").map((l, i) => `${i + 1}. ${l || "Step"}`).join("\n");
         else if (type === "bold") insert = `**${sel || "Important text"}**`;
+        else if (type === "box") insert = `\n[[box:${sel || "Summary box content"}]]\n`;
         else if (type === "quote") insert = `\n> ${sel || "Important note"}\n`;
         else if (type === "hr") insert = `\n---\n`;
 
@@ -1070,121 +1055,175 @@
       activeBranch = payload.branch;
       activeSub1 = payload.sub1;
       activeSub2 = payload.sub2;
+      hideArticlesPanel = false;
       selectedArticleId = savedId;
       closeModal();
       toast("Article saved");
       await loadAllData();
     };
 
-    function addBusinessDays(startDate, days) {
-      const dt = new Date(startDate);
-      let rem = Math.max(0, Number(days) || 0);
-      while (rem > 0) {
-        dt.setDate(dt.getDate() + 1);
-        if (dt.getDay() !== 5 && dt.getDay() !== 6) rem--;
-      }
-      return dt;
+    function resolveUrgency(urgency, durationDays) {
+      const u = String(urgency || "").toLowerCase();
+      if (u === "urgent" || u === "high") return { label: "Urgent", cls: "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300" };
+      if (u === "low") return { label: "Low", cls: "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300" };
+      if (u === "normal" || u === "medium") return { label: "Normal", cls: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" };
+      const d = Number(durationDays) || 0;
+      if (d > 0 && d <= 2) return { label: "Urgent", cls: "bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300" };
+      if (d <= 5) return { label: "Normal", cls: "bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300" };
+      return { label: "Low", cls: "bg-slate-100 text-slate-700 dark:bg-white/10 dark:text-slate-300" };
     }
 
     function renderSla(container) {
       container.innerHTML = `
-        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">SLA</h2>
+        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">Tickets SLA</h2>
+
         <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Search ticket</label>
+              <input id="slaSearch" type="search" placeholder="Type to filter tickets..."
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">Choose ticket from list</label>
+              <select id="slaSelect" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs mixed-text">
+                <option value="">-- Select ticket --</option>
+                ${slaRulesCache.map(r => `<option value="${r.id}">${esc(r.ticketType)} (${esc(r.slaDays ?? r.duration ?? 0)}d)</option>`).join("")}
+              </select>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold mb-1.5">Ticket type</label>
+              <label class="block text-xs font-bold mb-1.5">Ticket name</label>
               <input id="slaTicketType" type="text" placeholder="e.g. Settlement / تسوية"
                 class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm mixed-text" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1.5">SLA</label>
-              <input id="slaDays" type="number" min="0" step="1" placeholder="Business days"
+              <label class="block text-xs font-bold mb-1.5">Duration (days)</label>
+              <input id="slaDays" type="number" min="0" step="1" placeholder="e.g. 3"
                 class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1.5">Reminder</label>
-              <input id="slaReminder" type="number" min="0" step="1" placeholder="Escalation days"
-                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+              <label class="block text-xs font-bold mb-1.5">Urgency</label>
+              <select id="slaUrgency" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm">
+                <option value="auto">Auto (by duration)</option>
+                <option value="urgent">Urgent</option>
+                <option value="normal">Normal</option>
+                <option value="low">Low</option>
+              </select>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
-            <button id="calcSlaBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-extrabold cursor-pointer">Calculate</button>
-            ${canEdit() ? `<button id="saveSlaRuleBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Save Rule</button>` : ""}
+            <button id="calcSlaBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-extrabold cursor-pointer">Show Ticket</button>
+            ${canEdit() ? `<button id="saveSlaRuleBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold cursor-pointer">Save Ticket</button>` : ""}
           </div>
 
-          <div id="slaCalcBox" class="hidden p-4 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+          <div id="slaCalcBox" class="hidden p-4 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 flex flex-wrap items-center justify-between gap-3 text-xs"></div>
         </div>
 
         <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
           <table class="w-full text-xs text-left">
             <thead class="bg-[#F4F6FA] dark:bg-white/5">
               <tr>
-                <th class="p-3.5 font-extrabold">Ticket type</th>
-                <th class="p-3.5 font-extrabold">SLA</th>
-                <th class="p-3.5 font-extrabold">Reminder</th>
+                <th class="p-3.5 font-extrabold">Ticket</th>
+                <th class="p-3.5 font-extrabold">Duration</th>
+                <th class="p-3.5 font-extrabold">Urgency</th>
                 ${canEdit() ? `<th class="p-3.5 font-extrabold">Action</th>` : ""}
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
-              ${slaRulesCache.map(r => `
-                <tr class="cursor-pointer hover:bg-[#F4F6FA]/70 dark:hover:bg-white/5" data-fill-sla="${r.id}">
-                  <td class="p-3.5 font-bold mixed-text">${esc(r.ticketType)}</td>
-                  <td class="p-3.5">${esc(r.slaDays)}d</td>
-                  <td class="p-3.5">${esc(r.reminderDays)}d</td>
-                  ${canEdit() ? `<td class="p-3.5"><button data-delsla="${r.id}" type="button" class="text-red-600 font-bold cursor-pointer">Delete</button></td>` : ""}
-                </tr>
-              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">No SLA rules saved yet.</td></tr>`}
-            </tbody>
+            <tbody id="slaTableBody" class="divide-y divide-[#E2E8F0] dark:divide-white/10"></tbody>
           </table>
         </div>
       `;
 
-      $("calcSlaBtn").onclick = () => {
-        const ticketType = $("slaTicketType").value.trim() || "Ticket";
-        const slaDays = Number($("slaDays").value || 0);
-        const reminderDays = Number($("slaReminder").value || 0);
-        const now = new Date();
-        const due = addBusinessDays(now, slaDays);
-        const rem = addBusinessDays(now, reminderDays);
+      const showResult = (name, days, urgency) => {
+        const u = resolveUrgency(urgency, days);
         const box = $("slaCalcBox");
         box.classList.remove("hidden");
         box.innerHTML = `
-          <div class="mixed-text"><span class="text-[#64748B]">Reminder (${esc(ticketType)}):</span> <strong class="text-[#210F60] dark:text-white">${rem.toLocaleDateString()}</strong></div>
-          <div class="mixed-text"><span class="text-[#64748B]">SLA (${esc(ticketType)}):</span> <strong class="text-[#009E63]">${due.toLocaleDateString()}</strong></div>
+          <div class="mixed-text"><span class="text-[#64748B]">Ticket:</span> <strong class="text-sm text-[#210F60] dark:text-white">${esc(name || "Ticket")}</strong></div>
+          <div><span class="text-[#64748B]">Duration:</span> <strong class="text-sm text-[#009E63]">${esc(days || 0)} days</strong></div>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold ${u.cls}">${u.label}</span>
         `;
+      };
+
+      const renderTableRows = (filterText = "") => {
+        const f = filterText.trim().toLowerCase();
+        const rows = slaRulesCache.filter(r => !f || String(r.ticketType || "").toLowerCase().includes(f));
+        $("slaTableBody").innerHTML = rows.length ? rows.map(r => {
+          const days = r.slaDays ?? r.duration ?? 0;
+          const u = resolveUrgency(r.urgency, days);
+          return `
+            <tr class="cursor-pointer hover:bg-[#F4F6FA]/70 dark:hover:bg-white/5" data-fill-sla="${r.id}">
+              <td class="p-3.5 font-bold mixed-text">${esc(r.ticketType)}</td>
+              <td class="p-3.5">${esc(days)}d</td>
+              <td class="p-3.5"><span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${u.cls}">${u.label}</span></td>
+              ${canEdit() ? `<td class="p-3.5"><button data-delsla="${r.id}" type="button" class="text-red-600 font-bold cursor-pointer">Delete</button></td>` : ""}
+            </tr>
+          `;
+        }).join("") : `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">No tickets match.</td></tr>`;
+
+        container.querySelectorAll("[data-fill-sla]").forEach(row => {
+          row.onclick = () => {
+            const rule = slaRulesCache.find(x => x.id === row.dataset.fillSla);
+            if (!rule) return;
+            $("slaSelect").value = rule.id;
+            $("slaTicketType").value = rule.ticketType || "";
+            $("slaDays").value = rule.slaDays ?? rule.duration ?? "";
+            $("slaUrgency").value = rule.urgency || "auto";
+            showResult(rule.ticketType, rule.slaDays ?? rule.duration ?? 0, rule.urgency);
+          };
+        });
+
+        if (canEdit()) {
+          container.querySelectorAll("[data-delsla]").forEach(btn => {
+            btn.onclick = async (e) => {
+              e.stopPropagation();
+              await deleteDoc(doc(db, "slaRules", btn.dataset.delsla));
+              toast("Ticket deleted");
+              await loadAllData();
+            };
+          });
+        }
+      };
+
+      renderTableRows();
+
+      $("slaSearch").oninput = (e) => {
+        const val = e.target.value.trim().toLowerCase();
+        renderTableRows(val);
+        const sel = $("slaSelect");
+        sel.innerHTML = `<option value="">-- Select ticket --</option>` + slaRulesCache
+          .filter(r => !val || String(r.ticketType || "").toLowerCase().includes(val))
+          .map(r => `<option value="${r.id}">${esc(r.ticketType)} (${esc(r.slaDays ?? r.duration ?? 0)}d)</option>`).join("");
+      };
+
+      $("slaSelect").onchange = (e) => {
+        const rule = slaRulesCache.find(x => x.id === e.target.value);
+        if (!rule) return;
+        $("slaTicketType").value = rule.ticketType || "";
+        $("slaDays").value = rule.slaDays ?? rule.duration ?? "";
+        $("slaUrgency").value = rule.urgency || "auto";
+        showResult(rule.ticketType, rule.slaDays ?? rule.duration ?? 0, rule.urgency);
+      };
+
+      $("calcSlaBtn").onclick = () => {
+        showResult($("slaTicketType").value.trim(), Number($("slaDays").value || 0), $("slaUrgency").value);
       };
 
       if (canEdit()) {
         $("saveSlaRuleBtn").onclick = async () => {
           const ticketType = $("slaTicketType").value.trim();
-          const slaDays = Number($("slaDays").value);
-          const reminderDays = Number($("slaReminder").value);
-          if (!ticketType) return toast("Enter Ticket type first");
-          await addDoc(collection(db, "slaRules"), { ticketType, slaDays: isNaN(slaDays) ? 0 : slaDays, reminderDays: isNaN(reminderDays) ? 0 : reminderDays });
-          toast("Rule saved");
+          const slaDays = Number($("slaDays").value || 0);
+          const urgency = $("slaUrgency").value;
+          if (!ticketType) return toast("Enter ticket name first");
+          await addDoc(collection(db, "slaRules"), { ticketType, slaDays, urgency });
+          toast("Ticket saved");
           await loadAllData();
         };
-        container.querySelectorAll("[data-delsla]").forEach(btn => {
-          btn.onclick = async (e) => {
-            e.stopPropagation();
-            await deleteDoc(doc(db, "slaRules", btn.dataset.delsla));
-            toast("Rule deleted");
-            await loadAllData();
-          };
-        });
       }
-
-      container.querySelectorAll("[data-fill-sla]").forEach(row => {
-        row.onclick = () => {
-          const rule = slaRulesCache.find(x => x.id === row.dataset.fillSla);
-          if (!rule) return;
-          $("slaTicketType").value = rule.ticketType || "";
-          $("slaDays").value = rule.slaDays ?? "";
-          $("slaReminder").value = rule.reminderDays ?? "";
-          $("calcSlaBtn").click();
-        };
-      });
     }
 
     function renderFees(container) {
@@ -1482,6 +1521,7 @@
 
     $("searchInput").addEventListener("input", () => {
       if (activeView !== "articles") { activeView = "articles"; updateNav(); }
+      hideArticlesPanel = false;
       renderView();
     });
     window.addEventListener("keydown", e => {
