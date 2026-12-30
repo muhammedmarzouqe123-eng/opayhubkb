@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OPay Hub | بوابة المعرفة</title>
+  <title>OPay Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -29,13 +29,9 @@
 </head>
 <body class="bg-[#F4F6FA] dark:bg-[#0B0F1F] text-[#18182E] dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- =================================================================
-       LOGIN GATE (v7.1 Split Design)
-       ================================================================= -->
+  <!-- LOGIN GATE -->
   <div id="loginGate" class="min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden shadow-2xl border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-[#11162E]">
-      
-      <!-- Right Brand Panel -->
       <div class="relative p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-[#210F60] via-[#1A134B] to-[#0D1126] text-white overflow-hidden">
         <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#1DCF9F]/20 blur-3xl"></div>
         <div class="relative z-10 space-y-6">
@@ -48,28 +44,24 @@
             <span class="h-5 w-px bg-slate-200 mx-0.5"></span>
             <span class="px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[11px] font-bold tracking-wider uppercase font-en">Hub</span>
           </div>
-
           <div class="space-y-3 pt-2">
             <div class="text-[11px] font-en font-bold tracking-[0.18em] uppercase text-[#1DCF9F]">OPay Hub</div>
-            <h1 class="text-2xl sm:text-3xl font-black leading-tight text-white">بوابة OPay Hub</h1>
+            <h1 class="text-2xl sm:text-3xl font-black leading-tight text-white">OPay Hub</h1>
             <p class="text-sm text-white/75 leading-relaxed">
-              المرجع التشغيلي الموحد لفريق خدمة العملاء — الفروع، الإجراءات، خطوات التحقق، الردود الجاهزة، وحاسبة SLA.
+              المرجع التشغيلي الموحد لفريق خدمة العملاء — الفروع، المقالات، SLA، الرسوم، ومتابعة القراءة.
             </p>
           </div>
         </div>
-
         <div class="relative z-10 pt-6 mt-8 border-t border-white/10 text-[11px] font-semibold tracking-wide text-white/65">
           © 2026 OPay — جميع الحقوق محفوظة.
         </div>
       </div>
 
-      <!-- Left Clean White Sign-In Form -->
       <div class="p-8 sm:p-10 flex flex-col justify-center bg-white dark:bg-[#11162E]">
         <div class="mb-6">
           <h2 class="text-2xl font-black text-[#210F60] dark:text-white">تسجيل الدخول</h2>
           <p class="text-xs text-[#64748B] dark:text-slate-400 mt-1">أدخل البريد الإلكتروني وكلمة المرور المعتمدة.</p>
         </div>
-
         <form id="loginForm" class="space-y-4">
           <div>
             <label for="loginEmail" class="block text-xs font-bold mb-1.5">البريد الإلكتروني</label>
@@ -90,15 +82,10 @@
     </div>
   </div>
 
-  <!-- =================================================================
-       MAIN APP SHELL (v7.1)
-       ================================================================= -->
+  <!-- MAIN APP SHELL -->
   <div id="appShell" class="hidden min-h-screen flex">
-    
-    <!-- SIDEBAR -->
     <aside class="w-72 shrink-0 bg-white dark:bg-[#11162E] border-l border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between sticky top-0 h-screen">
       <div class="p-4 flex flex-col h-full overflow-hidden">
-        <!-- Logo -->
         <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-[#E2E8F0] dark:border-white/10">
           <div dir="ltr" class="inline-flex items-center gap-2 select-none whitespace-nowrap">
             <svg viewBox="0 0 36 28" width="30" height="23" fill="none" aria-hidden="true">
@@ -114,36 +101,31 @@
           </button>
         </div>
 
-        <!-- Search -->
         <div class="mb-4">
           <input id="searchInput" type="search" placeholder="بحث سريع... (Ctrl+K)"
             class="w-full px-3 py-2 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
         </div>
 
-        <!-- Navigation -->
         <nav class="space-y-1 mb-4">
           <button data-view="articles" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition bg-[#EAFBF5] text-[#009E63]">
-            📚 <span>قاعدة المعرفة</span>
+            📚 <span>المقالات</span>
           </button>
           <button data-view="sla" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
-            ⏱️ <span>حاسبة SLA</span>
+            ⏱️ <span class="font-en">SLA</span>
           </button>
           <button data-view="fees" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
-            💳 <span>جدول الرسوم</span>
+            💳 <span>الرسوم</span>
           </button>
           <button data-view="ack" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold transition text-[#64748B] dark:text-slate-300 hover:bg-[#F4F6FA] dark:hover:bg-white/5">
             ✅ <span>متابعة القراءة</span>
           </button>
         </nav>
 
-        <!-- Branches Tree -->
         <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-extrabold text-[#64748B] dark:text-slate-400">الفروع (3 مستويات)</span>
-          <button id="addSub1Btn" class="hidden px-2 py-0.5 rounded-md bg-[#EAFBF5] text-[#009E63] text-[10px] font-bold hover:bg-[#d1f7e8]">+ Sub 1</button>
+          <span class="text-[11px] font-extrabold text-[#64748B] dark:text-slate-400">الفروع</span>
         </div>
-        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1 pl-1"></div>
+        <div id="treeContainer" class="flex-1 overflow-y-auto space-y-1.5 pl-1"></div>
 
-        <!-- Sidebar Footer -->
         <div class="pt-3 mt-3 border-t border-[#E2E8F0] dark:border-white/10 space-y-2">
           <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-[#F4F6FA] dark:bg-[#0D1126]">
             <div class="min-w-0">
@@ -153,14 +135,13 @@
             <button id="logoutBtn" type="button" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-red-50 text-red-600 dark:bg-red-500/15 dark:text-red-400 text-[10px] font-bold hover:bg-red-100">خروج</button>
           </div>
           <div class="flex items-center justify-between pt-0.5 text-[10px] text-slate-400">
-            <span class="font-bold">OPay Hub · بوابة المعرفة</span>
+            <span class="font-en">OPay Hub</span>
             <span class="font-en">v7.1</span>
           </div>
         </div>
       </div>
     </aside>
 
-    <!-- MAIN CONTENT -->
     <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col">
       <div id="mainContent" class="max-w-5xl w-full mx-auto flex-1"></div>
       <footer class="max-w-5xl w-full mx-auto mt-10 pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#64748B] dark:text-slate-400">
@@ -170,17 +151,24 @@
     </main>
   </div>
 
-  <!-- =================================================================
-       ARTICLE EDITOR MODAL (v7.1)
-       ================================================================= -->
+  <!-- ARTICLE EDITOR MODAL -->
   <div id="articleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-[#11162E] w-full max-w-2xl rounded-3xl p-6 shadow-2xl border border-[#E2E8F0] dark:border-white/10 max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
         <h3 id="modalTitle" class="text-lg font-black text-[#210F60] dark:text-white">مقال جديد</h3>
         <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-600 text-xl font-bold">✕</button>
       </div>
-
       <div class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">الفرع</label>
+          <select id="artBranch" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]">
+            <option value="App">App</option>
+            <option value="POS">POS</option>
+            <option value="Card Acceptance">Card Acceptance</option>
+            <option value="Checkout">Checkout</option>
+            <option value="OPay Card">OPay Card</option>
+          </select>
+        </div>
         <div>
           <label class="block font-bold mb-1">عنوان المقال</label>
           <input id="artTitle" type="text" placeholder="مثال: خطوات استرداد عملية POS مرفوضة"
@@ -209,7 +197,6 @@
             class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] focus:outline-none focus:ring-2 focus:ring-[#1DCF9F]" />
         </div>
       </div>
-
       <div class="flex justify-end gap-2 pt-2">
         <button id="cancelModalBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-white/10 text-xs font-bold">إلغاء</button>
         <button id="saveArticleBtn" type="button" class="px-5 py-2 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ المقال</button>
@@ -220,9 +207,6 @@
   <!-- Toast -->
   <div id="toast" class="hidden fixed bottom-6 left-6 z-50 px-4 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-bold shadow-xl"></div>
 
-  <!-- =================================================================
-       FIREBASE + APP LOGIC
-       ================================================================= -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -238,7 +222,44 @@
       measurementId: "G-WXPMY96K4F"
     };
 
-    const BRANCHES = ["POS", "App", "Checkout", "Card Acceptance", "OPay Card"];
+    const BRANCHES = ["App", "POS", "Card Acceptance", "Checkout", "OPay Card"];
+
+    const BRANCH_LOGOS = {
+      "App": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#1DCF9F]/15 text-[#009E63] shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
+          <path d="M10.5 18h3" stroke-linecap="round" />
+        </svg>
+      </span>`,
+      "POS": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-[#210F60]/10 dark:bg-white/10 text-[#210F60] dark:text-[#1DCF9F] shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="5" y="2.5" width="14" height="11" rx="2" />
+          <path d="M7.5 13.5v7h9v-7M9 6.5h6M9 9.5h4" stroke-linecap="round" />
+        </svg>
+      </span>`,
+      "Card Acceptance": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 9a8 8 0 0 1 16 0" stroke-linecap="round" />
+          <path d="M7.5 12.5a4.5 4.5 0 0 1 9 0" stroke-linecap="round" />
+          <circle cx="12" cy="17.5" r="1.5" fill="currentColor" />
+        </svg>
+      </span>`,
+      "Checkout": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="9" cy="19" r="1.6" />
+          <circle cx="17.5" cy="19" r="1.6" />
+          <path d="M3 4h2.5l2.2 10.5h10.8L21 7H6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>`,
+      "OPay Card": `<span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 shrink-0" aria-hidden="true">
+        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="2.5" y="5" width="19" height="14" rx="2.5" />
+          <path d="M2.5 9.5h19M6.5 15h4" stroke-linecap="round" />
+        </svg>
+      </span>`
+    };
+    const renderBranchLogo = (branch) => BRANCH_LOGOS[branch] || BRANCH_LOGOS["POS"];
+
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -247,12 +268,11 @@
     let isEditor = false;
     let activeView = "articles";
     let activeBranch = BRANCHES[0];
-    let activeSub1 = "";
-    let activeSub2 = "";
-    let treeData = {};
     let articlesCache = [];
     let feesCache = [];
     let readsCache = [];
+    let slaRulesCache = [];
+    let rolesCache = [];
     let editingId = null;
 
     const $ = (id) => document.getElementById(id);
@@ -264,14 +284,12 @@
       setTimeout(() => t.classList.add("hidden"), 2400);
     };
 
-    // Dark Mode
     if (localStorage.getItem("opay_dark") === "1") document.documentElement.classList.add("dark");
     $("themeToggle").onclick = () => {
       document.documentElement.classList.toggle("dark");
       localStorage.setItem("opay_dark", document.documentElement.classList.contains("dark") ? "1" : "0");
     };
 
-    // Auth
     $("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("loginError").textContent = "";
@@ -297,26 +315,25 @@
       $("appShell").classList.remove("hidden");
       $("userEmailLabel").textContent = user.email;
       const badge = $("userRoleBadge");
-      badge.textContent = isEditor ? "Editor · محرر" : "Viewer · وكيل";
+      badge.textContent = isEditor ? "Editor · محرر" : "Agent · وكيل";
       badge.className = `inline-block mt-0.5 px-2 py-0.5 rounded-full text-[9px] font-bold ${isEditor ? "bg-[#210F60] text-white" : "bg-[#EAFBF5] text-[#009E63]"}`;
-      $("addSub1Btn").classList.toggle("hidden", !isEditor);
 
       await loadAllData();
     });
 
     async function loadAllData() {
-      const treeSnap = await getDoc(doc(db, "config", "tree"));
-      treeData = treeSnap.exists() ? treeSnap.data() : {};
-      BRANCHES.forEach(b => { if (!treeData[b]) treeData[b] = {}; });
-
-      const [artSnap, feeSnap, readSnap] = await Promise.all([
+      const [artSnap, feeSnap, readSnap, slaSnap, roleSnap] = await Promise.all([
         getDocs(collection(db, "articles")),
         getDocs(collection(db, "fees")),
-        getDocs(collection(db, "reads"))
+        getDocs(collection(db, "reads")),
+        getDocs(collection(db, "slaRules")),
+        getDocs(collection(db, "roles"))
       ]);
       articlesCache = artSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       feesCache = feeSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       readsCache = readSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      slaRulesCache = slaSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      rolesCache = roleSnap.docs.map(d => ({ id: d.id, email: (d.data().email || d.id || "").toLowerCase(), role: d.data().role || "viewer" }));
 
       renderTree();
       renderView();
@@ -326,59 +343,20 @@
       const el = $("treeContainer");
       el.innerHTML = "";
       BRANCHES.forEach(branch => {
+        const count = articlesCache.filter(a => a.branch === branch).length;
         const bBtn = document.createElement("button");
-        bBtn.className = `w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition ${branch === activeBranch ? "bg-[#210F60] text-white" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
-        bBtn.innerHTML = `<span>${branch}</span><span class="opacity-70">▾</span>`;
-        bBtn.onclick = () => { activeBranch = branch; activeSub1 = ""; activeSub2 = ""; activeView = "articles"; updateNav(); renderTree(); renderView(); };
+        bBtn.className = `w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${branch === activeBranch && activeView === "articles" ? "bg-[#210F60] text-white shadow-sm" : "hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
+        bBtn.innerHTML = `<span class="inline-flex items-center gap-2 min-w-0">${renderBranchLogo(branch)}<span class="truncate">${esc(branch)}</span></span><span class="px-1.5 py-0.5 rounded-md text-[10px] font-en ${branch === activeBranch && activeView === "articles" ? "bg-white/15 text-white" : "bg-[#F4F6FA] dark:bg-white/10 text-[#64748B] dark:text-slate-300"}">${count}</span>`;
+        bBtn.onclick = () => {
+          activeBranch = branch;
+          activeView = "articles";
+          updateNav();
+          renderTree();
+          renderView();
+        };
         el.appendChild(bBtn);
-
-        if (branch === activeBranch) {
-          const s1Map = treeData[branch] || {};
-          Object.keys(s1Map).forEach(s1 => {
-            const wrap = document.createElement("div");
-            wrap.className = "mr-3 mt-1 pr-2.5 border-r-2 border-[#E2E8F0] dark:border-white/15 space-y-0.5";
-            const row = document.createElement("div");
-            row.className = "flex items-center justify-between gap-1 text-[11px] font-bold";
-            row.innerHTML = `<button class="text-right flex-1 py-1 hover:text-[#009E63]">${esc(s1)}</button>`;
-            row.querySelector("button").onclick = () => { activeSub1 = s1; activeSub2 = ""; renderView(); };
-            if (isEditor) {
-              const addS2 = document.createElement("button");
-              addS2.textContent = "+";
-              addS2.title = "إضافة Sub 2";
-              addS2.className = "px-1.5 py-0.5 rounded bg-[#EAFBF5] text-[#009E63] text-[10px]";
-              addS2.onclick = async () => {
-                const name = prompt(`إضافة Sub 2 تحت ${s1}:`);
-                if (!name) return;
-                const arr = Array.isArray(treeData[branch][s1]) ? treeData[branch][s1] : [];
-                if (!arr.includes(name.trim())) arr.push(name.trim());
-                treeData[branch][s1] = arr;
-                await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
-                renderTree();
-              };
-              row.appendChild(addS2);
-            }
-            wrap.appendChild(row);
-            (Array.isArray(s1Map[s1]) ? s1Map[s1] : []).forEach(s2 => {
-              const s2Btn = document.createElement("button");
-              s2Btn.className = `block w-full text-right text-[11px] px-2 py-1 rounded-lg ${activeSub1 === s1 && activeSub2 === s2 ? "bg-[#EAFBF5] text-[#009E63] font-bold" : "text-[#64748B] dark:text-slate-400 hover:bg-[#F4F6FA] dark:hover:bg-white/5"}`;
-              s2Btn.textContent = s2;
-              s2Btn.onclick = () => { activeSub1 = s1; activeSub2 = s2; renderTree(); renderView(); };
-              wrap.appendChild(s2Btn);
-            });
-            el.appendChild(wrap);
-          });
-        }
       });
     }
-
-    $("addSub1Btn").onclick = async () => {
-      const name = prompt(`إضافة Sub 1 تحت ${activeBranch}:`);
-      if (!name) return;
-      treeData[activeBranch] = treeData[activeBranch] || {};
-      if (!treeData[activeBranch][name.trim()]) treeData[activeBranch][name.trim()] = [];
-      await setDoc(doc(db, "config", "tree"), treeData, { merge: true });
-      renderTree();
-    };
 
     function updateNav() {
       document.querySelectorAll(".nav-btn").forEach(b => {
@@ -387,7 +365,7 @@
       });
     }
     document.querySelectorAll(".nav-btn").forEach(b => {
-      b.onclick = () => { activeView = b.dataset.view; updateNav(); renderView(); };
+      b.onclick = () => { activeView = b.dataset.view; updateNav(); renderTree(); renderView(); };
     });
 
     function renderView() {
@@ -408,34 +386,37 @@
 
     function renderArticles(container) {
       const q = ($("searchInput").value || "").trim().toLowerCase();
-      const path = [activeBranch, activeSub1, activeSub2].filter(Boolean).join(" › ");
       const list = articlesCache.filter(a => {
         if (q) return (a.title||"").toLowerCase().includes(q) || (a.body||"").toLowerCase().includes(q) || (a.keywords||"").toLowerCase().includes(q);
-        if (a.branch !== activeBranch) return false;
-        if (activeSub1 && a.sub1 !== activeSub1) return false;
-        if (activeSub2 && a.sub2 !== activeSub2) return false;
-        return true;
+        return a.branch === activeBranch;
       });
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <div>
-            <div class="text-[11px] font-bold text-[#009E63] mb-0.5">${q ? "نتائج البحث" : "المسار الحالي"}</div>
-            <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white">${esc(q ? `«${q}»` : path)}</h2>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 sm:p-5 rounded-3xl bg-white dark:bg-[#11162E] border-2 border-[#1DCF9F]/30 shadow-sm">
+          <div class="inline-flex items-center gap-3">
+            ${!q ? renderBranchLogo(activeBranch) : ""}
+            <div>
+              <div class="text-[11px] font-bold text-[#009E63]">${q ? "نتائج البحث" : "الفرع الحالي"}</div>
+              <h2 class="text-xl sm:text-2xl font-black text-[#210F60] dark:text-white">${esc(q ? `«${q}»` : activeBranch)}</h2>
+            </div>
           </div>
           ${isEditor ? `<button id="openNewArtBtn" class="px-4 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold shadow-lg shadow-[#00B875]/20 transition">+ مقال جديد</button>` : ""}
         </div>
-        <div class="space-y-4">
+
+        <div class="space-y-5">
           ${list.length ? list.map(art => {
             const readCount = readsCache.filter(r => r.articleId === art.id).length;
             const isRead = readsCache.some(r => r.articleId === art.id && r.email === currentUser.email);
             const checklist = Array.isArray(art.checklist) ? art.checklist : [];
             return `
-              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-5 sm:p-6 border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-start justify-between gap-3">
+              <article class="bg-white dark:bg-[#11162E] rounded-3xl p-6 border-r-4 border-r-[#00B875] border border-[#E2E8F0] dark:border-white/10 shadow-md space-y-4">
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#E2E8F0] dark:border-white/10">
                   <div>
-                    <div class="text-[11px] font-bold text-[#64748B] dark:text-slate-400 mb-1">${esc([art.branch, art.sub1, art.sub2].filter(Boolean).join(" › "))}</div>
-                    <h3 class="text-lg font-black text-[#210F60] dark:text-white">${esc(art.title)}</h3>
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#009E63] mb-1">
+                      ${renderBranchLogo(art.branch)}
+                      <span>${esc(art.branch)}</span>
+                    </div>
+                    <h3 class="text-xl font-black text-[#210F60] dark:text-white">${esc(art.title)}</h3>
                   </div>
                   <div class="flex items-center gap-2">
                     <button data-read="${art.id}" class="px-3 py-1.5 rounded-xl text-[11px] font-bold transition ${isRead ? "bg-[#EAFBF5] text-[#009E63]" : "bg-[#210F60] text-white"}">
@@ -471,8 +452,8 @@
               </article>
             `;
           }).join("") : `
-            <div class="bg-white dark:bg-[#11162E] rounded-3xl p-10 text-center border border-dashed border-[#CBD5E1] dark:border-white/15">
-              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">لا توجد مقالات في هذا المسار حالياً.</p>
+            <div class="bg-white dark:bg-[#11162E] rounded-3xl p-12 text-center border-2 border-dashed border-[#CBD5E1] dark:border-white/15">
+              <p class="text-sm font-bold text-[#64748B] dark:text-slate-400">لا توجد مقالات في هذا الفرع حالياً.</p>
             </div>
           `}
         </div>
@@ -483,7 +464,7 @@
         btn.onclick = async () => {
           const id = btn.dataset.read;
           const docId = `${id}_${currentUser.email.replace(/[^a-zA-Z0-9]/g, "_")}`;
-          await setDoc(doc(db, "reads", docId), { articleId: id, email: currentUser.email, updatedAt: serverTimestamp() });
+          await setDoc(doc(db, "reads", docId), { articleId: id, email: currentUser.email.toLowerCase(), updatedAt: serverTimestamp() });
           toast("تم تسجيل تأكيد القراءة ✓");
           await loadAllData();
         };
@@ -509,6 +490,7 @@
     function openModal(art) {
       editingId = art ? art.id : null;
       $("modalTitle").textContent = art ? "تعديل المقال" : "مقال جديد";
+      $("artBranch").value = art?.branch || activeBranch;
       $("artTitle").value = art?.title || "";
       $("artContent").value = art?.body || "";
       $("artChecklist").value = (art?.checklist || []).join("\n");
@@ -524,73 +506,176 @@
       const title = $("artTitle").value.trim();
       if (!title) return;
       const payload = {
+        branch: $("artBranch").value,
         title,
         body: $("artContent").value.trim(),
         checklist: $("artChecklist").value.split("\n").map(s => s.trim()).filter(Boolean),
         macro: $("artMacro").value.trim(),
         keywords: $("artKeywords").value.trim(),
-        branch: activeBranch,
-        sub1: activeSub1 || "عام",
-        sub2: activeSub2 || "عام",
         updatedAt: serverTimestamp()
       };
       if (editingId) await setDoc(doc(db, "articles", editingId), payload, { merge: true });
       else await addDoc(collection(db, "articles"), payload);
+      activeBranch = payload.branch;
       closeModal();
       toast("تم حفظ المقال بنجاح");
       await loadAllData();
     };
 
+    function addBusinessDays(startDate, days) {
+      const dt = new Date(startDate);
+      let rem = Math.max(0, Number(days) || 0);
+      while (rem > 0) {
+        dt.setDate(dt.getDate() + 1);
+        if (dt.getDay() !== 5 && dt.getDay() !== 6) rem--;
+      }
+      return dt;
+    }
+
     function renderSla(container) {
       container.innerHTML = `
-        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6">حاسبة SLA (تخطي الجمعة والسبت)</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4">
+        <h2 class="text-2xl font-black text-[#210F60] dark:text-white mb-6 font-en">SLA</h2>
+        <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 space-y-4 mb-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-bold mb-1.5">تاريخ ووقت البداية</label>
-              <input id="slaStart" type="datetime-local" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+              <label class="block text-xs font-bold mb-1.5 font-en">Ticket type</label>
+              <input id="slaTicketType" type="text" placeholder="اسم التيكيت"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
             <div>
-              <label class="block text-xs font-bold mb-1.5">نوع المعالجة</label>
-              <select id="slaType" class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm">
-                <option value="ticket">تيكيت قياسي (3 أيام عمل)</option>
-                <option value="escalation">استعجال (1 يوم عمل)</option>
-              </select>
+              <label class="block text-xs font-bold mb-1.5 font-en">SLA</label>
+              <input id="slaDays" type="number" min="0" step="1" placeholder="مدة عمل التيكيت (أيام)"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
             </div>
-            <button id="calcSlaBtn" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white font-extrabold text-sm">احسب موعد الإغلاق</button>
+            <div>
+              <label class="block text-xs font-bold mb-1.5 font-en">Reminder</label>
+              <input id="slaReminder" type="number" min="0" step="1" placeholder="الاستعجال (أيام)"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm" />
+            </div>
           </div>
-          <div id="slaResult" class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-center items-center text-center">
-            <span class="text-xs text-[#64748B]">اختر تاريخ البداية واضغط حساب.</span>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button id="calcSlaBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#210F60] text-white text-xs font-extrabold">حساب المواعيد</button>
+            ${isEditor ? `<button id="saveSlaRuleBtn" type="button" class="px-5 py-2.5 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">حفظ القاعدة</button>` : ""}
           </div>
+
+          <div id="slaCalcBox" class="hidden p-4 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10 border border-[#00B875]/30 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+        </div>
+
+        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+          <table class="w-full text-xs text-right">
+            <thead class="bg-[#F4F6FA] dark:bg-white/5">
+              <tr>
+                <th class="p-3.5 font-extrabold font-en">Ticket type</th>
+                <th class="p-3.5 font-extrabold font-en">SLA</th>
+                <th class="p-3.5 font-extrabold font-en">Reminder</th>
+                ${isEditor ? `<th class="p-3.5 font-extrabold">إجراء</th>` : ""}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+              ${slaRulesCache.map(r => `
+                <tr class="cursor-pointer hover:bg-[#F4F6FA]/70 dark:hover:bg-white/5" data-fill-sla="${r.id}">
+                  <td class="p-3.5 font-bold">${esc(r.ticketType)}</td>
+                  <td class="p-3.5">${esc(r.slaDays)} يوم</td>
+                  <td class="p-3.5">${esc(r.reminderDays)} يوم</td>
+                  ${isEditor ? `<td class="p-3.5"><button data-delsla="${r.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
+                </tr>
+              `).join("") || `<tr><td colspan="4" class="p-6 text-center text-[#64748B]">لا توجد قواعد محفوظة.</td></tr>`}
+            </tbody>
+          </table>
         </div>
       `;
+
       $("calcSlaBtn").onclick = () => {
-        const val = $("slaStart").value;
-        if (!val) return toast("اختر تاريخ البداية أولاً");
-        let dt = new Date(val);
-        let days = $("slaType").value === "escalation" ? 1 : 3;
-        while (days > 0) {
-          dt.setDate(dt.getDate() + 1);
-          if (dt.getDay() !== 5 && dt.getDay() !== 6) days--;
-        }
-        $("slaResult").innerHTML = `
-          <div class="text-xs font-bold text-[#009E63] mb-2">موعد الإغلاق المتوقع</div>
-          <div class="text-xl font-black text-[#210F60] dark:text-white">${dt.toLocaleString("ar-EG")}</div>
+        const ticketType = $("slaTicketType").value.trim() || "تيكيت";
+        const slaDays = Number($("slaDays").value || 0);
+        const reminderDays = Number($("slaReminder").value || 0);
+        const now = new Date();
+        const due = addBusinessDays(now, slaDays);
+        const rem = addBusinessDays(now, reminderDays);
+        const box = $("slaCalcBox");
+        box.classList.remove("hidden");
+        box.innerHTML = `
+          <div><span class="text-[#64748B]">Reminder (${esc(ticketType)}):</span> <strong class="text-[#210F60] dark:text-white">${rem.toLocaleDateString("ar-EG")}</strong></div>
+          <div><span class="text-[#64748B]">SLA (${esc(ticketType)}):</span> <strong class="text-[#009E63]">${due.toLocaleDateString("ar-EG")}</strong></div>
         `;
       };
+
+      if (isEditor) {
+        $("saveSlaRuleBtn").onclick = async () => {
+          const ticketType = $("slaTicketType").value.trim();
+          const slaDays = Number($("slaDays").value);
+          const reminderDays = Number($("slaReminder").value);
+          if (!ticketType) return toast("اكتب اسم التيكيت أولاً");
+          await addDoc(collection(db, "slaRules"), { ticketType, slaDays: isNaN(slaDays) ? 0 : slaDays, reminderDays: isNaN(reminderDays) ? 0 : reminderDays });
+          toast("تم حفظ القاعدة");
+          await loadAllData();
+        };
+        container.querySelectorAll("[data-delsla]").forEach(btn => {
+          btn.onclick = async (e) => {
+            e.stopPropagation();
+            await deleteDoc(doc(db, "slaRules", btn.dataset.delsla));
+            toast("تم الحذف");
+            await loadAllData();
+          };
+        });
+      }
+
+      container.querySelectorAll("[data-fill-sla]").forEach(row => {
+        row.onclick = () => {
+          const rule = slaRulesCache.find(x => x.id === row.dataset.fillSla);
+          if (!rule) return;
+          $("slaTicketType").value = rule.ticketType || "";
+          $("slaDays").value = rule.slaDays ?? "";
+          $("slaReminder").value = rule.reminderDays ?? "";
+          $("calcSlaBtn").click();
+        };
+      });
     }
 
     function renderFees(container) {
       container.innerHTML = `
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">جدول الرسوم</h2>
+          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">الرسوم</h2>
           ${isEditor ? `<button id="toggleFeeBtn" class="px-4 py-2 rounded-xl bg-[#00B875] text-white text-xs font-extrabold">+ إضافة بند</button>` : ""}
         </div>
+
+        <!-- Fee Percentage Calculator -->
+        <div class="bg-white dark:bg-[#11162E] p-6 rounded-3xl border-2 border-[#1DCF9F]/30 shadow-sm mb-6 space-y-4">
+          <div class="text-sm font-black text-[#210F60] dark:text-white">حاسبة نسبة الرسوم</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold mb-1.5">المبلغ</label>
+              <input id="feeCalcAmount" type="number" step="any" placeholder="1000"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1.5">النسبة (%)</label>
+              <input id="feeCalcRate" type="number" step="any" placeholder="1.5"
+                class="w-full p-3 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-sm font-en" />
+            </div>
+            <div class="flex items-end">
+              <button id="runFeeCalcBtn" type="button" class="w-full py-3 rounded-xl bg-[#00B875] hover:bg-[#009E63] text-white text-xs font-extrabold">احسب الرسوم</button>
+            </div>
+          </div>
+          <div id="feeCalcOutput" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#F4F6FA] dark:bg-[#0D1126]">
+              <div class="text-[#64748B]">قيمة الرسوم</div>
+              <div id="feeValueOut" class="text-lg font-black text-[#210F60] dark:text-white font-en mt-0.5">0.00</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#EAFBF5]/70 dark:bg-[#1DCF9F]/10">
+              <div class="text-[#009E63]">الإجمالي بعد الرسوم</div>
+              <div id="feeTotalOut" class="text-lg font-black text-[#009E63] font-en mt-0.5">0.00</div>
+            </div>
+          </div>
+        </div>
+
         <div id="feeForm" class="hidden mb-4 p-4 rounded-2xl bg-white dark:bg-[#11162E] border border-[#E2E8F0] dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-3">
           <input id="feeSvc" placeholder="الخدمة / المنتج" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
           <input id="feeAmt" placeholder="الرسوم أو النسبة" class="p-2.5 rounded-xl border border-[#E2E8F0] dark:border-white/10 bg-[#F4F6FA] dark:bg-[#0D1126] text-xs" />
           <button id="saveFeeBtn" class="rounded-xl bg-[#210F60] text-white text-xs font-bold">حفظ</button>
         </div>
+
         <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
           <table class="w-full text-xs text-right">
             <thead class="bg-[#F4F6FA] dark:bg-white/5">
@@ -603,11 +688,23 @@
                   <td class="p-3.5">${esc(f.amount)}</td>
                   ${isEditor ? `<td class="p-3.5"><button data-delfee="${f.id}" class="text-red-600 font-bold">حذف</button></td>` : ""}
                 </tr>
-              `).join("") || `<tr><td colspan="3" class="p-6 text-center text-[#64748B]">لا توجد بنود رسوم مسجلة.</td></tr>`}
+              `).join("") || `<tr><td colspan="3" class="p-6 text-center text-[#64748B]">لا توجد بنود مسجلة.</td></tr>`}
             </tbody>
           </table>
         </div>
       `;
+
+      const calcFee = () => {
+        const amt = parseFloat($("feeCalcAmount").value) || 0;
+        const rate = parseFloat($("feeCalcRate").value) || 0;
+        const feeVal = (amt * rate) / 100;
+        $("feeValueOut").textContent = feeVal.toFixed(2);
+        $("feeTotalOut").textContent = (amt + feeVal).toFixed(2);
+      };
+      $("runFeeCalcBtn").onclick = calcFee;
+      $("feeCalcAmount").addEventListener("input", calcFee);
+      $("feeCalcRate").addEventListener("input", calcFee);
+
       if (isEditor) {
         $("toggleFeeBtn").onclick = () => $("feeForm").classList.toggle("hidden");
         $("saveFeeBtn").onclick = async () => {
@@ -624,32 +721,87 @@
     }
 
     function renderAck(container) {
+      const agents = rolesCache.map(r => r.email).filter(Boolean);
+
       container.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <h2 class="text-2xl font-black text-[#210F60] dark:text-white">متابعة القراءة</h2>
+          <div>
+            <h2 class="text-2xl font-black text-[#210F60] dark:text-white">متابعة القراءة</h2>
+            <p class="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">${isEditor ? "داشبورد المحررين: متابعة الأجينت الذين لم يقرأوا المقالات الجديدة" : "حالة تأكيد القراءة للمقالات"}</p>
+          </div>
           <button id="cpRemBtn" class="px-4 py-2 rounded-xl bg-[#EAFBF5] text-[#009E63] text-xs font-extrabold">نسخ تذكير واتساب</button>
         </div>
-        <div class="grid grid-cols-2 gap-4 mb-6">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
             <div class="text-xs text-[#64748B]">إجمالي المقالات</div>
             <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${articlesCache.length}</div>
           </div>
           <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
-            <div class="text-xs text-[#64748B]">إجمالي تأكيدات القراءة</div>
+            <div class="text-xs text-[#64748B]">تأكيدات القراءة</div>
             <div class="text-3xl font-black text-[#009E63] mt-1">${readsCache.length}</div>
           </div>
+          <div class="bg-white dark:bg-[#11162E] p-5 rounded-3xl border border-[#E2E8F0] dark:border-white/10">
+            <div class="text-xs text-[#64748B]">الأجينت المسجلون</div>
+            <div class="text-3xl font-black text-[#210F60] dark:text-white mt-1">${agents.length}</div>
+          </div>
         </div>
-        <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-          <table class="w-full text-xs text-right">
-            <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">المقال</th><th class="p-3.5 font-extrabold">تأكيدات القراءة</th></tr></thead>
-            <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
-              ${articlesCache.map(a => `<tr><td class="p-3.5 font-bold">${esc(a.title)}</td><td class="p-3.5">${readsCache.filter(r => r.articleId === a.id).length}</td></tr>`).join("")}
-            </tbody>
-          </table>
-        </div>
+
+        ${isEditor ? `
+          <div class="space-y-4">
+            ${articlesCache.map(art => {
+              const readers = new Set(readsCache.filter(r => r.articleId === art.id).map(r => (r.email || "").toLowerCase()));
+              const unreadAgents = agents.filter(email => !readers.has(email));
+              return `
+                <div class="bg-white dark:bg-[#11162E] rounded-3xl p-5 border border-[#E2E8F0] dark:border-white/10 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="inline-flex items-center gap-2">
+                      ${renderBranchLogo(art.branch)}
+                      <div>
+                        <div class="text-sm font-black text-[#210F60] dark:text-white">${esc(art.title)}</div>
+                        <div class="text-[11px] text-[#64748B]">${esc(art.branch)} · قرأ: ${readers.size} · لم يقرأ: ${unreadAgents.length}</div>
+                      </div>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold ${unreadAgents.length ? "bg-amber-100 text-amber-800" : "bg-[#EAFBF5] text-[#009E63]"}">
+                      ${unreadAgents.length ? `${unreadAgents.length} بانتظار القراءة` : "مكتمل ✓"}
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${unreadAgents.length
+                      ? unreadAgents.map(em => `<span class="px-2.5 py-1 rounded-lg bg-red-50 dark:bg-red-500/15 text-red-700 dark:text-red-300 text-[11px] font-en" dir="ltr">${esc(em)}</span>`).join("")
+                      : `<span class="text-xs text-[#009E63] font-bold">جميع الأجينت المسجلين قرأوا هذا المقال.</span>`
+                    }
+                  </div>
+                </div>
+              `;
+            }).join("") || `<div class="bg-white dark:bg-[#11162E] rounded-3xl p-8 text-center text-xs text-[#64748B]">لا توجد مقالات بعد.</div>`}
+          </div>
+        ` : `
+          <div class="bg-white dark:bg-[#11162E] rounded-3xl border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+            <table class="w-full text-xs text-right">
+              <thead class="bg-[#F4F6FA] dark:bg-white/5"><tr><th class="p-3.5 font-extrabold">المقال</th><th class="p-3.5 font-extrabold">الحالة</th></tr></thead>
+              <tbody class="divide-y divide-[#E2E8F0] dark:divide-white/10">
+                ${articlesCache.map(a => {
+                  const done = readsCache.some(r => r.articleId === a.id && r.email === currentUser.email);
+                  return `<tr><td class="p-3.5 font-bold">${esc(a.title)}</td><td class="p-3.5">${done ? "✓ تمت القراءة" : "بانتظار القراءة"}</td></tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `}
       `;
+
       $("cpRemBtn").onclick = () => {
-        navigator.clipboard?.writeText("تذكير إداري — يُرجى الاطلاع وتأكيد قراءة التحديثات الجديدة على OPay Hub.");
+        const lines = articlesCache.map(art => {
+          const readers = new Set(readsCache.filter(r => r.articleId === art.id).map(r => (r.email || "").toLowerCase()));
+          const unread = agents.filter(email => !readers.has(email));
+          if (!unread.length) return null;
+          return `• ${art.title} (${art.branch}):\n` + unread.map(u => `  - ${u}`).join("\n");
+        }).filter(Boolean);
+        const text = lines.length
+          ? "تذكير — الأجينت الذين لم يقرأوا المقالات الجديدة على OPay Hub:\n\n" + lines.join("\n\n")
+          : "تمت قراءة جميع المقالات الجديدة بالكامل.";
+        navigator.clipboard?.writeText(text);
         toast("تم نسخ التذكير");
       };
     }
